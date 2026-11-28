@@ -1949,8 +1949,8 @@ export default function Home() {
         <img
           className="hero-video hero-poster"
           src="/attachments/udbhav_img/hero-poster-1280.webp"
-          srcSet="/attachments/udbhav_img/hero-poster-640.webp 640w, /attachments/udbhav_img/hero-poster-1280.webp 1280w"
-          sizes="100vw"
+          srcSet="/attachments/udbhav_img/hero-poster-480.webp 480w, /attachments/udbhav_img/hero-poster-1280.webp 1280w"
+          sizes="(max-width: 768px) 40vw, 100vw"
           width={1280}
           height={720}
           alt=""
@@ -1982,7 +1982,6 @@ export default function Home() {
             width={2200}
             height={1142}
             alt="UDBHAV 2027"
-            fetchPriority="high"
           />
           <p className="kvb-sponsor">
             Karur Vysya Bank <span>Sponsors</span>
