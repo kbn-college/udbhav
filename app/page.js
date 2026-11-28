@@ -20,7 +20,7 @@ const css = `
   html,body{background:var(--bg);color:var(--txt);}
   html{scroll-behavior:smooth;}
   body{
-    font-family:'Inter',sans-serif;
+    font-family:var(--font-inter),sans-serif;
     overflow-x:hidden;
     width:100%;
     -webkit-font-smoothing:antialiased;
@@ -33,7 +33,7 @@ const css = `
     background:#000;z-index:50;
     display:flex;align-items:center;justify-content:space-between;
     padding:0 22px;
-    font-family:'Space Mono',monospace;font-size:10.5px;
+    font-family:var(--font-space-mono),monospace;font-size:10.5px;
     letter-spacing:.18em;text-transform:uppercase;color:#fff;
     border-bottom:1px solid #16161c;
     gap:12px;
@@ -71,6 +71,9 @@ const css = `
     position:absolute;inset:0;width:100%;height:100%;
     object-fit:cover;z-index:0;pointer-events:none;background:#000;
   }
+  .hero-poster{z-index:0}
+  video.hero-video{opacity:0;transition:opacity .8s ease;background:transparent}
+  video.hero-video.is-ready{opacity:1}
   .hero-video-shade{
     position:absolute;inset:0;z-index:1;pointer-events:none;
     background:linear-gradient(180deg,rgba(6,6,10,.55) 0%,rgba(6,6,10,.12) 35%,rgba(6,6,10,.30) 70%,rgba(6,6,10,.92) 100%);
@@ -103,7 +106,7 @@ const css = `
     animation:fadeUp .9s ease .8s both;
   }
   .hero-banks .lbl{
-    font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.28em;
+    font-family:var(--font-space-mono),monospace;font-size:9.5px;letter-spacing:.28em;
     text-transform:uppercase;color:var(--muted);
   }
   .hero-banks .bank{
@@ -122,7 +125,7 @@ const css = `
   .hero-banks .bank.no-img img{display:none}
   .hero-banks .bank.no-img .fallback{
     display:inline-block;
-    font-family:'Archivo Black',sans-serif;font-stretch:75%;
+    font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;
     font-size:clamp(14px,1.5vw,20px);letter-spacing:.04em;color:#111;
     text-transform:uppercase;
   }
@@ -144,7 +147,7 @@ const css = `
   }
   .hero-sponsors-head{
     display:flex;align-items:center;gap:12px;
-    font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.3em;
+    font-family:var(--font-space-mono),monospace;font-size:10px;letter-spacing:.3em;
     text-transform:uppercase;color:var(--muted);
   }
   .hero-sponsors-head .pip{width:6px;height:6px;border-radius:50%;background:var(--pink);
@@ -157,7 +160,7 @@ const css = `
     display:flex;align-items:center;justify-content:center;gap:6px;
     min-height:52px;padding:8px 10px;border-radius:10px;
     background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);
-    font-family:'Archivo Black',sans-serif;font-stretch:75%;
+    font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;
     font-size:clamp(11px,1.25vw,15px);letter-spacing:.02em;color:#c9c9d4;
     text-transform:uppercase;text-align:center;line-height:1.05;
     transition:transform .25s ease,color .25s ease,border-color .25s ease,background .25s ease;
@@ -172,7 +175,7 @@ const css = `
   .sp.named.s-tvs{border-color:rgba(157,107,255,.5);background:rgba(157,107,255,.12)}
   .sp.open{
     border-style:dashed;border-color:rgba(255,255,255,.16);color:var(--muted);
-    font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.16em;
+    font-family:var(--font-space-mono),monospace;font-size:10px;letter-spacing:.16em;
   }
   .sp.open .plus{font-size:13px;opacity:.6}
   @media (max-width:760px){.hero-sponsors-grid{grid-template-columns:repeat(3,1fr)}}
@@ -205,7 +208,7 @@ const css = `
 
 
   .eyebrow{position:relative;z-index:2;
-    font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.4em;
+    font-family:var(--font-space-mono),monospace;font-size:12px;letter-spacing:.4em;
     text-transform:uppercase;color:var(--yellow);margin-bottom:18px;
     animation:fadeUp .9s ease .2s both;
   }
@@ -235,14 +238,14 @@ const css = `
   }
   .tagline{
     position:relative;z-index:2;
-    margin-top:22px;font-family:'Inter',serif;font-style:italic;font-weight:300;
+    margin-top:22px;font-family:var(--font-inter),serif;font-style:italic;font-weight:300;
     font-size:clamp(15px,1.6vw,20px);color:#fff;opacity:.95;
     animation:fadeUp .9s ease .7s both;
   }
   .btns{position:relative;z-index:2;margin-top:34px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
     animation:fadeUp .9s ease .9s both;}
   .btn{
-    font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.18em;
+    font-family:var(--font-space-mono),monospace;font-size:12px;letter-spacing:.18em;
     text-transform:uppercase;padding:15px 26px;border-radius:40px;cursor:pointer;
     text-decoration:none;display:inline-block;transition:transform .2s,background .2s;
   }
@@ -261,7 +264,7 @@ const css = `
   .infobar{
     position:relative;z-index:3;height:38px;background:#000;
     display:flex;align-items:center;justify-content:space-between;
-    padding:0 22px;font-family:'Space Mono',monospace;font-size:10.5px;
+    padding:0 22px;font-family:var(--font-space-mono),monospace;font-size:10.5px;
     letter-spacing:.2em;text-transform:uppercase;color:#fff;
     border-top:1px solid #16161c;border-bottom:1px solid #16161c;
   }
@@ -273,7 +276,7 @@ const css = `
   }
   .marquee-track{display:inline-block;animation:scrollX 26s linear infinite;}
   .marquee-track span{
-    font-family:'Archivo Black',sans-serif;font-stretch:75%;
+    font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;
     font-size:clamp(28px,3.6vw,52px);letter-spacing:-.01em;
     margin:0 26px;vertical-align:middle;
   }
@@ -292,10 +295,10 @@ const css = `
   .countdown.no-video .cc-left{flex:0 1 auto;text-align:center}
   .countdown.no-video .cc-grid{justify-content:center}
   .cc-left{flex:1;min-width:280px}
-  .cc-label{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.34em;
+  .cc-label{font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.34em;
     text-transform:uppercase;color:var(--purple);margin-bottom:14px}
   .cc-title{
-    font-family:'Archivo Black',sans-serif;font-stretch:75%;
+    font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;
     font-size:clamp(48px,7vw,108px);line-height:.9;letter-spacing:-.03em;color:#fff;
   }
   .cc-title-video{display:block;width:100%;height:auto;background:#000;}
@@ -321,12 +324,12 @@ const css = `
     display:flex;align-items:center;gap:7px;
     padding:9px 10px 10px;
     background:linear-gradient(0deg, rgba(0,0,0,.88) 0%, rgba(0,0,0,.5) 65%, rgba(0,0,0,0) 100%);
-    font-family:'Space Mono',monospace;color:#fff;
+    font-family:var(--font-space-mono),monospace;color:#fff;
   }
   .vc-btn{
     appearance:none;-webkit-appearance:none;
     border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;
-    font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.04em;
+    font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.04em;
     padding:7px 9px;border-radius:7px;cursor:pointer;white-space:nowrap;line-height:1;
     transition:background .15s,border-color .15s,color .15s,transform .1s;text-decoration:none;
   }
@@ -371,20 +374,20 @@ const css = `
   .cc-tile:nth-child(2)::before{background:var(--purple)}
   .cc-tile:nth-child(3)::before{background:var(--yellow)}
   .cc-tile:nth-child(4)::before{background:#fff}
-  .cc-num{font-family:'Archivo Black',sans-serif;font-stretch:75%;font-size:clamp(34px,4vw,52px);line-height:1;letter-spacing:-.02em}
+  .cc-num{font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;font-size:clamp(34px,4vw,52px);line-height:1;letter-spacing:-.02em}
   .cc-tile:nth-child(1) .cc-num{color:var(--pink)}
   .cc-tile:nth-child(2) .cc-num{color:var(--purple)}
   .cc-tile:nth-child(3) .cc-num{color:var(--yellow)}
   .cc-tile:nth-child(4) .cc-num{color:#fff}
-  .cc-cap{margin-top:8px;font-family:'Space Mono',monospace;font-size:10px;
+  .cc-cap{margin-top:8px;font-family:var(--font-space-mono),monospace;font-size:10px;
     letter-spacing:.24em;color:var(--muted);text-transform:uppercase}
 
   /* ---------- about ---------- */
   .about{background:#06060a;padding:52px 6vw 44px}
-  .about-eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.34em;
+  .about-eyebrow{font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.34em;
     text-transform:uppercase;color:var(--yellow);margin-bottom:12px}
   .about-title{
-    font-family:'Archivo Black',sans-serif;font-stretch:75%;
+    font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;
     font-size:clamp(28px,4.2vw,56px);line-height:.98;letter-spacing:-.02em;color:#fff;
   }
   .about-title .grad{
@@ -397,9 +400,9 @@ const css = `
   /* ---------- events ---------- */
   .events{background:linear-gradient(180deg,#06060a 0%,#0a0915 100%);padding:48px 6vw 56px}
   .events-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:30px}
-  .events-eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.34em;
+  .events-eyebrow{font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.34em;
     text-transform:uppercase;color:var(--purple);margin-bottom:14px}
-  .events-title{font-family:'Archivo Black',sans-serif;font-stretch:60%;
+  .events-title{font-family:var(--font-archivo-black),sans-serif;font-stretch:60%;
     font-size:clamp(30px,4.4vw,60px);line-height:.92;letter-spacing:-.02em;color:#fff}
   .events-sub{color:var(--muted);font-size:14px;max-width:330px;line-height:1.55}
   .events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -413,17 +416,17 @@ const css = `
   }
   @media (max-width:560px){.ecard{height:auto;min-height:220px}}
   .ecard:hover{transform:translateY(-6px);box-shadow:0 18px 42px rgba(0,0,0,.5)}
-  .ecard .enum{position:absolute;right:18px;top:14px;font-family:'Space Mono',monospace;
+  .ecard .enum{position:absolute;right:18px;top:14px;font-family:var(--font-space-mono),monospace;
     font-size:11px;letter-spacing:.2em;opacity:.7}
-  .ecard .etag{align-self:flex-start;font-family:'Space Mono',monospace;font-size:15px;
+  .ecard .etag{align-self:flex-start;font-family:var(--font-space-mono),monospace;font-size:15px;
     letter-spacing:.18em;text-transform:uppercase;background:rgba(0,0,0,.26);
     padding:5px 10px;border-radius:30px}
-  .ecard .ename{font-family:'Archivo Black',sans-serif;font-stretch:75%;
+  .ecard .ename{font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;
     font-size:clamp(22px,2.3vw,32px);line-height:1;letter-spacing:-.02em;margin:8px 0 2px}
   .ecard .edesc{font-size:17px;line-height:1.5;opacity:.94}
   .ecard ul.edesc{margin:0;padding-left:1.15em;list-style:disc}
   .ecard ul.edesc li{margin:2px 0}
-  .ecard .ego{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em;
+  .ecard .ego{font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.16em;
     text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;margin-top:auto}
   .ecard .ego i{font-style:normal;transition:transform .3s ease}
   .ecard:hover .ego i{transform:translateX(6px)}
@@ -452,9 +455,9 @@ const css = `
 
   /* ---------- three beats ---------- */
   .beats{background:#0d0d14;padding:52px 6vw 52px}
-  .beats-eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.34em;
+  .beats-eyebrow{font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.34em;
     text-transform:uppercase;color:#8b7fd4;margin-bottom:18px}
-  .beats-title{font-family:'Archivo Black',sans-serif;font-stretch:75%;
+  .beats-title{font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;
     font-size:clamp(28px,4.2vw,56px);line-height:.98;letter-spacing:-.02em;color:#f0eef8;margin-bottom:34px}
   .beats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
   @media (max-width:760px){.beats-grid{grid-template-columns:1fr;gap:42px}}
@@ -471,9 +474,9 @@ const css = `
   .beat:nth-child(1) .bars i{border-color:var(--pink)}
   .beat:nth-child(2) .bars i{border-color:var(--purple)}
   .beat:nth-child(3) .bars i{border-color:var(--yellow)}
-  .beat h3{font-family:'Archivo Black',sans-serif;font-stretch:75%;font-size:clamp(28px,3vw,44px);letter-spacing:-.02em;color:#f0eef8;margin-bottom:16px;text-transform:uppercase}
+  .beat h3{font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;font-size:clamp(28px,3vw,44px);letter-spacing:-.02em;color:#f0eef8;margin-bottom:16px;text-transform:uppercase}
   .beat .mono{
-    font-family:'Archivo Black',sans-serif;font-stretch:75%;
+    font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;
     font-size:clamp(56px,7vw,96px);line-height:1;letter-spacing:-.04em;
     color:transparent;-webkit-text-stroke:2px;margin-bottom:22px;
     display:inline-block;
@@ -482,7 +485,7 @@ const css = `
   .beat:nth-child(2) .mono{-webkit-text-stroke-color:var(--purple)}
   .beat:nth-child(3) .mono{-webkit-text-stroke-color:var(--yellow)}
   .beat p{color:#c9c6d6;font-size:clamp(15px,1.2vw,18px);line-height:1.55}
-  .beat .meta{margin-top:20px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.18em;
+  .beat .meta{margin-top:20px;font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.18em;
     text-transform:uppercase}
   .beat .meta .sep{opacity:.45}
   .beat:nth-child(1) .meta{color:var(--pink)}
@@ -495,19 +498,19 @@ const css = `
 
   /* ---------- yellow CTA ---------- */
   .cta{background:#f5a623;color:#000;padding:56px 6vw 64px;display:flex;flex-direction:column;gap:22px}
-  .cta-eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:#000}
-  .cta-title{font-family:'Archivo Black',sans-serif;font-stretch:75%;
+  .cta-eyebrow{font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:#000}
+  .cta-title{font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;
     font-size:clamp(32px,5.5vw,72px);line-height:.92;letter-spacing:-.03em;color:#000}
   .cta-body{max-width:540px;font-size:16px;line-height:1.6}
   .cta-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:10px}
-  .cta-btn{background:#000;color:#fff;font-family:'Space Mono',monospace;font-size:12px;
+  .cta-btn{background:#000;color:#fff;font-family:var(--font-space-mono),monospace;font-size:12px;
     letter-spacing:.18em;text-transform:uppercase;padding:15px 28px;border-radius:40px;cursor:pointer;border:1px solid #000}
   .cta-btn:hover{background:#1a1a22}
-  .cta-meta{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#000}
+  .cta-meta{font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#000}
 
   /* footer */
   footer{background:#000;color:#fff;padding:40px 6vw;display:flex;justify-content:space-between;
-    flex-wrap:wrap;gap:16px;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase}
+    flex-wrap:wrap;gap:16px;font-family:var(--font-space-mono),monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase}
   footer a{color:#fff;text-decoration:none;opacity:.8}
 
   /* reveal-on-scroll */
@@ -520,13 +523,13 @@ const css = `
   /* mobile: tighten section spacing, fix countdown alignment, contact styles */
   .contact-cta{background:linear-gradient(180deg,#06060a 0%,#0a0915 100%);color:#fff}
   .contact-phones{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
-  .cphone{font-family:'Space Mono',monospace;font-size:18px;letter-spacing:.04em;color:#fff;
+  .cphone{font-family:var(--font-space-mono),monospace;font-size:18px;letter-spacing:.04em;color:#fff;
     text-decoration:none;border:1px solid rgba(255,255,255,.3);padding:10px 16px;border-radius:30px;
     transition:background .15s,border-color .15s,color .15s;white-space:nowrap}
   .cphone:hover{background:rgba(255,255,255,.12);border-color:#fff}
   .contact-social{display:flex;gap:24px;flex-wrap:wrap;align-items:center;margin-top:20px}
   .contact-social a{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;
-    font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    font-family:var(--font-space-mono),monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
     transition:color .15s}
   .contact-social a:hover{color:var(--yellow)}
   @media (max-width:560px){
@@ -556,7 +559,7 @@ const css = `
   }
   .kvb-sponsor{
     margin:18px auto 0;display:inline-flex;align-items:center;gap:12px;
-    font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.26em;
+    font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.26em;
     text-transform:uppercase;color:#fff;
   }
   .kvb-sponsor::before,.kvb-sponsor::after{
@@ -583,7 +586,7 @@ const css = `
     justify-content: center;
     gap: 12px;
     margin-bottom: 14px;
-    font-family: 'Space Mono', monospace;
+    font-family: var(--font-space-mono), monospace;
     font-size: 10px;
     letter-spacing: .3em;
     text-transform: uppercase;
@@ -653,7 +656,7 @@ const css = `
   }
   .mp-item .mp-fallback {
     display: none;
-    font-family: 'Archivo Black', sans-serif;
+    font-family: var(--font-archivo-black), sans-serif;
     font-stretch: 75%;
     font-size: 15px;
     text-transform: uppercase;
@@ -916,7 +919,7 @@ const css = `
     border-radius: 28px;
     box-shadow: 0 30px 80px rgba(255,46,138,.12);
     color: #0b0a0f;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-inter), sans-serif;
     transition: opacity .2s ease;
   }
 
@@ -930,7 +933,7 @@ const css = `
 
   .tk-admit {
     margin: 0;
-    font-family: 'Space Mono', monospace;
+    font-family: var(--font-space-mono), monospace;
     font-size: 12px;
     letter-spacing: .28em;
     color: #c2335e;
@@ -938,7 +941,7 @@ const css = `
 
   .tk-title {
     margin: 14px 0 0;
-    font-family: 'Archivo', 'Inter', sans-serif;
+    font-family: var(--font-archivo), var(--font-inter), sans-serif;
     font-weight: 400;
     font-size: clamp(34px, 6.4vw, 94px);
     line-height: .95;
@@ -949,7 +952,7 @@ const css = `
 
   .tk-tagline {
     margin: 8px 0 0;
-    font-family: 'Space Mono', monospace;
+    font-family: var(--font-space-mono), monospace;
     font-size: 11px;
     letter-spacing: .2em;
     text-transform: uppercase;
@@ -968,7 +971,7 @@ const css = `
     gap: 6px;
   }
   .tk-label {
-    font-family: 'Space Mono', monospace;
+    font-family: var(--font-space-mono), monospace;
     font-size: 10px;
     letter-spacing: .2em;
     color: #8a8a96;
@@ -1058,7 +1061,7 @@ const css = `
     object-fit: contain;
   }
   .tk-stub small {
-    font-family: 'Space Mono', monospace;
+    font-family: var(--font-space-mono), monospace;
     font-size: 10px;
     letter-spacing: .24em;
     color: #8a8a96;
@@ -1100,7 +1103,7 @@ const css = `
 
   .tk-hint {
     margin: 0;
-    font-family: 'Space Mono', monospace;
+    font-family: var(--font-space-mono), monospace;
     font-size: 12px;
     letter-spacing: .2em;
     color: #c79ab0;
@@ -1143,9 +1146,9 @@ const hideOnError = (e) => {
 };
 
 const PARTNERS = [
-  { src: '/attachments/udbhav_img/05.png', alt: 'Prasad Film Labs', label: 'Prasad Film Labs' },
-  { src: '/attachments/udbhav_img/06.png', alt: 'YK Network', label: 'YK Network' },
-  { src: '/attachments/udbhav_img/07.png', alt: 'ETV', label: 'ETV' },
+  { src: '/attachments/udbhav_img/partner-prasad.webp', alt: 'Prasad Film Labs', label: 'Prasad Film Labs' },
+  { src: '/attachments/udbhav_img/partner-yk.webp', alt: 'YK Network', label: 'YK Network' },
+  { src: '/attachments/udbhav_img/partner-etv.webp', alt: 'ETV', label: 'ETV' },
 ];
 
 const EVENTS = [
@@ -1155,7 +1158,7 @@ const EVENTS = [
     c1: '#2a2a2e',
     c2: '#7a1418',
     href: '/events#hackathon',
-    img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80',
+    img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=560&q=70',
   },
   {
     name: 'UDBHAV PRABANDH',
@@ -1163,7 +1166,7 @@ const EVENTS = [
     c1: '#3b1d6e',
     c2: '#1e7a3a',
     href: '/events#prabandh',
-    img: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80',
+    img: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=560&q=70',
   },
   {
     name: 'UDBHAV RASAYAN',
@@ -1171,7 +1174,7 @@ const EVENTS = [
     c1: '#1f6fc2',
     c2: '#b9dcff',
     href: '/events#rasayam',
-    img: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=800&q=80',
+    img: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=560&q=70',
   },
   {
     name: 'UDBHAV SYNTRON',
@@ -1179,7 +1182,7 @@ const EVENTS = [
     c1: '#1a0508',
     c2: '#c4202a',
     href: '/events#syntron',
-    img: 'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=800&q=80',
+    img: 'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=560&q=70',
   },
   {
     name: 'UDBHAV SYNAPSE',
@@ -1187,7 +1190,7 @@ const EVENTS = [
     c1: '#4a2a10',
     c2: '#f0a040',
     href: '/events#cine-synapse',
-    img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80',
+    img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=560&q=70',
   },
   {
     name: 'UDBHAV PRAGNA',
@@ -1195,7 +1198,7 @@ const EVENTS = [
     c1: '#2a0a0e',
     c2: '#8c1c22',
     href: '/events#pragna',
-    img: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80',
+    img: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=560&q=70',
   },
   {
     name: 'UDBHAV KALA',
@@ -1203,7 +1206,7 @@ const EVENTS = [
     c1: '#f2c230',
     c2: '#2b7fb8',
     href: '/events#kala',
-    img: 'https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=800&q=80',
+    img: 'https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=560&q=70',
   },
   {
     name: 'UDBHAV YUKTHI',
@@ -1211,7 +1214,7 @@ const EVENTS = [
     c1: '#f4f1ea',
     c2: '#7b2fb0',
     href: '/events#yukthi',
-    img: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80',
+    img: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=560&q=70',
   },
 ];
 
@@ -1249,7 +1252,7 @@ function Partner({ src, alt, label }) {
   const [failed, setFailed] = useState(false);
   return (
     <div className={`mp-item${failed ? ' no-img' : ''}`}>
-      <img src={src} alt={alt} onError={() => setFailed(true)} />
+      <img src={src} alt={alt} width={145} height={200} loading="lazy" decoding="async" onError={() => setFailed(true)} />
       <span className="mp-fallback">{label}</span>
     </div>
   );
@@ -1341,14 +1344,34 @@ function CountdownVideo({ onMissing }) {
     v.addEventListener('timeupdate', onTime);
     v.addEventListener('error', hide, true);
     document.addEventListener('visibilitychange', onVis);
-    tryPlay();
 
-    // Hide the box only if nothing at all has loaded after 6 seconds.
-    const timer = setTimeout(() => {
-      if (!v.videoWidth && v.readyState === 0) hide();
-    }, 6000);
+    // Download the clip only when it is about to scroll into view.
+    let timer;
+    const start = () => {
+      const srcEl = v.querySelector('source[data-src]');
+      if (srcEl && !srcEl.src) {
+        srcEl.src = srcEl.dataset.src;
+        v.load();
+      }
+      tryPlay();
+      // Hide the box only if nothing at all has loaded after 8 seconds.
+      timer = setTimeout(() => {
+        if (!v.videoWidth && v.readyState === 0) hide();
+      }, 8000);
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((en) => en.isIntersecting)) {
+          io.disconnect();
+          start();
+        }
+      },
+      { rootMargin: '300px 0px' }
+    );
+    io.observe(v);
 
     return () => {
+      io.disconnect();
       clearTimeout(timer);
       v.removeEventListener('canplay', tryPlay);
       v.removeEventListener('loadeddata', tryPlay);
@@ -1429,12 +1452,14 @@ function CountdownVideo({ onMissing }) {
         muted
         loop
         playsInline
-        preload="auto"
-        poster="/attachments/udbhav_img/lights-up-poster.jpg"
+        preload="none"
+        width={1280}
+        height={720}
+        poster="/attachments/udbhav_img/lights-up-poster.webp"
         tabIndex={0}
         onKeyDown={onKeyDown}
       >
-        <source src="/attachments/udbhav_img/lights-up.mp4" type="video/mp4" />
+        <source data-src="/attachments/udbhav_img/lights-up-720.mp4" type="video/mp4" />
       </video>
 
       <div
@@ -1493,7 +1518,7 @@ function CountdownVideo({ onMissing }) {
         </button>
         <a
           className="vc-btn vc-dl"
-          href="/attachments/udbhav_img/lights-up.mp4"
+          href="/attachments/udbhav_img/lights-up-720.mp4"
           download="lights-up.mp4"
           title="Download video"
           aria-label="Download video"
@@ -1646,8 +1671,11 @@ function EventSlider() {
             className="card__img"
             src={ev.img}
             alt={ev.name}
+            width={560}
+            height={700}
             draggable={false}
             loading="lazy"
+            decoding="async"
             onError={hideOnError}
           />
         )}
@@ -1821,7 +1849,7 @@ function Ticket() {
                 <svg className="tk-ico" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M22 10V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v4a2 2 0 0 1 0 4v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 1 0-4zm-2-1.46a4 4 0 0 0 0 2.92V16H4v-1.54a4 4 0 0 0 0-2.92V8h16z" />
                 </svg>
-                CONTACT NO <img src="/attachments/udbhav_img/white-arrow.png" alt="" style={{ height: 25, width: 25 }} />
+                CONTACT NO <img src="/attachments/udbhav_img/white-arrow-sm.webp" alt="" width={25} height={25} loading="lazy" />
               </a>
               <a className="tk-pill" href="tel:+918328292287">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1844,7 +1872,7 @@ function Ticket() {
 
           <div className="tk-stub">
             <div className="tk-qr">
-              <img src="/attachments/udbhav_img/qr.jpeg" alt="Scan to register QR code" />
+              <img src="/attachments/udbhav_img/qr.jpeg" alt="Scan to register QR code" width={200} height={200} loading="lazy" />
             </div>
             <small>SCAN TO REGISTER</small>
           </div>
@@ -1857,23 +1885,43 @@ function Ticket() {
 
 export default function Home() {
   const heroVideo = useRef(null);
+  const [heroReady, setHeroReady] = useState(false);
   const [videoMissing, setVideoMissing] = useState(false);
   const markVideoMissing = useCallback(() => setVideoMissing(true), []);
 
-  // Hero background video: autoplay muted, and start on the first touch or click if the browser blocks autoplay.
+  // Hero background video: fetched only after the page has finished loading (so it never delays
+  // the first paint), smaller file on phones, skipped for data-saver / reduced-motion users.
   useEffect(() => {
     const v = heroVideo.current;
     if (!v) return;
+    const conn = navigator.connection || {};
+    if (conn.saveData || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     v.muted = true;
     const play = () => {
       const p = v.play();
       if (p && p.catch) p.catch(() => {});
     };
-    const gestures = ['touchstart', 'click', 'scroll'];
+    const onPlaying = () => setHeroReady(true);
+    const begin = () => {
+      const small = window.matchMedia('(max-width: 768px)').matches;
+      v.src = `/attachments/udbhav_img/hero-${small ? 480 : 720}.mp4`;
+      v.load();
+      play();
+    };
+    v.addEventListener('playing', onPlaying);
     v.addEventListener('loadeddata', play);
-    play();
+    const gestures = ['touchstart', 'click', 'scroll'];
     gestures.forEach((ev) => document.addEventListener(ev, play, { once: true, passive: true }));
+    let idle;
+    const schedule = () => {
+      idle = 'requestIdleCallback' in window ? requestIdleCallback(begin, { timeout: 2000 }) : setTimeout(begin, 500);
+    };
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
     return () => {
+      window.removeEventListener('load', schedule);
+      if (idle) ('cancelIdleCallback' in window ? cancelIdleCallback(idle) : clearTimeout(idle));
+      v.removeEventListener('playing', onPlaying);
       v.removeEventListener('loadeddata', play);
       gestures.forEach((ev) => document.removeEventListener(ev, play));
     };
@@ -1895,29 +1943,47 @@ export default function Home() {
       </div>
 
       <section className="hero" id="hero">
-        <img className="hero-logo hero-logo--left" src="/attachments/udbhav_img/kbn.png" alt="KBN College logo" onError={hideOnError} />
-        <img className="hero-logo hero-logo--right" src="/attachments/udbhav_img/SKPVV%20LOGO.png" alt="SKPVV logo" onError={hideOnError} />
+        <img className="hero-logo hero-logo--left" src="/attachments/udbhav_img/kbn.webp" width={192} height={202} alt="KBN College logo" onError={hideOnError} />
+        <img className="hero-logo hero-logo--right" src="/attachments/udbhav_img/skpvv.webp" width={192} height={203} alt="SKPVV logo" onError={hideOnError} />
 
+        <img
+          className="hero-video hero-poster"
+          src="/attachments/udbhav_img/hero-poster-1280.webp"
+          srcSet="/attachments/udbhav_img/hero-poster-640.webp 640w, /attachments/udbhav_img/hero-poster-1280.webp 1280w"
+          sizes="100vw"
+          width={1280}
+          height={720}
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+          decoding="async"
+        />
         <video
           ref={heroVideo}
-          className="hero-video"
-          autoPlay
+          className={`hero-video${heroReady ? ' is-ready' : ''}`}
           muted
           loop
           playsInline
-          preload="auto"
+          preload="none"
           aria-hidden="true"
-        >
-          <source src="/attachments/udbhav_img/KBN-Drone-compressed.mp4" type="video/mp4" />
-        </video>
+        />
         <div className="hero-video-shade" aria-hidden="true" />
 
         <div className="hero-inner">
           <div className="kvb-pair">
-            <img className="kvb-logo" src="/attachments/udbhav_img/kc-overseas.jpeg" alt="KC Overseas" onError={hideOnError} />
-            <img className="kvb-logo" src="/attachments/udbhav_img/telugu-charity-emblem.webp" alt="Telugu charity trust emblem" onError={hideOnError} />
+            <img className="kvb-logo" src="/attachments/udbhav_img/kc-overseas-sm.webp" width={280} height={104} alt="KC Overseas" onError={hideOnError} />
+            <img className="kvb-logo" src="/attachments/udbhav_img/telugu-charity-emblem-sm.webp" width={280} height={102} alt="Telugu charity trust emblem" onError={hideOnError} />
           </div>
-          <img className="hero-title" src="/attachments/udbhav_img/udbhav_logo.webp" alt="UDBHAV 2027" />
+          <img
+            className="hero-title"
+            src="/attachments/udbhav_img/udbhav-logo-1100.webp"
+            srcSet="/attachments/udbhav_img/udbhav-logo-640.webp 640w, /attachments/udbhav_img/udbhav-logo-1100.webp 1100w, /attachments/udbhav_img/udbhav-logo-1600.webp 1600w, /attachments/udbhav_img/udbhav-logo-2200.webp 2200w"
+            sizes="(max-width: 560px) 58vw, min(68vw, 1100px)"
+            width={2200}
+            height={1142}
+            alt="UDBHAV 2027"
+            fetchPriority="high"
+          />
           <p className="kvb-sponsor">
             Karur Vysya Bank <span>Sponsors</span>
           </p>

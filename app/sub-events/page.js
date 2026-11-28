@@ -19,7 +19,7 @@ const css = `
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{background:var(--bg);color:var(--txt);}
   body{
-    font-family:'Inter',sans-serif;
+    font-family:var(--font-inter),sans-serif;
     overflow-x:hidden;
     width:100%;
     -webkit-font-smoothing:antialiased;
@@ -33,7 +33,7 @@ const css = `
     background:#000;z-index:50;
     display:flex;align-items:center;justify-content:space-between;
     padding:0 22px;
-    font-family:'Space Mono',monospace;font-size:10.5px;
+    font-family:var(--font-space-mono),monospace;font-size:10.5px;
     letter-spacing:.18em;text-transform:uppercase;color:#fff;
     border-bottom:1px solid #16161c;
   }
@@ -57,7 +57,7 @@ const css = `
     position:fixed;top:34px;left:0;right:0;z-index:48;
     height:38px;background:#000;
     display:flex;align-items:center;justify-content:space-between;
-    padding:0 22px;font-family:'Space Mono',monospace;font-size:10.5px;
+    padding:0 22px;font-family:var(--font-space-mono),monospace;font-size:10.5px;
     letter-spacing:.2em;text-transform:uppercase;color:#fff;
     border-bottom:1px solid #16161c;
     gap:12px;
@@ -86,12 +86,12 @@ const css = `
   @keyframes float2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-30px,40px) scale(1.1)}}
   .page-eyebrow{
     position:relative;z-index:2;
-    font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.34em;
+    font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.34em;
     text-transform:uppercase;color:var(--yellow);margin-bottom:16px;
   }
   .page-title{
     position:relative;z-index:2;
-    font-family:'Archivo Black',sans-serif;font-stretch:75%;
+    font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;
     font-size:clamp(48px,12vw,180px);line-height:.88;letter-spacing:-.03em;color:#fff;
   }
   .page-title .grad{
@@ -112,7 +112,7 @@ const css = `
   .page-meta{
     position:relative;z-index:2;
     margin-top:34px;display:flex;gap:26px;flex-wrap:wrap;
-    font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;
+    font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.2em;
     text-transform:uppercase;color:var(--muted);
   }
   .page-meta b{color:#fff;font-weight:700;margin-right:8px}
@@ -120,9 +120,9 @@ const css = `
   /* ---------- events grid ---------- */
   .events-section{background:#06060a;padding:70px 6vw 100px}
   .events-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:18px;margin-bottom:46px}
-  .events-eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.34em;
+  .events-eyebrow{font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.34em;
     text-transform:uppercase;color:var(--purple);margin-bottom:12px}
-  .events-title{font-family:'Archivo Black',sans-serif;font-stretch:75%;
+  .events-title{font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;
     font-size:clamp(34px,5vw,72px);line-height:.9;letter-spacing:-.03em;color:#fff}
   .events-sub{color:var(--muted);font-size:14px;max-width:340px}
   @media (max-width:560px){
@@ -154,17 +154,17 @@ const css = `
   .box:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.5)}
   .box .tag{
     align-self:flex-start;background:rgba(0,0,0,.45);color:#fff;
-    font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.18em;
+    font-family:var(--font-space-mono),monospace;font-size:9.5px;letter-spacing:.18em;
     padding:5px 9px;border-radius:30px;text-transform:uppercase;
     backdrop-filter:blur(4px);
   }
   .box .num{
     position:absolute;right:-8px;bottom:-30px;
-    font-family:'Archivo Black',sans-serif;font-stretch:75%;
+    font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;
     font-size:150px;line-height:1;opacity:.14;pointer-events:none;
   }
   .box .name{
-    font-family:'Archivo Black',sans-serif;font-stretch:75%;
+    font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;
     font-size:clamp(15px,2.2vw,26px);line-height:1;letter-spacing:-.02em;
     position:relative;z-index:2;
     overflow-wrap:normal;word-break:keep-all;hyphens:none;
@@ -176,7 +176,7 @@ const css = `
   }
   .box .meta{
     position:relative;z-index:2;
-    font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.16em;
+    font-family:var(--font-space-mono),monospace;font-size:9px;letter-spacing:.16em;
     text-transform:uppercase;opacity:.8;margin-top:8px;
   }
 
@@ -199,12 +199,12 @@ const css = `
     background:#ffc83d;color:#000;padding:80px 6vw 90px;text-align:center;
   }
   .cta h2{
-    font-family:'Archivo Black',sans-serif;font-stretch:75%;
+    font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;
     font-size:clamp(40px,7vw,108px);line-height:.9;letter-spacing:-.03em;
   }
   .cta p{margin:18px auto 30px;max-width:520px;font-size:15px;line-height:1.55}
   .cta .btn{
-    font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.18em;
+    font-family:var(--font-space-mono),monospace;font-size:12px;letter-spacing:.18em;
     text-transform:uppercase;padding:15px 28px;border-radius:40px;cursor:pointer;
     display:inline-block;background:#000;color:#fff;border:1px solid #000;
     transition:transform .2s;
@@ -214,7 +214,7 @@ const css = `
 
   /* footer */
   .foot{background:#000;color:#8a8a96;padding:30px 6vw;
-    font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+    font-family:var(--font-space-mono),monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;
     display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   .foot a{cursor:pointer}
 `;
