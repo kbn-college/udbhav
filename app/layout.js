@@ -2,12 +2,14 @@ import localFont from "next/font/local";
 import "./globals.css";
 
 // Fonts are bundled with the site (app/fonts) and served from the same domain:
-// no request to Google, no render-blocking stylesheet, and they get preloaded.
+// no request to Google and no render-blocking stylesheet. Only Space Mono (top bar) is preloaded,
+// so the fonts do not compete with the hero image on slow phones.
 const inter = localFont({
   src: "./fonts/inter-latin-wght-normal.woff2",
   weight: "100 900",
   variable: "--font-inter",
   display: "swap",
+  preload: false,
 });
 const archivo = localFont({
   src: "./fonts/archivo-latin-wght-normal.woff2",
@@ -21,6 +23,7 @@ const archivoBlack = localFont({
   weight: "400",
   variable: "--font-archivo-black",
   display: "swap",
+  preload: false,
 });
 const spaceMono = localFont({
   src: [

@@ -290,6 +290,7 @@ export default function SubEventsPage() {
         <span className="center">17 Events · 6 Stages · Spring &apos;27</span>
       </div>
 
+      <main>
       <section className="page-hero">
         <div className="blob b1" />
         <div className="blob b2" />
@@ -356,6 +357,8 @@ export default function SubEventsPage() {
           Back to Fest
         </Link>
       </section>
+
+      </main>
 
       <div className="foot">
         <span>© 2027 UDBHAV · The Student Fest</span>

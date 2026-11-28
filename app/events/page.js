@@ -268,6 +268,8 @@ export default function EventsPage() {
         </p>
       </header>
 
+      <main>
+
       <nav className="chips" aria-label="Jump to event">
         {CHIPS.map((c) => (
           <a key={c.href} href={c.href}>
@@ -314,6 +316,8 @@ export default function EventsPage() {
       ))}
 
       <div className="filmstrip" />
+
+      </main>
 
       <footer className="efoot">
         <p>
