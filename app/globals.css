@@ -1,0 +1,8 @@
+/* Each page injects its own theme (colours, fonts, layout) via an inline <style> tag.
+   Keep a dark base here so there is no white flash between pages. */
+html,
+body {
+  margin: 0;
+  background: #06060a;
+  color: #f5f5f7;
+}
