@@ -50,7 +50,9 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${inter.variable} ${archivo.variable} ${archivoBlack.variable} ${spaceMono.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        {children}
+      </body>
     </html>
   );
 }
