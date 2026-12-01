@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import Link from 'next/link';
 
 const css = `
@@ -1044,7 +1044,7 @@ const css = `
   }
 
   /* cut by swiping */
-  .tk-ticket { touch-action: pan-y; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+  .tk-ticket { touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; }
   .tk-piece {
     position: absolute;
     top: 0; bottom: 0; left: 0; right: 0;
@@ -1154,6 +1154,16 @@ const css = `
     transform-style: preserve-3d;
   }
   .bk-leaf { transform: translateZ(var(--z, 0px)) rotateY(0deg); transition: transform 1.2s cubic-bezier(.6, 0, .3, 1); }
+  .bk-content{max-height:100%;overflow-y:auto;}
+  .bk-kicker--sub{margin-top:14px;}
+  .bk-zoom{display:flex;flex-direction:column;gap:8px;}
+  .bk-zoom-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.12em;color:#3a2a20;}
+  .bk-zoom-bar button{width:36px;height:36px;border-radius:50%;border:1px solid #2a2a2a;background:#fff;color:#111;font-size:18px;line-height:1;cursor:pointer;}
+  .bk-zoom-bar button:disabled{opacity:.35;cursor:default;}
+  .bk-zoom-bar button.bk-zoom-reset{width:auto;border-radius:18px;padding:0 12px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;}
+  .bk-zoom-note{opacity:.7;font-size:9.5px;}
+  .bk-zoom-view{position:relative;height:min(62vh,520px);overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid rgba(0,0,0,.15);border-radius:6px;background:#0d0e1a;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;}
+  .bk-zoom-view img{display:block;width:100%;height:auto;max-width:none;flex:none;pointer-events:none;-webkit-user-drag:none;transform-origin:50% 50%;}
   .bk-leaf.is-turned { transform: translateZ(var(--z, 0px)) rotateY(-180deg); }
 
   .bk-face {
@@ -1308,8 +1318,27 @@ const EVENTS = [
     c2: '#7a1418',
     img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=400&q=60',
     info: {
-      dept: 'Department of Computer Science (UG)',
-      desc: 'CODE SPARK-2027 is the flagship coding hackathon of UDBHAV, presented by the Department of Computer Science (UG). Form a team, pick a problem statement, and race the clock to design, build, and demo a working prototype in front of the judges. Bring your laptops, your sharpest idea, and your fastest build speed — the team that ships and convinces the panel takes the crown.',
+      dept: 'Department of Computer Science & Applications',
+      desc: 'Form a group of 3 and take part in the Hackathon. Students, innovators and entrepreneurs from the same college or different colleges can form a team. Choose one theme from the next page and build your solution.',
+      facts: [
+        'Event type: Group event',
+        'Team size: 3 persons per group',
+        'Eligibility: Students, innovators and entrepreneurs from the same or different colleges',
+        'Number of prizes: 3',
+      ],
+      listKicker: 'Themes',
+      image: '/attachments/udbhav_img/hackathon-guidelines.webp',
+      imageKicker: 'Guidelines',
+      list: [
+        'Technology & Intelligent Systems: AI & Machine Learning – smart systems, predictive models and neural networks',
+        'Technology & Intelligent Systems: Internet of Things (IoT) – smart campus solutions, wearables and waste tracking',
+        'Technology & Intelligent Systems: Quantum Cryptography – quantum-safe encryption and secure communication',
+        'Digital Security & Financial Innovation: Cybersecurity & Privacy – secure applications, phishing protection and threat detection',
+        'Digital Security & Financial Innovation: Blockchain & FinTech – smart contracts, decentralized applications and digital trust systems',
+        'Software, Data & Innovation: Web & App Development – user-friendly applications, portals and offline-first mobile experiences',
+        'Software, Data & Innovation: Data Science & Analytics – data visualization, dashboards, social media analysis and predictions',
+        'Software, Data & Innovation: Open to All New Ideas – creative, out-of-the-box solutions for real-world challenges',
+      ],
       pdf: '/attachments/udbhav_img/Hackathon2027%20%20%20COMP%20UG.pdf',
       pdfLabel: 'View PDF',
     },
@@ -1333,9 +1362,23 @@ const EVENTS = [
     c2: '#b9dcff',
     img: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=400&q=60',
     info: {
-      dept: 'Department of Chemistry',
-      list: ['Molecule Master', 'Mission', 'Periodic Table', 'Cell Creation Challenge'],
-      desc: 'UDBHAV RASAYAN is the chemistry track, presented by the Department of Chemistry. The lab becomes a scoreboard across Molecule Master, Mission, Periodic Table, and the Cell Creation Challenge — speed, precision, and a little daring with the elements decide who comes out on top.',
+      dept: 'Biotechnology & Chemistry',
+      desc: 'Competitions at UDBHAV RASAYAN 2027. Form a group and compete across five events, with 3 prizes per event.',
+      facts: [
+        'Prizes: 3 per event',
+        'Synapse categories: Chemistry Innovations, Physics & Electronics, Life Sciences & Biotech, Environmental Science',
+        'Safety first: no hazardous chemicals, open flames, explosives or unsafe electrical setups. Keep your exhibition area clean.',
+      ],
+      listKicker: 'Competitions',
+      list: [
+        'Molecule Master (Group of 3): Build correct molecular geometry with ball-and-stick models. Organic, inorganic or bioinorganic.',
+        'Machine Periodic Table (Group of 3): Form meaningful words from element symbols, such as H, He, Na and Cl. Show each element\'s name too.',
+        'Cell Creation Challenge (Group of up to 3): Build a plant, animal or microbial cell on site with your own craft materials. Pre-made models are not allowed.',
+        'Microworld Explorer (Individual): Observe prepared slides under organizer microscopes. Identify each specimen and note its key feature.',
+        'Synapse Science Expo (Group of 2 to 4, Degree and PG students): Register your project before the deadline. Original, safe, eco-friendly models only.',
+      ],
+      image: '/attachments/udbhav_img/rasayan-guidelines.webp',
+      imageKicker: 'Guidelines',
       pdf: '/attachments/udbhav_img/Udbhav%20Rasayan%20Competition%20Programme%20Booklet.pdf',
       pdfLabel: 'View Guidelines',
     },
@@ -1716,6 +1759,175 @@ function CountdownVideo({ onMissing }) {
 }
 
 /* Auto-scrolling event carousel: drag, swipe, arrow keys and buttons. */
+// Facts and theme/competition list, shared by the text pages.
+function InfoBody({ info }) {
+  return (
+    <>
+      {info.facts && (
+        <ul className="bk-list">
+          {info.facts.map((f) => (
+            <li key={f}>{f}</li>
+          ))}
+        </ul>
+      )}
+      {info.list && (
+        <>
+          <div className="bk-kicker bk-kicker--sub">{info.listKicker || 'Themes'}</div>
+          <ul className="bk-list">
+            {info.list.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </>
+      )}
+    </>
+  );
+}
+
+// Zoomable image: buttons, pinch, scroll wheel, drag to pan, and double-tap / double-click to zoom.
+function GuidelineZoom({ src, alt }) {
+  const boxRef = useRef(null);
+  const imgRef = useRef(null);
+  const V = useRef({ s: 1, x: 0, y: 0 }); // scale, and pan offset in px from the centre
+  const [, redraw] = useReducer((n) => n + 1, 0);
+  const pts = useRef(new Map());
+  const last = useRef(null); // pinch state
+  const tap = useRef({ t: 0, x: 0, y: 0 });
+
+  // keep the image inside its box: no panning past the edges, no zoom below 1x
+  const fit = (v) => {
+    const el = boxRef.current;
+    const img = imgRef.current;
+    if (!el || !img) return v;
+    const W = el.clientWidth;
+    const H = el.clientHeight;
+    const Hi = img.offsetHeight;
+    const sc = Math.min(4, Math.max(1, v.s));
+    const mx = Math.max(0, (W * sc - W) / 2);
+    const my = Math.max(0, (Hi * sc - H) / 2);
+    return { s: sc, x: Math.min(mx, Math.max(-mx, v.x)), y: Math.min(my, Math.max(-my, v.y)) };
+  };
+  const set = (v) => {
+    V.current = fit(v);
+    redraw();
+  };
+  const center = () => {
+    const r = boxRef.current.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  };
+  // zoom to scale ns, keeping the point (fx, fy) under the same spot (offsets from the centre)
+  const zoomAt = (ns, fx, fy) => {
+    const v = V.current;
+    const sc = Math.min(4, Math.max(1, ns));
+    const k = sc / v.s;
+    set({ s: sc, x: fx - k * (fx - v.x), y: fy - k * (fy - v.y) });
+  };
+
+  // scroll wheel zooms (native listener so the page does not scroll)
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el) return undefined;
+    const onWheel = (e) => {
+      e.preventDefault();
+      const r = el.getBoundingClientRect();
+      zoomAt(V.current.s * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const onDown = (e) => {
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    pts.current.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY });
+    if (pts.current.size === 2) {
+      const [a, b] = [...pts.current.values()];
+      last.current = { d: Math.hypot(a.x - b.x, a.y - b.y), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 };
+    }
+  };
+  const onMove = (e) => {
+    const p = pts.current.get(e.pointerId);
+    if (!p) return;
+    const dx = e.clientX - p.x;
+    const dy = e.clientY - p.y;
+    p.x = e.clientX;
+    p.y = e.clientY;
+    if (pts.current.size >= 2) {
+      // pinch: zoom about the midpoint between the two fingers, and follow the midpoint
+      const [a, b] = [...pts.current.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      const mx = (a.x + b.x) / 2;
+      const my = (a.y + b.y) / 2;
+      const L = last.current;
+      if (L && L.d > 0) {
+        const c = center();
+        zoomAt(V.current.s * (d / L.d), mx - c.x, my - c.y);
+        const v = V.current;
+        set({ ...v, x: v.x + (mx - L.mx), y: v.y + (my - L.my) });
+      }
+      last.current = { d, mx, my };
+    } else if (V.current.s > 1) {
+      // drag to pan once zoomed in
+      const v = V.current;
+      set({ ...v, x: v.x + dx, y: v.y + dy });
+    }
+  };
+  const onUp = (e) => {
+    const p = pts.current.get(e.pointerId);
+    const solo = pts.current.size === 1;
+    pts.current.delete(e.pointerId);
+    if (pts.current.size < 2) last.current = null;
+    // a short tap, twice in quick succession, toggles zoom
+    if (e.type === 'pointerup' && p && solo && Math.hypot(e.clientX - p.sx, e.clientY - p.sy) < 10) {
+      const now = Date.now();
+      const prev = tap.current;
+      if (now - prev.t < 320 && Math.hypot(e.clientX - prev.x, e.clientY - prev.y) < 40) {
+        tap.current = { t: 0, x: 0, y: 0 };
+        if (V.current.s > 1) {
+          zoomAt(1, 0, 0);
+        } else {
+          const c = center();
+          zoomAt(2.5, e.clientX - c.x, e.clientY - c.y);
+        }
+      } else {
+        tap.current = { t: now, x: e.clientX, y: e.clientY };
+      }
+    }
+  };
+
+  const v = V.current;
+  return (
+    <div className="bk-zoom">
+      <div className="bk-zoom-bar">
+        <button type="button" onClick={() => zoomAt(V.current.s - 0.5, 0, 0)} disabled={v.s <= 1} aria-label="Zoom out">&minus;</button>
+        <span>{Math.round(v.s * 100)}%</span>
+        <button type="button" onClick={() => zoomAt(V.current.s + 0.5, 0, 0)} disabled={v.s >= 4} aria-label="Zoom in">+</button>
+        <button type="button" className="bk-zoom-reset" onClick={() => set({ s: 1, x: 0, y: 0 })} disabled={v.s === 1}>
+          Reset
+        </button>
+        <span className="bk-zoom-note">Pinch, scroll or double-tap</span>
+      </div>
+      <div
+        ref={boxRef}
+        className="bk-zoom-view"
+        data-zoomed={v.s > 1 ? 'true' : 'false'}
+        onPointerDown={onDown}
+        onPointerMove={onMove}
+        onPointerUp={onUp}
+        onPointerCancel={onUp}
+      >
+        <img
+          ref={imgRef}
+          src={src}
+          alt={alt}
+          draggable={false}
+          style={{ transform: `translate(${v.x}px, ${v.y}px) scale(${v.s})` }}
+        />
+      </div>
+    </div>
+  );
+}
+
 function EventSlider() {
   const stageRef = useRef(null);
   const sliderRef = useRef(null);
@@ -1928,6 +2140,24 @@ function EventSlider() {
   };
   const nextPage = () => setTurned((t) => Math.min(PAGES - 1, t + 1));
   const prevPage = () => setTurned((t) => Math.max(0, t - 1));
+  // swipe right-to-left turns forward, left-to-right turns back.
+  // Touch events drive it on phones; the mouse uses pointer events. Swipes that start on a zoomed image pan instead.
+  const swipeStart = useRef(null);
+  const swipeBegin = (x, y, target) => {
+    const zoomed = target.closest?.('.bk-zoom-view[data-zoomed="true"]');
+    swipeStart.current = zoomed ? null : { x, y };
+  };
+  const swipeEnd = (x, y) => {
+    const st = swipeStart.current;
+    swipeStart.current = null;
+    if (!st) return;
+    const dx = x - st.x;
+    const dy = y - st.y;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (dx < 0) nextPage();
+      else prevPage();
+    }
+  };
 
   useEffect(() => {
     if (!bookOpen) return;
@@ -2037,7 +2267,29 @@ function EventSlider() {
           &times;
         </button>
         {ev && (
-          <div className="bk-book" style={{ '--c1': ev.c1, '--c2': ev.c2 }}>
+          <div
+            className="bk-book"
+            style={{ '--c1': ev.c1, '--c2': ev.c2, touchAction: 'pan-y' }}
+            onTouchStart={(e) => {
+              if (e.touches.length !== 1) {
+                swipeStart.current = null;
+                return;
+              }
+              swipeBegin(e.touches[0].clientX, e.touches[0].clientY, e.target);
+            }}
+            onTouchEnd={(e) => {
+              const t = e.changedTouches[0];
+              if (t) swipeEnd(t.clientX, t.clientY);
+            }}
+            onTouchCancel={() => (swipeStart.current = null)}
+            onPointerDown={(e) => {
+              if (e.pointerType === 'mouse') swipeBegin(e.clientX, e.clientY, e.target);
+            }}
+            onPointerUp={(e) => {
+              if (e.pointerType === 'mouse') swipeEnd(e.clientX, e.clientY);
+            }}
+            onPointerCancel={() => (swipeStart.current = null)}
+          >
             {/* page 3 (bottom of the stack) */}
             <div className={leafClass(2)} style={{ '--z': '2px' }}>
               <div className="bk-face bk-front">
@@ -2062,15 +2314,26 @@ function EventSlider() {
             <div className={leafClass(1)} style={{ '--z': '4px' }}>
               <div className="bk-face bk-front">
                 <div className="bk-content">
-                  <div className="bk-kicker">{info.list ? 'Contests' : 'Details'}</div>
-                  {!info.list && <p className="bk-desc2">Contest details will be shared soon.</p>}
-                  {info.list && (
-                    <ul className="bk-list">
-                      {info.list.map((t) => (
-                        <li key={t}>{t}</li>
-                      ))}
-                    </ul>
+                  {info.image ? (
+                    <>
+                      <div className="bk-kicker">Details</div>
+                      <p className="bk-desc">{info.desc}</p>
+                      <InfoBody info={info} />
+                    </>
+                  ) : (
+                    <>
+                      <div className="bk-kicker">{info.list ? info.listKicker || 'Contests' : 'Details'}</div>
+                      {!info.list && <p className="bk-desc2">Contest details will be shared soon.</p>}
+                      {info.list && (
+                        <ul className="bk-list">
+                          {info.list.map((t) => (
+                            <li key={t}>{t}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </>
                   )}
+                   
                 </div>
               </div>
               <div className="bk-face bk-back" />
@@ -2081,7 +2344,17 @@ function EventSlider() {
                 <div className="bk-content">
                   <div className="bk-kicker">{info.dept || ev.tag}</div>
                   <h3 className="bk-title" id="bkTitle">{ev.name}</h3>
-                  <p className="bk-desc">{info.desc || 'Details will be announced soon.'}</p>
+                  {info.image ? (
+                    <>
+                      <div className="bk-kicker bk-kicker--sub">{info.imageKicker || 'Guidelines'}</div>
+                      <GuidelineZoom key={ev.name} src={info.image} alt={`${ev.name} guidelines`} />
+                    </>
+                  ) : (
+                    <>
+                      <p className="bk-desc">{info.desc || 'Details will be announced soon.'}</p>
+                      <InfoBody info={info} />
+                    </>
+                  )}
                 </div>
               </div>
               <div className="bk-face bk-back" />
@@ -2184,20 +2457,66 @@ function TicketFace({ inert = false }) {
 const TK_MAX_CUTS = 5;
 const TK_MIN_SWIPE = 40; // px a pointer must travel to count as a swipe
 const TK_RESET_DELAY = 1200;
+const TK_SQUARE = [[0, 0], [1, 0], [1, 1], [0, 1]]; // ticket face in normalised (0-1) coordinates
+
+// A cut is an infinite line through (mx, my) with direction (dx, dy), in normalised coordinates.
+// Keep the part of polygon `pts` on the `sign` side of that line (Sutherland-Hodgman clipping).
+function tkClip(pts, cut, sign) {
+  const f = (q) => sign * (cut.dx * (q[1] - cut.my) - cut.dy * (q[0] - cut.mx));
+  const out = [];
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i];
+    const b = pts[(i + 1) % pts.length];
+    const fa = f(a);
+    const fb = f(b);
+    if (fa >= 0) out.push(a);
+    if (fa >= 0 !== fb >= 0) {
+      const t = fa / (fa - fb);
+      out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+    }
+  }
+  return out;
+}
+
+// Every region the cuts leave behind, with its polygon and centroid.
+function tkPieces(cuts) {
+  const pieces = [];
+  for (let mask = 0; mask < 1 << cuts.length; mask++) {
+    let poly = TK_SQUARE;
+    cuts.forEach((c, i) => {
+      if (poly.length) poly = tkClip(poly, c, mask & (1 << i) ? 1 : -1);
+    });
+    if (poly.length < 3) continue;
+    let area = 0;
+    let cx = 0;
+    let cy = 0;
+    poly.forEach((p, i) => {
+      const q = poly[(i + 1) % poly.length];
+      const cr = p[0] * q[1] - q[0] * p[1];
+      area += cr;
+      cx += (p[0] + q[0]) * cr;
+      cy += (p[1] + q[1]) * cr;
+    });
+    area /= 2;
+    if (Math.abs(area) < 1e-6) continue;
+    pieces.push({ poly, cx: cx / (6 * area), cy: cy / (6 * area) });
+  }
+  return pieces;
+}
 
 function Ticket() {
   const ticketRef = useRef(null);
-  const [cuts, setCuts] = useState([]); // cut positions, % of ticket width, ascending
+  const [cuts, setCuts] = useState([]); // list of cut lines (normalised coordinates)
   const busy = useRef(false); // true while the automatic reset is pending
   const track = useRef({ on: false, x: 0, y: 0 });
   const resetTimer = useRef(0);
 
   useEffect(() => () => clearTimeout(resetTimer.current), []);
 
-  const addCut = (xPct) => {
+  const addCut = (cut) => {
     if (busy.current) return;
     setCuts((prev) => {
-      const next = [...prev, Math.min(96, Math.max(4, xPct))].sort((a, b) => a - b);
+      const next = [...prev, cut];
       if (next.length >= TK_MAX_CUTS) {
         busy.current = true;
         resetTimer.current = setTimeout(() => {
@@ -2209,8 +2528,7 @@ function Ticket() {
     });
   };
 
-  const bounds = [0, ...cuts, 100];
-  const n = bounds.length - 1;
+  const pieces = tkPieces(cuts);
 
   return (
     <section className="tk-section" aria-label="UDBHAV 2027 admit ticket">
@@ -2220,18 +2538,23 @@ function Ticket() {
         id="tkTicket"
         role="button"
         tabIndex={0}
-        aria-label="Swipe across the ticket to cut it"
+        aria-label="Swipe across the ticket in any direction to cut it"
         onPointerDown={(e) => {
-          track.current = { on: !e.target.closest('a, button') && !busy.current, x: e.clientX, y: e.clientY };
+          const on = !e.target.closest('a, button') && !busy.current;
+          track.current = { on, x: e.clientX, y: e.clientY };
+          if (on) e.currentTarget.setPointerCapture?.(e.pointerId);
         }}
         onPointerUp={(e) => {
           const t = track.current;
           if (!t.on) return;
           t.on = false;
           if (Math.hypot(e.clientX - t.x, e.clientY - t.y) < TK_MIN_SWIPE) return;
-          const rect = ticketRef.current.getBoundingClientRect();
-          const midX = (t.x + e.clientX) / 2;
-          addCut(((midX - rect.left) / rect.width) * 100);
+          const r = ticketRef.current.getBoundingClientRect();
+          const sx = (t.x - r.left) / r.width;
+          const sy = (t.y - r.top) / r.height;
+          const ex = (e.clientX - r.left) / r.width;
+          const ey = (e.clientY - r.top) / r.height;
+          addCut({ mx: (sx + ex) / 2, my: (sy + ey) / 2, dx: ex - sx, dy: ey - sy });
         }}
         onPointerCancel={() => {
           track.current.on = false;
@@ -2240,34 +2563,32 @@ function Ticket() {
           if (e.target.closest('a, button')) return;
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            addCut(((cuts.length + 1) * 100) / (TK_MAX_CUTS + 1));
+            // keyboard cuts are vertical, spaced evenly
+            addCut({ mx: (cuts.length + 1) / (TK_MAX_CUTS + 1), my: 0.5, dx: 0, dy: 1 });
           }
         }}
       >
         <TicketFace />
         {cuts.length > 0 &&
-          Array.from({ length: n }, (_, i) => {
-            const left = bounds[i];
-            const right = bounds[i + 1];
-            const dir = i % 2 ? 1 : -1;
-            return (
-              <div
-                key={`${cuts.length}-${i}`}
-                className="tk-piece"
-                aria-hidden="true"
-                style={{
-                  clipPath: `inset(0 ${100 - right}% 0 ${left}%)`,
-                  '--tx': `${(i - (n - 1) / 2) * 12}px`,
-                  '--ty': `${dir * 6}px`,
-                  '--r': `${dir * 1.2}deg`,
-                }}
-              >
-                <TicketFace inert />
-              </div>
-            );
-          })}
+          pieces.map((p, i) => (
+            <div
+              key={`${cuts.length}-${i}`}
+              className="tk-piece"
+              aria-hidden="true"
+              style={{
+                clipPath: `polygon(${p.poly
+                  .map(([x, y]) => `${(x * 100).toFixed(2)}% ${(y * 100).toFixed(2)}%`)
+                  .join(', ')})`,
+                '--tx': `${(p.cx - 0.5) * 36}px`,
+                '--ty': `${(p.cy - 0.5) * 24}px`,
+                '--r': `${(p.cx - 0.5) * 6}deg`,
+              }}
+            >
+              <TicketFace inert />
+            </div>
+          ))}
       </div>
-      <p className="tk-hint">Swipe across the ticket to cut it · 5 cuts and it resets</p>
+      <p className="tk-hint">Swipe any direction to cut it · 5 cuts and it resets</p>
     </section>
   );
 }
