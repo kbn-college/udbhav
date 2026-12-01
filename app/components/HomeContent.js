@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 
 const css = `
@@ -276,19 +277,29 @@ const css = `
     border-top:1px solid #16161c;border-bottom:1px solid #16161c;
   }
 
-  /* ---------- marquee ---------- */
+  /* ---------- text marquee (scrolls right to left, seamless loop) ---------- */
   .marquee{
     overflow:hidden;background:#000;white-space:nowrap;padding:14px 0;
     border-bottom:1px solid #16161c;
   }
-  .marquee-track{display:inline-block;animation:scrollX 26s linear infinite;}
+  .marquee-track{
+    display:inline-flex;align-items:center;width:max-content;
+    animation:scrollX 26s linear infinite;will-change:transform;
+  }
+  .marquee:hover .marquee-track{animation-play-state:paused}
   .marquee-track span{
     font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;
-    font-size:clamp(28px,3.6vw,52px);letter-spacing:-.01em;
-    margin:0 26px;vertical-align:middle;
+    font-size:clamp(28px,3.6vw,52px);letter-spacing:-.01em;text-transform:uppercase;
+    margin:0 26px;line-height:1;color:#fff;
   }
-  .dia{font-size:.8em;vertical-align:middle;margin:0 6px;}
+  .marquee-track span:nth-child(3n+1){color:var(--pink)}
+  .marquee-track span:nth-child(3n+2){color:var(--yellow)}
+  .marquee-track span:nth-child(3n){color:var(--purple-soft)}
+  .dia{font-size:.8em;vertical-align:middle;margin:0 6px;color:#fff;opacity:.6}
   @keyframes scrollX{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion: reduce){
+    .marquee-track{animation:none}
+  }
 
   /* ---------- countdown section ---------- */
   .countdown{
@@ -451,7 +462,7 @@ const css = `
   .ecard-cta .ego{color:#000}
   @media (max-width:860px){.ecard-cta{grid-column:span 2}}
   @media (max-width:560px){.ecard-cta{grid-column:auto}}
-  
+
   /* filmstrip divider */
   .filmstrip{
     height:22px;background:#000;
@@ -524,9 +535,6 @@ const css = `
   .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
   .reveal.in{opacity:1;transform:translateY(0)}
 
-
-
- 
   /* mobile: tighten section spacing, fix countdown alignment, contact styles */
   .contact-cta{background:linear-gradient(180deg,#06060a 0%,#0a0915 100%);color:#fff}
   .contact-phones{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
@@ -552,7 +560,6 @@ const css = `
     .contact-social{gap:18px}
     .contact-social img{height:40px;width:40px}
   }
-
 
   /* Karur Vysya Bank sponsor logo + caption (hero) */
   /* the two top hero logos (kc overseas + Telugu emblem) sit side-by-side */
@@ -608,7 +615,7 @@ const css = `
   /* two identical groups; sliding the track by exactly one group loops seamlessly */
   .bd-track {
     display: flex; width: max-content;
-    animation: bdMarquee 34s linear infinite;
+    animation: bdMarquee 70s linear infinite;
     will-change: transform;
   }
   .bd-strip:hover .bd-track { animation-play-state: paused; }
@@ -617,9 +624,9 @@ const css = `
 
   .bd-brand {
     position: relative; flex: 0 0 auto;
-    width: 200px; height: 100px;
+    width: 260px; height: 150px;
     display: flex; align-items: center; justify-content: center;
-    padding: 16px 22px;
+    padding: 6px;
     background: #ffffff;
     border-radius: 14px;
     box-shadow: 0 8px 22px rgba(0, 0, 0, .45);
@@ -630,9 +637,15 @@ const css = `
     border-radius: 3px; background: var(--pink); transform: scaleX(0);
     transition: transform .35s ease;
   }
+  a.bd-brand { text-decoration: none; color: inherit; cursor: pointer; }
   .bd-brand:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 14px 30px rgba(255, 200, 61, .25); }
   .bd-brand:hover::after { transform: scaleX(1); }
-  .bd-brand img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
+  .bd-brand img {
+    width: 100%; height: 100%;
+    object-fit: contain; object-position: center;
+    transform: scale(1.12);
+    display: block;
+  }
   .bd-fb {
     display: none;
     font-family: var(--font-archivo-black), sans-serif; font-stretch: 75%;
@@ -654,13 +667,9 @@ const css = `
               mask-image: linear-gradient(90deg, transparent 0, #000 30px, #000 calc(100% - 30px), transparent 100%);
     }
     .bd-group { gap: 14px; padding-right: 14px; }
-    .bd-brand { width: 150px; height: 78px; padding: 10px 14px; border-radius: 10px; }
+    .bd-track { animation-duration: 90s; }
+    .bd-brand { width: 200px; height: 116px; padding: 4px; border-radius: 12px; }
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    .bd-track { animation-play-state: paused; }
-  }
-
 
   :root {
     --bg: #050807;
@@ -779,7 +788,8 @@ const css = `
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.55;
+    opacity: 1;
+    filter: saturate(1.65) brightness(1.15);
     z-index: 0;
     pointer-events: none;
   }
@@ -787,7 +797,7 @@ const css = `
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(to bottom, rgba(0,0,0,.22) 0%, rgba(0,0,0,.78) 100%);
+    background: linear-gradient(to bottom, rgba(0,0,0,0) 35%, rgba(0,0,0,.6) 100%);
     z-index: 0;
     pointer-events: none;
   }
@@ -1156,12 +1166,23 @@ const css = `
   .bk-leaf { transform: translateZ(var(--z, 0px)) rotateY(0deg); transition: transform 1.2s cubic-bezier(.6, 0, .3, 1); }
   .bk-content{max-height:100%;overflow-y:auto;}
   .bk-kicker--sub{margin-top:14px;}
+  .bk-hint{margin-top:14px;font-family:var(--font-space-mono),monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8a3a2a;}
+  .bk-doc{display:flex;align-items:center;gap:14px;margin:12px 0 8px;padding:14px;border:1px solid rgba(0,0,0,.15);border-radius:10px;background:#fff;}
+  .bk-doc-icon{flex:none;width:52px;height:64px;border-radius:4px;background:#c4202a;color:#fff;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.1em;}
+  .bk-doc-caption{display:flex;flex-direction:column;gap:4px;min-width:0;}
+  .bk-doc-caption strong{font-size:15px;color:#111;}
+  .bk-doc-caption span{font-family:var(--font-space-mono),monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6a5a50;}
   .bk-zoom{display:flex;flex-direction:column;gap:8px;}
   .bk-zoom-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.12em;color:#3a2a20;}
   .bk-zoom-bar button{width:36px;height:36px;border-radius:50%;border:1px solid #2a2a2a;background:#fff;color:#111;font-size:18px;line-height:1;cursor:pointer;}
   .bk-zoom-bar button:disabled{opacity:.35;cursor:default;}
   .bk-zoom-bar button.bk-zoom-reset{width:auto;border-radius:18px;padding:0 12px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;}
   .bk-zoom-note{opacity:.7;font-size:9.5px;}
+  .bk-zoom-placeholder{height:min(62vh,520px);}
+  .bk-zoom-fullscreen{position:fixed;inset:0;z-index:100000;background:#06060a;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(env(safe-area-inset-bottom,0px) + 14px);}
+  .bk-zoom-fullscreen .bk-zoom{flex:1;min-height:0;}
+  .bk-zoom-fullscreen .bk-zoom-view{flex:1;height:auto;min-height:0;}
+  .bk-zoom-fullscreen .bk-zoom-bar{color:#f5f5f7;}
   .bk-zoom-view{position:relative;height:min(62vh,520px);overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid rgba(0,0,0,.15);border-radius:6px;background:#0d0e1a;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;}
   .bk-zoom-view img{display:block;width:100%;height:auto;max-width:none;flex:none;pointer-events:none;-webkit-user-drag:none;transform-origin:50% 50%;}
   .bk-leaf.is-turned { transform: translateZ(var(--z, 0px)) rotateY(-180deg); }
@@ -1300,14 +1321,26 @@ const hideOnError = (e) => {
   e.currentTarget.style.display = 'none';
 };
 
-// Brand partners marquee. Logos that are not uploaded yet show the brand name instead.
+// Brand partners. Logos live in public/attachments/udbhav_img/. Add a website in `url` to make a logo clickable.
 const BRANDS = [
-  { src: '/attachments/udbhav_img/eagle-coats.png', label: 'Eagle Coats' },
-  { src: '/attachments/udbhav_img/karur-vysya-bank.png', label: 'Karur Vysya Bank' },
-  { src: '/attachments/udbhav_img/kc-overseas-sm.webp', label: 'KC Overseas Education' },
-  { src: '/attachments/udbhav_img/telugu-charity-emblem-sm.webp', label: 'Telugu Charity Trust' },
+  { src: '/attachments/udbhav_img/01.webp', label: 'Eagle Coats', url: '' },
+  { src: '/attachments/udbhav_img/02.webp', label: 'Karur Vysya Bank', url: '' },
+  { src: '/attachments/udbhav_img/03.webp', label: 'KC Overseas Education', url: '' },
+  { src: '/attachments/udbhav_img/04.webp', label: 'Telugu Charity Trust', url: '' },
+  { src: '/attachments/udbhav_img/05.webp', label: 'Eagle Coats', url: '' },
+  { src: '/attachments/udbhav_img/06.webp', label: 'Karur Vysya Bank', url: '' },
+  { src: '/attachments/udbhav_img/07.webp', label: 'KC Overseas Education', url: '' },
+  { src: '/attachments/udbhav_img/08.webp', label: 'Telugu Charity Trust', url: '' },
+  { src: '/attachments/udbhav_img/09.webp', label: 'Eagle Coats', url: '' },
+  { src: '/attachments/udbhav_img/10.webp', label: 'Karur Vysya Bank', url: '' },
+  { src: '/attachments/udbhav_img/11.webp', label: 'KC Overseas Education', url: '' },
+  { src: '/attachments/udbhav_img/12.webp', label: 'Telugu Charity Trust', url: '' },
 ];
 const BRAND_ROW = [...BRANDS, ...BRANDS];
+
+// Text ticker shown under the info bar.
+const MARQUEE_ITEMS = ['UDBHAV 2027', 'Take the Stage', 'KBN College', '7 & 8 January 2027', 'Vijayawada'];
+const MARQUEE_ROW = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
 
 
 const EVENTS = [
@@ -1327,6 +1360,17 @@ const EVENTS = [
         'Number of prizes: 3',
       ],
       listKicker: 'Themes',
+      subsKicker: 'Themes',
+      subs: [
+        'AI & Machine Learning',
+        'Internet of Things (IoT)',
+        'Quantum Cryptography',
+        'Cybersecurity & Privacy',
+        'Blockchain & FinTech',
+        'Web & App Development',
+        'Data Science & Analytics',
+        'Open to All New Ideas',
+      ],
       image: '/attachments/udbhav_img/hackathon-guidelines.webp',
       imageKicker: 'Guidelines',
       list: [
@@ -1370,6 +1414,14 @@ const EVENTS = [
         'Safety first: no hazardous chemicals, open flames, explosives or unsafe electrical setups. Keep your exhibition area clean.',
       ],
       listKicker: 'Competitions',
+      subsKicker: 'Competitions',
+      subs: [
+        'Molecule Master',
+        'Machine Periodic Table',
+        'Cell Creation Challenge',
+        'Microworld Explorer',
+        'Synapse Science Expo',
+      ],
       list: [
         'Molecule Master (Group of 3): Build correct molecular geometry with ball-and-stick models. Organic, inorganic or bioinorganic.',
         'Machine Periodic Table (Group of 3): Form meaningful words from element symbols, such as H, He, Na and Cl. Show each element\'s name too.',
@@ -1469,8 +1521,8 @@ function Reveal({ className = '', children }) {
   );
 }
 
-/* Media-partner tile; swaps to a text label if the image is missing. */
-function Brand({ src, label, hidden }) {
+/* Brand-partner tile; shows the brand name instead if the logo image is missing. */
+function Brand({ src, label, url, hidden }) {
   const imgRef = useRef(null);
   const [failed, setFailed] = useState(false);
   // An image can fail before React hydrates (onError is then missed), so check once on mount too.
@@ -1478,12 +1530,21 @@ function Brand({ src, label, hidden }) {
     const img = imgRef.current;
     if (img && img.complete && img.naturalWidth === 0) setFailed(true);
   }, []);
-  return (
-    <div className={`bd-brand${failed ? ' no-img' : ''}`}>
+  const inner = (
+    <>
       <img ref={imgRef} src={src} alt={hidden ? '' : label} loading="lazy" decoding="async" onError={() => setFailed(true)} />
       <span className="bd-fb">{label}</span>
-    </div>
+    </>
   );
+  const cls = `bd-brand${failed ? ' no-img' : ''}`;
+  if (url && !hidden) {
+    return (
+      <a className={cls} href={url} target="_blank" rel="noopener noreferrer" aria-label={`${label} website`}>
+        {inner}
+      </a>
+    );
+  }
+  return <div className={cls}>{inner}</div>;
 }
 
 /* Countdown to the opening day, pinned to IST. */
@@ -1759,28 +1820,15 @@ function CountdownVideo({ onMissing }) {
 }
 
 /* Auto-scrolling event carousel: drag, swipe, arrow keys and buttons. */
-// Facts and theme/competition list, shared by the text pages.
+// Facts list, shared by the text pages.
 function InfoBody({ info }) {
+  if (!info.facts) return null;
   return (
-    <>
-      {info.facts && (
-        <ul className="bk-list">
-          {info.facts.map((f) => (
-            <li key={f}>{f}</li>
-          ))}
-        </ul>
-      )}
-      {info.list && (
-        <>
-          <div className="bk-kicker bk-kicker--sub">{info.listKicker || 'Themes'}</div>
-          <ul className="bk-list">
-            {info.list.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
-        </>
-      )}
-    </>
+    <ul className="bk-list">
+      {info.facts.map((f) => (
+        <li key={f}>{f}</li>
+      ))}
+    </ul>
   );
 }
 
@@ -1793,6 +1841,7 @@ function GuidelineZoom({ src, alt }) {
   const pts = useRef(new Map());
   const last = useRef(null); // pinch state
   const tap = useRef({ t: 0, x: 0, y: 0 });
+  const [full, setFull] = useState(false);
 
   // keep the image inside its box: no panning past the edges, no zoom below 1x
   const fit = (v) => {
@@ -1835,7 +1884,7 @@ function GuidelineZoom({ src, alt }) {
     el.addEventListener('wheel', onWheel, { passive: false });
     return () => el.removeEventListener('wheel', onWheel);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [full]);
 
   const onDown = (e) => {
     e.currentTarget.setPointerCapture?.(e.pointerId);
@@ -1896,7 +1945,7 @@ function GuidelineZoom({ src, alt }) {
   };
 
   const v = V.current;
-  return (
+  const viewer = (
     <div className="bk-zoom">
       <div className="bk-zoom-bar">
         <button type="button" onClick={() => zoomAt(V.current.s - 0.5, 0, 0)} disabled={v.s <= 1} aria-label="Zoom out">&minus;</button>
@@ -1905,7 +1954,10 @@ function GuidelineZoom({ src, alt }) {
         <button type="button" className="bk-zoom-reset" onClick={() => set({ s: 1, x: 0, y: 0 })} disabled={v.s === 1}>
           Reset
         </button>
-        <span className="bk-zoom-note">Pinch, scroll or double-tap</span>
+        <button type="button" className="bk-zoom-reset bk-zoom-full-btn" onClick={() => setFull((f) => !f)}>
+          {full ? 'Close full screen' : 'Full screen'}
+        </button>
+        {!full && <span className="bk-zoom-note">Pinch or scroll to zoom</span>}
       </div>
       <div
         ref={boxRef}
@@ -1925,6 +1977,20 @@ function GuidelineZoom({ src, alt }) {
         />
       </div>
     </div>
+  );
+  if (!full) return viewer;
+  // full screen: draw above the book, and keep touches from turning its pages
+  const stop = (e) => e.stopPropagation();
+  return (
+    <>
+      <div className="bk-zoom-placeholder" />
+      {createPortal(
+        <div className="bk-zoom-fullscreen" onTouchStart={stop} onTouchEnd={stop} onPointerDown={stop} onPointerUp={stop}>
+          {viewer}
+        </div>,
+        document.body
+      )}
+    </>
   );
 }
 
@@ -2182,6 +2248,7 @@ function EventSlider() {
 
   const ev = book === null ? null : EVENTS[book];
   const info = ev?.info || {};
+  const subs = info.subs || info.list || [];
   // markup order is bottom page first; reading order is page 1, 2, 3
   const leafClass = (page) => `bk-leaf${page < turned ? ' is-turned' : ''}`;
 
@@ -2314,26 +2381,23 @@ function EventSlider() {
             <div className={leafClass(1)} style={{ '--z': '4px' }}>
               <div className="bk-face bk-front">
                 <div className="bk-content">
-                  {info.image ? (
-                    <>
-                      <div className="bk-kicker">Details</div>
-                      <p className="bk-desc">{info.desc}</p>
-                      <InfoBody info={info} />
-                    </>
+                  <div className="bk-kicker">Guidelines</div>
+                  <div className="bk-doc">
+                    <div className="bk-doc-icon" aria-hidden="true">PDF</div>
+                    <div className="bk-doc-caption">
+                      <strong>{ev.name} Guidelines</strong>
+                      <span>{info.pdf ? 'Document · PDF' : 'Will be shared soon'}</span>
+                    </div>
+                  </div>
+                  {info.pdf ? (
+                    <a className="bk-btn bk-btn-primary" href={info.pdf} download>
+                      Download guidelines
+                    </a>
                   ) : (
-                    <>
-                      <div className="bk-kicker">{info.list ? info.listKicker || 'Contests' : 'Details'}</div>
-                      {!info.list && <p className="bk-desc2">Contest details will be shared soon.</p>}
-                      {info.list && (
-                        <ul className="bk-list">
-                          {info.list.map((t) => (
-                            <li key={t}>{t}</li>
-                          ))}
-                        </ul>
-                      )}
-                    </>
+                    <span className="bk-btn" aria-disabled="true">Coming soon</span>
                   )}
-                   
+                  {info.desc && <p className="bk-desc">{info.desc}</p>}
+                  <InfoBody info={info} />
                 </div>
               </div>
               <div className="bk-face bk-back" />
@@ -2344,17 +2408,19 @@ function EventSlider() {
                 <div className="bk-content">
                   <div className="bk-kicker">{info.dept || ev.tag}</div>
                   <h3 className="bk-title" id="bkTitle">{ev.name}</h3>
-                  {info.image ? (
+                  {subs.length > 0 ? (
                     <>
-                      <div className="bk-kicker bk-kicker--sub">{info.imageKicker || 'Guidelines'}</div>
-                      <GuidelineZoom key={ev.name} src={info.image} alt={`${ev.name} guidelines`} />
+                      <div className="bk-kicker bk-kicker--sub">{info.subsKicker || 'Sub events'}</div>
+                      <ul className="bk-list">
+                        {subs.map((t) => (
+                          <li key={t}>{t}</li>
+                        ))}
+                      </ul>
                     </>
                   ) : (
-                    <>
-                      <p className="bk-desc">{info.desc || 'Details will be announced soon.'}</p>
-                      <InfoBody info={info} />
-                    </>
+                    <p className="bk-desc">{info.desc || 'Details will be announced soon.'}</p>
                   )}
+                  <p className="bk-hint">Turn the page for guidelines &rarr;</p>
                 </div>
               </div>
               <div className="bk-face bk-back" />
@@ -2712,12 +2778,12 @@ export default function Home() {
           <div className="bd-track">
             <div className="bd-group">
               {BRAND_ROW.map((b, i) => (
-                <Brand key={`a-${i}`} src={b.src} label={b.label} />
+                <Brand key={`a-${i}`} src={b.src} label={b.label} url={b.url} />
               ))}
             </div>
             <div className="bd-group" aria-hidden="true">
               {BRAND_ROW.map((b, i) => (
-                <Brand key={`b-${i}`} src={b.src} label={b.label} hidden />
+                <Brand key={`b-${i}`} src={b.src} label={b.label} url={b.url} hidden />
               ))}
             </div>
           </div>
@@ -2728,6 +2794,18 @@ export default function Home() {
         <span>7 &amp; 8 January 2027</span>
         <span>Venue · KBN COLLEGE</span>
         <span>Scroll —</span>
+      </div>
+
+      {/* TEXT MARQUEE (right -> left, seamless loop) */}
+      <div className="marquee" aria-label="Udbhav 2027 announcements">
+        <div className="marquee-track">
+          {MARQUEE_ROW.map((item, i) => (
+            <span key={`m-${i}`}>
+              {item}
+              <span className="dia" aria-hidden="true">◆</span>
+            </span>
+          ))}
+        </div>
       </div>
 
       <Reveal className={videoMissing ? 'countdown no-video' : 'countdown'}>
