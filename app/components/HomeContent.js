@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
+import { SpeedInsights } from "@vercel/speed-insights/next"
 
 const css = `
   :root{
@@ -626,9 +627,10 @@ const css = `
     position: relative; flex: 0 0 auto;
     width: 260px; height: 150px;
     display: flex; align-items: center; justify-content: center;
-    padding: 6px;
+    padding: 14px 18px;
     background: #ffffff;
     border-radius: 14px;
+    overflow: hidden;
     box-shadow: 0 8px 22px rgba(0, 0, 0, .45);
     transition: transform .3s ease, box-shadow .3s ease;
   }
@@ -641,9 +643,11 @@ const css = `
   .bd-brand:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 14px 30px rgba(255, 200, 61, .25); }
   .bd-brand:hover::after { transform: scaleX(1); }
   .bd-brand img {
-    width: 100%; height: 100%;
-    object-fit: contain; object-position: center;
-    transform: scale(1.12);
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
     display: block;
   }
   .bd-fb {
@@ -668,7 +672,7 @@ const css = `
     }
     .bd-group { gap: 14px; padding-right: 14px; }
     .bd-track { animation-duration: 90s; }
-    .bd-brand { width: 200px; height: 116px; padding: 4px; border-radius: 12px; }
+    .bd-brand { width: 200px; height: 116px; padding: 10px 12px; border-radius: 12px; }
   }
 
   :root {
@@ -1311,10 +1315,36 @@ const css = `
     .bk-book, .bk-leaf, .bk-cover, .bk-content, .bk-overlay { transition-duration: .01s !important; transition-delay: 0s !important; }
   }
 
+  .bk-doc-list{display:flex;flex-direction:column;gap:10px;margin:12px 0 8px;}
+  .bk-doc-list .bk-doc{margin:0;}
+  .bk-doc-dl{margin-left:auto;white-space:nowrap;}
+  .bk-doc-btns{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;}
+  .bk-doc-btns .bk-doc-dl{margin-left:0;}
+
+  /* ---------- Book text: bold and high-contrast on every page ---------- */
+  .bk-content, .bk-content * { font-weight: 700 !important; }
+  .bk-content { color: #000; }
+  .bk-kicker { color: #000; font-weight: 800 !important; font-size: 12px; }
+  .bk-title { color: #000; font-weight: 900 !important; }
+  .bk-desc, .bk-desc2, .bk-desc3 { color: #000; font-size: clamp(16px, 1.5vw, 19px); line-height: 1.6; }
+  .bk-list li { color: #000; border: 2px solid #000; font-weight: 800 !important; font-size: 12px; }
+  .bk-hint { color: #5a0d0d; font-weight: 800 !important; font-size: 11px; }
+  .bk-doc-caption strong { color: #000; font-size: 16px; }
+  .bk-doc-caption span { color: #000; font-size: 11px; }
+  .bk-btn { color: #000; border: 2px solid #000; font-weight: 800 !important; font-size: 12px; }
+  .bk-btn-primary { color: #fff; border-color: #000; background: #000; }
+  .bk-btn-primary:hover { background: #1a1a22; }
+  .bk-doc { border: 2px solid #000; background: #fff; }
+  .bk-doc-icon { font-weight: 900 !important; }
+  .bk-cover-name, .bk-cover-tag, .bk-cover-top { font-weight: 900 !important; }
 `;
 
-const HERO_POSTER_INLINE =
-  'data:image/webp;base64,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';
+/* ============================================================
+   PASTE YOUR ORIGINAL HERO_POSTER_INLINE BASE64 STRING HERE.
+   Replace the whole placeholder string below with your existing
+   'data:image/webp;base64,...' value (it is unchanged by this fix).
+   ============================================================ */
+const HERO_POSTER_INLINE = 'PASTE_YOUR_ORIGINAL_BASE64_STRING_HERE';
 
 const REGISTER_URL = 'https://forms.gle/FRtR15uw3GDFC2N57';
 const hideOnError = (e) => {
@@ -1323,24 +1353,24 @@ const hideOnError = (e) => {
 
 // Brand partners. Logos live in public/attachments/udbhav_img/. Add a website in `url` to make a logo clickable.
 const BRANDS = [
-  { src: '/attachments/udbhav_img/01.webp', label: 'Eagle Coats', url: '' },
-  { src: '/attachments/udbhav_img/02.webp', label: 'Karur Vysya Bank', url: '' },
-  { src: '/attachments/udbhav_img/03.webp', label: 'KC Overseas Education', url: '' },
-  { src: '/attachments/udbhav_img/04.webp', label: 'Telugu Charity Trust', url: '' },
-  { src: '/attachments/udbhav_img/05.webp', label: 'Eagle Coats', url: '' },
-  { src: '/attachments/udbhav_img/06.webp', label: 'Karur Vysya Bank', url: '' },
-  { src: '/attachments/udbhav_img/07.webp', label: 'KC Overseas Education', url: '' },
-  { src: '/attachments/udbhav_img/08.webp', label: 'Telugu Charity Trust', url: '' },
-  { src: '/attachments/udbhav_img/09.webp', label: 'Eagle Coats', url: '' },
-  { src: '/attachments/udbhav_img/10.webp', label: 'Karur Vysya Bank', url: '' },
-  { src: '/attachments/udbhav_img/11.webp', label: 'KC Overseas Education', url: '' },
-  { src: '/attachments/udbhav_img/12.webp', label: 'Telugu Charity Trust', url: '' },
+  { src: '/attachments/udbhav_img/kc.png', label: 'kc', url: '' },
+  { src: '/attachments/udbhav_img/tg.webp', label: 'tg', url: '' },
+  { src: '/attachments/udbhav_img/exccell.png', label: 'exccell', url: '' },
+  { src: '/attachments/udbhav_img/kvyb.png', label: 'Telugu Charity Trust', url: '' },
+  { src: '/attachments/udbhav_img/eagle.png', label: 'Eagle Coats', url: '' },
+  { src: '/attachments/udbhav_img/ykn.png', label: 'Karur Vysya Bank', url: '' },
+  { src: '/attachments/udbhav_img/pf.png', label: 'KC Overseas Education', url: '' },
+  { src: '/attachments/udbhav_img/eenadu.png', label: 'Telugu Charity Trust', url: '' },
+  { src: '/attachments/udbhav_img/ee fm.png', label: 'Eagle Coats', url: '' },
+  { src: '/attachments/udbhav_img/etv.png', label: 'Karur Vysya Bank', url: '' },
+  { src: '/attachments/udbhav_img/crown.png', label: 'KC Overseas Education', url: '' },
+  { src: '/attachments/udbhav_img/se.png', label: 'Telugu Charity Trust', url: '' },
 ];
 const BRAND_ROW = [...BRANDS, ...BRANDS];
 
 // Text ticker shown under the info bar.
-const MARQUEE_ITEMS = ['UDBHAV 2027', 'Take the Stage', 'KBN College', '7 & 8 January 2027', 'Vijayawada'];
-const MARQUEE_ROW = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
+// const MARQUEE_ITEMS = ['UDBHAV 2027', 'Take the Stage', 'KBN College', '7 & 8 January 2027', 'Vijayawada'];
+// const MARQUEE_ROW = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
 
 
 const EVENTS = [
@@ -1359,7 +1389,6 @@ const EVENTS = [
         'Eligibility: Students, innovators and entrepreneurs from the same or different colleges',
         'Number of prizes: 3',
       ],
-      listKicker: 'Themes',
       subsKicker: 'Themes',
       subs: [
         'AI & Machine Learning',
@@ -1371,20 +1400,9 @@ const EVENTS = [
         'Data Science & Analytics',
         'Open to All New Ideas',
       ],
-      image: '/attachments/udbhav_img/hackathon-guidelines.webp',
-      imageKicker: 'Guidelines',
-      list: [
-        'Technology & Intelligent Systems: AI & Machine Learning – smart systems, predictive models and neural networks',
-        'Technology & Intelligent Systems: Internet of Things (IoT) – smart campus solutions, wearables and waste tracking',
-        'Technology & Intelligent Systems: Quantum Cryptography – quantum-safe encryption and secure communication',
-        'Digital Security & Financial Innovation: Cybersecurity & Privacy – secure applications, phishing protection and threat detection',
-        'Digital Security & Financial Innovation: Blockchain & FinTech – smart contracts, decentralized applications and digital trust systems',
-        'Software, Data & Innovation: Web & App Development – user-friendly applications, portals and offline-first mobile experiences',
-        'Software, Data & Innovation: Data Science & Analytics – data visualization, dashboards, social media analysis and predictions',
-        'Software, Data & Innovation: Open to All New Ideas – creative, out-of-the-box solutions for real-world challenges',
+      pdfs: [
+        { label: 'Hackathon Guidelines', url: '/attachments/udbhav_img/udbhav hackthon ..pdf' },
       ],
-      pdf: '/attachments/udbhav_img/Hackathon2027%20%20%20COMP%20UG.pdf',
-      pdfLabel: 'View PDF',
     },
   },
   {
@@ -1396,7 +1414,11 @@ const EVENTS = [
     info: {
       dept: 'Department of Commerce & Management',
       list: ['Business Quiz', 'Stock Game', 'Idea Generation', 'Market Makers', 'Young Manager'],
+      subs: ['Business Quiz', 'Stock Game', 'Idea Generation', 'Market Makers', 'Young Manager'],
       desc: 'UDBHAV PRABANDH is the commerce & management arena, presented by the Department of Commerce & Management. Five back-to-back contests test how sharply you think on your feet — from reading the room in the Business Quiz to managing risk in the Stock Game and Market Makers, pitching in Idea Generation, and proving your judgement in Young Manager. Read fast, decide faster.',
+      pdfs: [
+        { label: 'Prabandh Guidelines', url: '/attachments/udbhav_img/UDBHAV PRABANDH.pdf' },
+      ],
     },
   },
   {
@@ -1413,7 +1435,6 @@ const EVENTS = [
         'Synapse categories: Chemistry Innovations, Physics & Electronics, Life Sciences & Biotech, Environmental Science',
         'Safety first: no hazardous chemicals, open flames, explosives or unsafe electrical setups. Keep your exhibition area clean.',
       ],
-      listKicker: 'Competitions',
       subsKicker: 'Competitions',
       subs: [
         'Molecule Master',
@@ -1422,17 +1443,9 @@ const EVENTS = [
         'Microworld Explorer',
         'Synapse Science Expo',
       ],
-      list: [
-        'Molecule Master (Group of 3): Build correct molecular geometry with ball-and-stick models. Organic, inorganic or bioinorganic.',
-        'Machine Periodic Table (Group of 3): Form meaningful words from element symbols, such as H, He, Na and Cl. Show each element\'s name too.',
-        'Cell Creation Challenge (Group of up to 3): Build a plant, animal or microbial cell on site with your own craft materials. Pre-made models are not allowed.',
-        'Microworld Explorer (Individual): Observe prepared slides under organizer microscopes. Identify each specimen and note its key feature.',
-        'Synapse Science Expo (Group of 2 to 4, Degree and PG students): Register your project before the deadline. Original, safe, eco-friendly models only.',
+      pdfs: [
+        { label: 'Rasayan Competition Booklet', url: '/attachments/udbhav_img/Udhbav Rasayan.pdf' },
       ],
-      image: '/attachments/udbhav_img/rasayan-guidelines.webp',
-      imageKicker: 'Guidelines',
-      pdf: '/attachments/udbhav_img/Udbhav%20Rasayan%20Competition%20Programme%20Booklet.pdf',
-      pdfLabel: 'View Guidelines',
     },
   },
   {
@@ -1443,7 +1456,12 @@ const EVENTS = [
     img: 'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=400&q=60',
     info: {
       dept: 'Department of Electronics',
-      desc: 'The Electronics segment is presented by the Department of Electronics. Expect circuits, quick-fire hardware builds, and innovation challenges set against the clock — wire it, test it, and make it work before the buzzer. (Full contest line-up to be confirmed by the department.)',
+      desc: 'The Electronics segment is presented by the Department of Electronics. Expect circuits, quick-fire hardware builds, and innovation challenges set against the clock — wire it, test it, and make it work before the buzzer.',
+      subsKicker: 'Events',
+      subs: ['Circuit Making (Circuitrix)', 'AI Humanoid Robotics: RoboWarz', 'Visual Programming & Python'],
+      pdfs: [
+        { label: 'Electronics Fest Guidelines', url: '/attachments/udbhav_img/udbhav syntron.pdf' },
+      ],
     },
   },
   {
@@ -1455,6 +1473,9 @@ const EVENTS = [
     info: {
       dept: 'Bio-Tech, Chemistry & Electronics',
       desc: 'Details for UDBHAV SYNAPSE will be announced soon. Register to get updates.',
+      pdfs: [
+        { label: 'Synapse Science Expo Guidelines', url: '/attachments/udbhav_img/Udbhav%20Rasayan%20Competition%20Programme%20Booklet.pdf#page=3' },
+      ],
     },
   },
   {
@@ -1466,17 +1487,32 @@ const EVENTS = [
     info: {
       dept: 'Debating & Quiz Club',
       desc: 'FINE ARTS & LITERARY is where story leads and craft follows — writing, art, and stage pieces that tell a whole story in a few minutes or a single scene. Bring the words, the brush, and the voice; the best work here is the work that makes the room stop and listen.',
+      subsKicker: 'Events',
+      subs: ['JAM (Just A Minute)', 'News Decode', 'Mind Masters', 'Story Sparks'],
+      pdfs: [
+        { label: 'Fine & Literary Arts Guidelines', url: '/attachments/udbhav_img/udbhav pragna.pdf' },
+      ],
     },
   },
   {
     name: 'UDBHAV KALA',
     tag: 'Dramatic Association',
-    c1: '#f2c230',
+    c1: '#ffbf00',
     c2: '#2b7fb8',
     img: 'https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=400&q=60',
     info: {
       dept: 'Dramatic',
-      desc: 'INFORMAL EVENTS are the open, anything-goes side of UDBHAV — games, surprise contests, and on-the-spot fun open to every student across classes and crews. No prep required: show up, jump in, and keep the energy up between the main stages. (Full line-up of informal games to be announced.)',
+      subs: [
+        'MOVIE & SPORTS QUIZ',
+        'TREASURE HUNT',
+        'SPOT PHOTOGRAPHY',
+        'SOLO AND GROUP DANCE',
+        'SOLO AND GROUP SINGING',
+        'RAMP WALK',
+      ],
+      pdfs: [
+        { label: 'Kala Guidelines', url: '/attachments/udbhav_img/UDBHAV KALA.pdf' },
+      ],
     },
   },
   {
@@ -1487,7 +1523,12 @@ const EVENTS = [
     img: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&q=60',
     info: {
       dept: 'PG Computer Science',
-      desc: 'Details for UDBHAV YUKTHI will be announced soon. Register to get updates.',
+      desc: 'Innovative Minds | Dynamic Ideas | A Tech-Driven Tomorrow. Compete in UI/UX Design, Code Clash and Tech Quiz.',
+      subsKicker: 'Events',
+      subs: ['UI/UX Design Challenge', 'Code Clash', 'Tech Quiz'],
+      pdfs: [
+        { label: 'Yukthi Guidelines', url: '/attachments/udbhav_img/Udbhav Yukthi.pdf' },
+      ],
     },
   },
 ];
@@ -2249,6 +2290,7 @@ function EventSlider() {
   const ev = book === null ? null : EVENTS[book];
   const info = ev?.info || {};
   const subs = info.subs || info.list || [];
+  const pdfs = info.pdfs || [];
   // markup order is bottom page first; reading order is page 1, 2, 3
   const leafClass = (page) => `bk-leaf${page < turned ? ' is-turned' : ''}`;
 
@@ -2357,18 +2399,13 @@ function EventSlider() {
             }}
             onPointerCancel={() => (swipeStart.current = null)}
           >
-            {/* page 3 (bottom of the stack) */}
+            {/* page 3 (bottom of the stack): register only */}
             <div className={leafClass(2)} style={{ '--z': '2px' }}>
               <div className="bk-face bk-front">
                 <div className="bk-content">
                   <div className="bk-kicker">Register</div>
-                  <p className="bk-desc3">Secure your slot before registration closes on 5 February 2027.</p>
+                  <p className="bk-desc3">Interested participants are requested to register here.</p>
                   <div className="bk-actions">
-                    {info.pdf && (
-                      <a className="bk-btn" href={info.pdf} target="_blank" rel="noopener">
-                        {info.pdfLabel || 'View PDF'}
-                      </a>
-                    )}
                     <a className="bk-btn bk-btn-primary" href={REGISTER_URL} target="_blank" rel="noopener">
                       Register Here
                     </a>
@@ -2377,25 +2414,33 @@ function EventSlider() {
               </div>
               <div className="bk-face bk-back" />
             </div>
-            {/* page 2 */}
+            {/* page 2: view and download PDFs */}
             <div className={leafClass(1)} style={{ '--z': '4px' }}>
               <div className="bk-face bk-front">
                 <div className="bk-content">
                   <div className="bk-kicker">Guidelines</div>
-                  <div className="bk-doc">
-                    <div className="bk-doc-icon" aria-hidden="true">PDF</div>
-                    <div className="bk-doc-caption">
-                      <strong>{ev.name} Guidelines</strong>
-                      <span>{info.pdf ? 'Document · PDF' : 'Will be shared soon'}</span>
-                    </div>
-                  </div>
-                  {info.pdf ? (
-                    <a className="bk-btn bk-btn-primary" href={info.pdf} download>
-                      Download guidelines
-                    </a>
-                  ) : (
+                  {pdfs.length === 0 && (
                     <span className="bk-btn" aria-disabled="true">Coming soon</span>
                   )}
+                  <div className="bk-doc-list">
+                    {pdfs.map((p) => (
+                      <div className="bk-doc" key={p.url}>
+                        <div className="bk-doc-icon" aria-hidden="true">PDF</div>
+                        <div className="bk-doc-caption">
+                          <strong>{p.label}</strong>
+                          <span>Document · PDF</span>
+                        </div>
+                        <div className="bk-doc-btns">
+                          <a className="bk-btn" href={p.url} target="_blank" rel="noopener">
+                            View {p.label}
+                          </a>
+                          <a className="bk-btn bk-btn-primary bk-doc-dl" href={p.url} download>
+                            Download
+                          </a>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                   {info.desc && <p className="bk-desc">{info.desc}</p>}
                   <InfoBody info={info} />
                 </div>
@@ -2512,7 +2557,7 @@ function TicketFace({ inert = false }) {
         <div className="tk-qr">
           <img src="/attachments/udbhav_img/qr.jpeg" alt="Scan to register QR code" width={200} height={200} loading="lazy" />
         </div>
-        <small>SCAN TO REGISTER</small>
+        <small>FOR MORE UPDATES</small>
       </div>
     </div>
   );
@@ -2759,7 +2804,7 @@ export default function Home() {
             alt="UDBHAV 2027"
           />
           <div className="btns">
-            <Link className="btn btn-primary" href="/events">EVENTS</Link>
+            <a className="btn btn-primary" href="#stage">EVENTS</a>
             <span className="btn btn-outline">7 &amp; 8 January 2027</span>
           </div>
         </div>
@@ -2796,7 +2841,7 @@ export default function Home() {
         <span>Scroll —</span>
       </div>
 
-      {/* TEXT MARQUEE (right -> left, seamless loop) */}
+      {/* TEXT MARQUEE (right -> left, seamless loop)
       <div className="marquee" aria-label="Udbhav 2027 announcements">
         <div className="marquee-track">
           {MARQUEE_ROW.map((item, i) => (
@@ -2806,7 +2851,7 @@ export default function Home() {
             </span>
           ))}
         </div>
-      </div>
+      </div> */}
 
       <Reveal className={videoMissing ? 'countdown no-video' : 'countdown'}>
         <div className="cc-left">
