@@ -1356,15 +1356,18 @@ const BRANDS = [
   { src: '/attachments/udbhav_img/kc.png', label: 'kc', url: '' },
   { src: '/attachments/udbhav_img/tg.webp', label: 'tg', url: '' },
   { src: '/attachments/udbhav_img/exccell.png', label: 'exccell', url: '' },
-  { src: '/attachments/udbhav_img/kvyb.png', label: 'Telugu Charity Trust', url: '' },
+  { src: '/attachments/udbhav_img/kvyb.png', label: 'kvb', url: '' },
   { src: '/attachments/udbhav_img/eagle.png', label: 'Eagle Coats', url: '' },
-  { src: '/attachments/udbhav_img/ykn.png', label: 'Karur Vysya Bank', url: '' },
-  { src: '/attachments/udbhav_img/pf.png', label: 'KC Overseas Education', url: '' },
-  { src: '/attachments/udbhav_img/eenadu.png', label: 'Telugu Charity Trust', url: '' },
-  { src: '/attachments/udbhav_img/ee fm.png', label: 'Eagle Coats', url: '' },
-  { src: '/attachments/udbhav_img/etv.png', label: 'Karur Vysya Bank', url: '' },
-  { src: '/attachments/udbhav_img/crown.png', label: 'KC Overseas Education', url: '' },
-  { src: '/attachments/udbhav_img/se.png', label: 'Telugu Charity Trust', url: '' },
+  { src: '/attachments/udbhav_img/ykn.png', label: 'yt', url: '' },
+  { src: '/attachments/udbhav_img/pf.png', label: 'pf', url: '' },
+  { src: '/attachments/udbhav_img/eenadu.png', label: 'eenadu', url: '' },
+  { src: '/attachments/udbhav_img/ee fm.png', label: 'ee fm ', url: '' },
+  { src: '/attachments/udbhav_img/etv.png', label: 'etv', url: '' },
+  { src: '/attachments/udbhav_img/crown.png', label: 'crown', url: '' },
+  { src: '/attachments/udbhav_img/se.png', label: 'se', url: '' },
+  { src: '/attachments/udbhav_img/cb.png', label: 'canara bank', url: '' },
+  { src: '/attachments/udbhav_img/sbi.png', label: 'sbi bank', url: '' },
+  { src: '/attachments/udbhav_img/nrc.png', label: 'naredco', url: '' },
 ];
 const BRAND_ROW = [...BRANDS, ...BRANDS];
 
@@ -1474,7 +1477,7 @@ const EVENTS = [
       dept: 'Bio-Tech, Chemistry & Electronics',
       desc: 'Details for UDBHAV SYNAPSE will be announced soon. Register to get updates.',
       pdfs: [
-        { label: 'Synapse Science Expo Guidelines', url: '/attachments/udbhav_img/Udbhav%20Rasayan%20Competition%20Programme%20Booklet.pdf#page=3' },
+        { label: 'Synapse Science Expo Guidelines', url: '/attachments/udbhav_img/udbhav synapse.pdf' },
       ],
     },
   },
@@ -1505,7 +1508,7 @@ const EVENTS = [
       subs: [
         'MOVIE & SPORTS QUIZ',
         'TREASURE HUNT',
-        'SPOT PHOTOGRAPHY',
+        '',
         'SOLO AND GROUP DANCE',
         'SOLO AND GROUP SINGING',
         'RAMP WALK',
@@ -2555,7 +2558,7 @@ function TicketFace({ inert = false }) {
 
       <div className="tk-stub">
         <div className="tk-qr">
-          <img src="/attachments/udbhav_img/qr.jpeg" alt="Scan to register QR code" width={200} height={200} loading="lazy" />
+          <img src="/attachments/udbhav_img/qrcode.png" alt="Scan to register QR code" width={200} height={200} loading="lazy" />
         </div>
         <small>FOR MORE UPDATES</small>
       </div>
