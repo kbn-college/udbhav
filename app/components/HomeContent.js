@@ -1087,24 +1087,6 @@ const css = `
     to   { opacity: 1; transform: none; }
   }
 
-  /* mobile */
-  @media (max-width: 720px) {
-    .tk-section { padding: 48px 12px 56px; }
-    .tk-main { flex-basis: 76.5%; padding: 26px 0 26px 22px; }
-    .tk-admit { font-size: 9px; letter-spacing: .2em; }
-    .tk-title { font-size: clamp(28px, 9vw, 44px); }
-    .tk-tagline { font-size: 8px; letter-spacing: .14em; }
-    .tk-info { gap: 14px 18px; margin-top: 20px; }
-    .tk-value { font-size: 13px; }
-    .tk-label { font-size: 8px; }
-    .tk-actions { margin-top: 20px; gap: 10px; }
-    .tk-pill { height: 42px; padding: 0 14px; font-size: 13px; }
-    .tk-stub { padding: 6px; gap: 6px; }
-    .tk-qr { padding: 6px; border-radius: 12px; }
-    .tk-qr img { width: 56px; height: 56px; }
-    .tk-stub small { font-size: 6px; letter-spacing: .1em; text-align: center; }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .tk-ticket { animation: none; }
     .tk-piece { animation: none; }
@@ -1337,6 +1319,49 @@ const css = `
   .bk-doc { border: 2px solid #000; background: #fff; }
   .bk-doc-icon { font-weight: 900 !important; }
   .bk-cover-name, .bk-cover-tag, .bk-cover-top { font-weight: 900 !important; }
+
+  /* ---------- Latest tweaks ---------- */
+  .cc-grid{flex-wrap:nowrap !important}
+  @media (max-width:560px){
+    .cc-grid{gap:8px}
+    .cc-tile{flex:1 1 0;max-width:none;min-width:0;padding:14px 4px 12px}
+    .cc-num{font-size:clamp(24px,8vw,38px)}
+    .cc-cap{font-size:8px;letter-spacing:.14em}
+  }
+
+  /* nav Instagram icon */
+  .nav .r a{display:inline-flex;align-items:center;gap:6px}
+  .nav .r svg{width:18px;height:18px;display:block}
+
+  /* bigger "Brand Partners" heading */
+  .bd-head{font-size:clamp(13px,1.5vw,16px);letter-spacing:.26em}
+  @media (max-width:560px){
+    .bd-head{font-size:12px;letter-spacing:.2em}
+  }
+
+  /* ticket: horizontal-style layout on mobile, stub along the bottom */
+  @media (max-width:720px){
+    .tk-section{padding:32px 14px 40px}
+    .tk-face{flex-direction:column;border-radius:20px}
+    .tk-main{flex:0 0 auto;width:100%;padding:24px 22px 18px;justify-content:flex-start}
+    .tk-admit{font-size:10px;letter-spacing:.18em}
+    .tk-title{font-size:clamp(34px,11vw,52px);margin-top:8px}
+    .tk-tagline{font-size:9px;letter-spacing:.12em;line-height:1.5}
+    .tk-info{gap:12px 24px;margin-top:16px}
+    .tk-label{font-size:9px}
+    .tk-value{font-size:15px}
+    .tk-actions{margin-top:18px;gap:8px}
+    .tk-pill{height:40px;padding:0 12px;font-size:13px}
+    .tk-divider,.tk-notch{display:none}
+    .tk-stub{
+      flex:0 0 auto;flex-direction:row;justify-content:space-between;
+      padding:14px 22px;gap:14px;
+      border-top:2px dashed #cfc3b4;
+    }
+    .tk-qr{padding:6px;border-radius:12px}
+    .tk-qr img{width:60px;height:60px}
+    .tk-stub small{font-size:8px;letter-spacing:.14em;text-align:right}
+  }
 `;
 
 /* ============================================================
@@ -1347,6 +1372,7 @@ const css = `
 const HERO_POSTER_INLINE = 'PASTE_YOUR_ORIGINAL_BASE64_STRING_HERE';
 
 const REGISTER_URL = 'https://forms.gle/FRtR15uw3GDFC2N57';
+const INSTAGRAM_URL = 'https://www.instagram.com/kbn_udbhav?fqnt=MXg3dWM4cDB1dDdvZQ%3D%3D';
 
 // Coordinators shown on page 3 of each event's book.
 const COORDINATORS = {
@@ -1398,7 +1424,7 @@ const EVENTS = [
     img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=400&q=60',
     info: {
       dept: 'Department of Computer Science & Applications',
-     
+
       subsKicker: 'CODESPARK Themes',
       subs: [
         'AI & Machine Learning',
@@ -1438,7 +1464,7 @@ const EVENTS = [
     img: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=400&q=60',
     info: {
       dept: 'Biotechnology & Chemistry',
-     
+
       subsKicker: 'Competitions',
       subs: [
         'Molecule Master',
@@ -1524,7 +1550,7 @@ const EVENTS = [
     img: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&q=60',
     info: {
       dept: 'PG Computer Science',
-     
+
       subsKicker: 'Events',
       subs: ['UI/UX Design Challenge', 'Code Clash', 'Tech Quiz'],
       pdfs: [
@@ -2535,10 +2561,6 @@ function TicketFace({ inert = false }) {
             <span className="tk-label">Venue</span>
             <span className="tk-value">KBN College, Vijayawada</span>
           </div>
-          <div>
-            <span className="tk-label">Venue</span>
-            <span className="tk-value">KBN College, Vijayawada</span>
-          </div>
         </div>
 
         <div className="tk-actions">
@@ -2774,7 +2796,21 @@ export default function Home() {
           <span>#KBNCOLLEGE</span>
           <span className="sep">·</span>
         </div>
-        <div className="r"></div> <a href={REGISTER_URL}>Register</a>
+        <div className="r">
+          <a
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            title="Instagram"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+        </div>
       </div>
 
       <main>
