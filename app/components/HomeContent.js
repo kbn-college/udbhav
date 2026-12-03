@@ -1347,6 +1347,19 @@ const css = `
 const HERO_POSTER_INLINE = 'PASTE_YOUR_ORIGINAL_BASE64_STRING_HERE';
 
 const REGISTER_URL = 'https://forms.gle/FRtR15uw3GDFC2N57';
+
+// Coordinators shown on page 3 of each event's book.
+const COORDINATORS = {
+  'UDBHAV HACKATHON': ['Mr. R. Ravindra'],
+  'UDBHAV PRABANDH': ['Dr. K. Siva Prakash'],
+  'UDBHAV RASAYAN': ['Dr. O. Sailaja', 'Dr. M. Teja'],
+  'UDBHAV SYNTRON': ['Mr. R. Uday Kumar'],
+  'UDBHAV SYNAPSE': ['Dr. O. Sailaja', 'Dr. M. Teja', 'Mr. R. Uday Kumar'],
+  'UDBHAV PRAGNA': ['Mr. M. Jayavardhan'],
+  'UDBHAV KALA': ['Dr. S. Venkatesh'],
+  'UDBHAV YUKTHI': ['Dr. V. T. Ram Pavan Kumar'],
+};
+
 const hideOnError = (e) => {
   e.currentTarget.style.display = 'none';
 };
@@ -1385,14 +1398,8 @@ const EVENTS = [
     img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=400&q=60',
     info: {
       dept: 'Department of Computer Science & Applications',
-      desc: 'Form a group of 3 and take part in the Hackathon. Students, innovators and entrepreneurs from the same college or different colleges can form a team. Choose one theme from the next page and build your solution.',
-      facts: [
-        'Event type: Group event',
-        'Team size: 3 persons per group',
-        'Eligibility: Students, innovators and entrepreneurs from the same or different colleges',
-        'Number of prizes: 3',
-      ],
-      subsKicker: 'Themes',
+     
+      subsKicker: 'CODESPARK Themes',
       subs: [
         'AI & Machine Learning',
         'Internet of Things (IoT)',
@@ -1418,7 +1425,6 @@ const EVENTS = [
       dept: 'Department of Commerce & Management',
       list: ['Business Quiz', 'Stock Game', 'Idea Generation', 'Market Makers', 'Young Manager'],
       subs: ['Business Quiz', 'Stock Game', 'Idea Generation', 'Market Makers', 'Young Manager'],
-      desc: 'UDBHAV PRABANDH is the commerce & management arena, presented by the Department of Commerce & Management. Five back-to-back contests test how sharply you think on your feet — from reading the room in the Business Quiz to managing risk in the Stock Game and Market Makers, pitching in Idea Generation, and proving your judgement in Young Manager. Read fast, decide faster.',
       pdfs: [
         { label: 'Prabandh Guidelines', url: '/attachments/udbhav_img/UDBHAV PRABANDH.pdf' },
       ],
@@ -1432,19 +1438,13 @@ const EVENTS = [
     img: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=400&q=60',
     info: {
       dept: 'Biotechnology & Chemistry',
-      desc: 'Competitions at UDBHAV RASAYAN 2027. Form a group and compete across five events, with 3 prizes per event.',
-      facts: [
-        'Prizes: 3 per event',
-        'Synapse categories: Chemistry Innovations, Physics & Electronics, Life Sciences & Biotech, Environmental Science',
-        'Safety first: no hazardous chemicals, open flames, explosives or unsafe electrical setups. Keep your exhibition area clean.',
-      ],
+     
       subsKicker: 'Competitions',
       subs: [
         'Molecule Master',
         'Machine Periodic Table',
         'Cell Creation Challenge',
         'Microworld Explorer',
-        'Synapse Science Expo',
       ],
       pdfs: [
         { label: 'Rasayan Competition Booklet', url: '/attachments/udbhav_img/Udhbav Rasayan.pdf' },
@@ -1459,9 +1459,8 @@ const EVENTS = [
     img: 'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=400&q=60',
     info: {
       dept: 'Department of Electronics',
-      desc: 'The Electronics segment is presented by the Department of Electronics. Expect circuits, quick-fire hardware builds, and innovation challenges set against the clock — wire it, test it, and make it work before the buzzer.',
       subsKicker: 'Events',
-      subs: ['Circuit Making (Circuitrix)', 'AI Humanoid Robotics: RoboWarz', 'Visual Programming & Python'],
+      subs: ['Circuit Making (Circuitrix)', 'AI Humanoid Robotics: RoboWarz'],
       pdfs: [
         { label: 'Electronics Fest Guidelines', url: '/attachments/udbhav_img/udbhav syntron.pdf' },
       ],
@@ -1475,7 +1474,7 @@ const EVENTS = [
     img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=400&q=60',
     info: {
       dept: 'Bio-Tech, Chemistry & Electronics',
-      desc: 'Details for UDBHAV SYNAPSE will be announced soon. Register to get updates.',
+      desc: 'The science Expo',
       pdfs: [
         { label: 'Synapse Science Expo Guidelines', url: '/attachments/udbhav_img/udbhav synapse.pdf' },
       ],
@@ -1489,9 +1488,8 @@ const EVENTS = [
     img: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=400&q=60',
     info: {
       dept: 'Debating & Quiz Club',
-      desc: 'FINE ARTS & LITERARY is where story leads and craft follows — writing, art, and stage pieces that tell a whole story in a few minutes or a single scene. Bring the words, the brush, and the voice; the best work here is the work that makes the room stop and listen.',
       subsKicker: 'Events',
-      subs: ['JAM (Just A Minute)', 'News Decode', 'Mind Masters', 'Story Sparks'],
+      subs: ['CREATIVE EXPRESSIONS', 'MIND MASTERS', 'STORY SPARKS ', ],
       pdfs: [
         { label: 'Fine & Literary Arts Guidelines', url: '/attachments/udbhav_img/udbhav pragna.pdf' },
       ],
@@ -1526,7 +1524,7 @@ const EVENTS = [
     img: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&q=60',
     info: {
       dept: 'PG Computer Science',
-      desc: 'Innovative Minds | Dynamic Ideas | A Tech-Driven Tomorrow. Compete in UI/UX Design, Code Clash and Tech Quiz.',
+     
       subsKicker: 'Events',
       subs: ['UI/UX Design Challenge', 'Code Clash', 'Tech Quiz'],
       pdfs: [
@@ -2294,6 +2292,7 @@ function EventSlider() {
   const info = ev?.info || {};
   const subs = info.subs || info.list || [];
   const pdfs = info.pdfs || [];
+  const coords = ev ? COORDINATORS[ev.name] || [] : [];
   // markup order is bottom page first; reading order is page 1, 2, 3
   const leafClass = (page) => `bk-leaf${page < turned ? ' is-turned' : ''}`;
 
@@ -2402,12 +2401,24 @@ function EventSlider() {
             }}
             onPointerCancel={() => (swipeStart.current = null)}
           >
-            {/* page 3 (bottom of the stack): register only */}
+            {/* page 3 (bottom of the stack): coordinators and register */}
             <div className={leafClass(2)} style={{ '--z': '2px' }}>
               <div className="bk-face bk-front">
                 <div className="bk-content">
                   <div className="bk-kicker">Register</div>
                   <p className="bk-desc3">Interested participants are requested to register here.</p>
+                  {coords.length > 0 && (
+                    <>
+                      <div className="bk-kicker bk-kicker--sub">
+                        {coords.length > 1 ? 'Coordinators' : 'Coordinator'}
+                      </div>
+                      <ul className="bk-list">
+                        {coords.map((c) => (
+                          <li key={c}>{c}</li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
                   <div className="bk-actions">
                     <a className="bk-btn bk-btn-primary" href={REGISTER_URL} target="_blank" rel="noopener">
                       Register Here
