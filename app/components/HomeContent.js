@@ -2601,7 +2601,7 @@ function TicketFace({ inert = false }) {
 
 /* Admit ticket you cut by swiping across it. Every swipe adds a cut where it crossed;
    after 5 cuts the ticket resets. Keyboard: Enter / Space adds a cut. */
-const TK_MAX_CUTS = 5;
+const TK_MAX_CUTS = 15;
 const TK_MIN_SWIPE = 40; // px a pointer must travel to count as a swipe
 const TK_RESET_DELAY = 1200;
 const TK_SQUARE = [[0, 0], [1, 0], [1, 1], [0, 1]]; // ticket face in normalised (0-1) coordinates
