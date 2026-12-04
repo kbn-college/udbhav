@@ -1450,6 +1450,8 @@ const css = `
   .gx-blob-b{width:220px;height:220px;background:#ffc83d;bottom:-90px;left:-40px;}
   .gx-close{position:relative;z-index:1;background:rgba(0,0,0,.35);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:30px;padding:10px 18px;font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;}
   .gx-close:hover{background:#ff2d7a;border-color:#ff2d7a;}
+  .gx-close-bottom{position:relative;z-index:1;background:rgba(244, 233, 233, 0.35);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:30px;margin:10px;padding:15px 18px;font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;}
+  .gx-close-bottom:hover{background:#ff2d7a;border-color:#ff2d7a;}
   .gx-eyebrow{position:relative;z-index:1;margin-top:34px;font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#fff;opacity:.9;}
   .gx-title{position:relative;z-index:1;margin-top:10px;font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;font-size:clamp(38px,9vw,78px);line-height:.92;text-transform:uppercase;text-shadow:0 6px 24px rgba(0,0,0,.35);}
   .gx-dept{position:relative;z-index:1;margin-top:12px;font-size:16px;opacity:.95;}
@@ -2797,6 +2799,7 @@ function GuidelinePage({ ev, onClose }) {
           )}
 
           <div className="gx-foot">
+            <button className="gx-close-bottom" type="button" onClick={onClose}>&times; Back</button> 
             <a className="gx-reg" href={REGISTER_URL} target="_blank" rel="noopener">Register now &rarr;</a>
           </div>
         </main>
