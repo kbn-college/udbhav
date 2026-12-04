@@ -1118,8 +1118,8 @@ const css = `
 
   .bk-stage {
     position: relative; z-index: 1;
-    width: min(900px, 100%);
-    height: min(600px, calc(100vh - 40px));
+    width: min(440px, 100%);
+    height: min(640px, calc(100vh - 40px));
     perspective: 2200px;
   }
 
@@ -1362,6 +1362,21 @@ const css = `
     .tk-qr img{width:60px;height:60px}
     .tk-stub small{font-size:8px;letter-spacing:.14em;text-align:right}
   }
+
+
+  /* ---------- Auto-fit guideline cards to the book width ---------- */
+  .bk-doc{flex-wrap:wrap;gap:12px;padding:12px;}
+  .bk-doc-icon{flex:none;width:44px;height:56px;}
+  .bk-doc-caption{flex:1 1 140px;min-width:0;}
+  .bk-doc-caption strong{overflow-wrap:anywhere;word-break:break-word;line-height:1.2;font-size:clamp(13px,3.6vw,16px);}
+  .bk-doc-caption span{white-space:normal;}
+  .bk-doc-btns{margin-left:0;width:100%;flex-direction:column;gap:8px;}
+  .bk-doc-btns .bk-btn,.bk-doc-dl{width:100%;margin-left:0;text-align:center;white-space:normal;line-height:1.3;}
+  .bk-btn{overflow-wrap:anywhere;}
+
+  /* ---------- Event lists: one item per line ---------- */
+  .bk-list{flex-direction:column;flex-wrap:nowrap;gap:8px;}
+  .bk-list li{align-self:flex-start;max-width:100%;overflow-wrap:anywhere;}
 `;
 
 /* ============================================================
@@ -1616,14 +1631,23 @@ function Brand({ src, label, url, hidden }) {
 }
 
 /* Countdown to the opening day, pinned to IST. */
+
 function Countdown() {
   const [t, setT] = useState({ d: 0, h: '00', m: '00', s: '00' });
 
   useEffect(() => {
+    // Target: 7 January 2027, 00:00 IST.
     const target = new Date('2027-01-07T00:00:00+05:30');
     const pad = (n) => (n < 10 ? '0' + n : '' + n);
+    let id;
     const tick = () => {
-      let diff = Math.max(0, Math.floor((target - new Date()) / 1000));
+      const raw = target - new Date();
+      if (raw <= 0) {
+        clearInterval(id);
+        setT({ d: '00', h: '00', m: '00', s: '00' });
+        return;
+      }
+      let diff = Math.floor(raw / 1000);
       const d = Math.floor(diff / 86400);
       diff -= d * 86400;
       const h = Math.floor(diff / 3600);
@@ -1633,7 +1657,7 @@ function Countdown() {
       setT({ d, h: pad(h), m: pad(m), s: pad(diff) });
     };
     tick();
-    const id = setInterval(tick, 1000);
+    id = setInterval(tick, 1000);
     return () => clearInterval(id);
   }, []);
 
@@ -2735,7 +2759,7 @@ function Ticket() {
             </div>
           ))}
       </div>
-      <p className="tk-hint">Swipe any direction to cut it · 5 cuts and it resets</p>
+      <p className="tk-hint">Swipe any direction to cut it · 15 cuts and it resets</p>
     </section>
   );
 }
