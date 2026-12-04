@@ -1720,7 +1720,7 @@ const BRANDS = [
   { src: '/attachments/udbhav_img/cb.png', label: 'canara bank', url: '' },
   { src: '/attachments/udbhav_img/sbi.png', label: 'sbi bank', url: '' },
   { src: '/attachments/udbhav_img/nrc.png', label: 'naredco', url: '' },
-  { src: '/attachments/udbhav_img/vxl.png', label: 'vxl', url: '' },
+  { src: '/attachments/udbhav_img/vxlit.png', label: 'vxl', url: '' },
   { src: '/attachments/udbhav_img/crown.png', label: 'crown', url: '' },
   { src: '/attachments/udbhav_img/so.png', label: 'so', url: '' },
    { src: '/attachments/udbhav_img/sa.png', label: 'sa', url: '' },
