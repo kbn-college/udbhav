@@ -1636,6 +1636,27 @@ const css = `
   .bg-swatch:focus-visible{outline:2px solid #fff;outline-offset:2px;}
   .bg-swatch.is-active{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.35);}
   @media (max-width:560px){ .bg-dd-btn{height:22px;padding:0 7px;font-size:9px;} .bg-dd-menu{min-width:140px;} }
+
+  /* ---------- REGISTER hover tooltip ---------- */
+  .reg-wrap{position:relative;display:inline-block;text-decoration:none;}
+  .reg-tip{
+    position:absolute;left:50%;bottom:calc(100% + 14px);
+    transform:translate(-50%,6px);
+    opacity:0;pointer-events:none;white-space:nowrap;
+    background:#ffffff;color:#000;
+    font-family:var(--font-space-mono),monospace;font-size:12px;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;
+    padding:9px 16px;border-radius:8px;
+    box-shadow:0 8px 24px rgba(0,0,0,.35);
+    transition:opacity .2s ease,transform .2s ease;
+    z-index:5;
+  }
+  .reg-tip::after{
+    content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);
+    border:7px solid transparent;border-top-color:#ffffff;
+  }
+  .reg-wrap:hover .reg-tip,
+  .reg-wrap:focus-visible .reg-tip{opacity:1;transform:translate(-50%,0);}
 `;
 
 /* ============================================================
@@ -1662,16 +1683,23 @@ const BG_THEMES = [
   { name: 'White',    page: '#ffffff', nav: '#e4e4ea', tile: '#ffffff', text: '#15121a' },
 ];
 
-// Coordinators shown on page 3 of each event's book.
+// Coordinators shown on page 3 of each event's book. Each entry is [name, phone].
 const COORDINATORS = {
-  'UDBHAV HACKATHON': ['Mr. R. Ravindra','7981064500'],
-  'UDBHAV PRABANDH': ['Dr. K. Siva Prakash','9866696277'],
-  'UDBHAV RASAYAN': ['Dr. O. Sailaja', '9985019882','Dr. M. Teja','9704090851'],
-  'UDBHAV SYNTRON': ['Mr. R. Uday Kumar','9491543772'],
-  'UDBHAV SYNAPSE': ['Dr. O. Sailaja','9985019882', 'Dr. M. Teja','9704090851', 'Mr. R. Uday Kumar','9491543772'],
-  'UDBHAV PRAGNA': ['Mr. M. Jayavardhan','9290207799'],
-  'UDBHAV KALA': ['Dr. S. Venkatesh','9885766676'],
-  'UDBHAV YUKTHI': ['Dr. V. T. Ram Pavan Kumar','9985103102'],
+  'UDBHAV HACKATHON': [['Mr. R. Ravindra', '7981064500']],
+  'UDBHAV PRABANDH': [['Dr. K. Siva Prakash', '9866696277']],
+  'UDBHAV RASAYAN': [
+    ['Dr. O. Sailaja', '9985019882'],
+    ['Dr. M. Teja', '9704090851'],
+  ],
+  'UDBHAV SYNTRON': [['Mr. R. Uday Kumar', '9491543772']],
+  'UDBHAV SYNAPSE': [
+    ['Dr. O. Sailaja', '9985019882'],
+    ['Dr. M. Teja', '9704090851'],
+    ['Mr. R. Uday Kumar', '9491543772'],
+  ],
+  'UDBHAV PRAGNA': [['Mr. M. Jayavardhan', '9290207799']],
+  'UDBHAV KALA': [['Dr. S. Venkatesh', '9885766676']],
+  'UDBHAV YUKTHI': [['Dr. V. T. Ram Pavan Kumar', '9985103102']],
 };
 
 const hideOnError = (e) => {
@@ -2798,8 +2826,10 @@ function GuidelinePage({ ev, onClose }) {
                 </div>
               </div>
               <div className="gx-coords">
-                {coords.map((c) => (
-                  <span key={c} className="gx-coord">{c}</span>
+                {coords.map(([name, phone]) => (
+                  <span key={name} className="gx-coord">
+                    {name} · {phone}
+                  </span>
                 ))}
               </div>
             </section>
@@ -2844,6 +2874,27 @@ function EventSlider() {
     return () => document.documentElement.classList.remove('bk-lock');
   }, [openIdx]);
 
+  // Browser Back while an event is open closes the event instead of leaving the site.
+  useEffect(() => {
+    const onPop = () => setOpenIdx(null);
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  const openEvent = (i) => {
+    window.history.pushState({ udbhavEvent: true }, '');
+    setOpenIdx(i);
+  };
+
+  // Close via the page's buttons or Escape. Removes the history entry we added.
+  const closeEvent = useCallback(() => {
+    if (window.history.state && window.history.state.udbhavEvent) {
+      window.history.back(); // popstate listener above clears openIdx
+    } else {
+      setOpenIdx(null);
+    }
+  }, []);
+
   const renderCard = (ev, i) => (
     <button
       key={ev.name}
@@ -2851,7 +2902,7 @@ function EventSlider() {
       className="card"
       style={{ '--c1': ev.c1, '--c2': ev.c2, '--i': i }}
       aria-label={`${ev.name} — open details`}
-      onClick={() => setOpenIdx(i)}
+      onClick={() => openEvent(i)}
     >
       <div className="card__art">
         {ev.img && (
@@ -2909,7 +2960,7 @@ function EventSlider() {
       </section>
 
       {openIdx !== null && EVENTS[openIdx] && (
-        <GuidelinePage ev={EVENTS[openIdx]} onClose={() => setOpenIdx(null)} />
+        <GuidelinePage ev={EVENTS[openIdx]} onClose={closeEvent} />
       )}
     </>
   );
@@ -3301,7 +3352,10 @@ export default function Home() {
           <div className="btns">
             <a className="btn btn-primary" href="#stage">EVENTS</a>
             <span className="btn btn-outline btn-date">7 &amp; 8 January 2027</span>
-           <a href="#"> <span className="btn btn-outline btn-date1">REGISTER</span></a>
+            <a href="#" className="reg-wrap">
+              <span className="btn btn-outline btn-date1">REGISTER</span>
+              <span className="reg-tip" role="tooltip">Registrations are open</span>
+            </a>
           </div>
         </div>
       </section>
