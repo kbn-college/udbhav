@@ -1455,6 +1455,7 @@ const css = `
   .gx-eyebrow{position:relative;z-index:1;margin-top:34px;font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#fff;opacity:.9;}
   .gx-title{position:relative;z-index:1;margin-top:10px;font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;font-size:clamp(38px,9vw,78px);line-height:.92;text-transform:uppercase;text-shadow:0 6px 24px rgba(0,0,0,.35);}
   .gx-dept{position:relative;z-index:1;margin-top:12px;font-size:16px;opacity:.95;}
+  .gx-subtitle{position:relative;z-index:1;margin-top:8px;font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;font-size:clamp(20px,3vw,32px);letter-spacing:.08em;text-transform:uppercase;color:#fff;text-shadow:0 4px 18px rgba(120,0,60,.35);}
   .gx-chips{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;}
   .gx-chip{background:rgba(0,0,0,.28);border:2px solid var(--ac);border-radius:14px;padding:10px 14px;min-width:120px;}
   .gx-chip span{display:block;font-family:var(--font-space-mono),monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ac);}
@@ -1888,6 +1889,7 @@ const ACCENTS = ['#ff2d7a', '#9d6bff', '#ffc83d', '#3ddbd9', '#7cff6b', '#ff8a3d
 
 const EVENT_PAGES = {
   'UDBHAV HACKATHON': {
+    subtitle: 'CODESPARK-2027',
     dept: 'Department of Computer Science & Applications',
     quick: [
       ['Team size', '3 per group'],
@@ -2786,6 +2788,7 @@ function GuidelinePage({ ev, onClose }) {
           <button className="gx-close" type="button" onClick={onClose}>&times; Close</button>
           <p className="gx-eyebrow">UDBHAV 2027 · {ev.tag}</p>
           <h1 className="gx-title">{ev.name}</h1>
+          {page.subtitle && <h3 className="gx-subtitle">{page.subtitle}</h3>}
           {page.dept && <p className="gx-dept">{page.dept}</p>}
           {page.quick && page.quick.length > 0 && (
             <div className="gx-chips">
