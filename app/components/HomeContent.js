@@ -278,34 +278,10 @@ const css = `
     border-top:1px solid #16161c;border-bottom:1px solid #16161c;
   }
 
-  /* ---------- text marquee (scrolls right to left, seamless loop) ---------- */
-  .marquee{
-    overflow:hidden;background:#000;white-space:nowrap;padding:14px 0;
-    border-bottom:1px solid #16161c;
-  }
-  .marquee-track{
-    display:inline-flex;align-items:center;width:max-content;
-    animation:scrollX 26s linear infinite;will-change:transform;
-  }
-  .marquee:hover .marquee-track{animation-play-state:paused}
-  .marquee-track span{
-    font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;
-    font-size:clamp(28px,3.6vw,52px);letter-spacing:-.01em;text-transform:uppercase;
-    margin:0 26px;line-height:1;color:#fff;
-  }
-  .marquee-track span:nth-child(3n+1){color:var(--pink)}
-  .marquee-track span:nth-child(3n+2){color:var(--yellow)}
-  .marquee-track span:nth-child(3n){color:var(--purple-soft)}
-  .dia{font-size:.8em;vertical-align:middle;margin:0 6px;color:#fff;opacity:.6}
-  @keyframes scrollX{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-  @media (prefers-reduced-motion: reduce){
-    .marquee-track{animation:none}
-  }
-
   /* ---------- countdown section ---------- */
   .countdown{
     background:linear-gradient(180deg,#06060a 0%,#0a0915 100%);
-    padding:48px 6vw 52px;display:flex;gap:40px;align-items:center;justify-content:space-between;
+    padding:48px 6vw 52px;display:flex;gap:76px;align-items:center;justify-content:center;
     flex-wrap:wrap;
   }
   /* when the countdown video is missing, drop the empty left column and
@@ -313,7 +289,7 @@ const css = `
   .countdown.no-video{flex-direction:column;justify-content:center;align-items:center;gap:20px;text-align:center}
   .countdown.no-video .cc-left{flex:0 1 auto;text-align:center}
   .countdown.no-video .cc-grid{justify-content:center}
-  .cc-left{flex:1;min-width:280px}
+  .cc-left{flex:0 1 auto;min-width:280px}
   .cc-label{font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.34em;
     text-transform:uppercase;color:var(--purple);margin-bottom:14px}
   .cc-title{
@@ -1377,6 +1353,281 @@ const css = `
   /* ---------- Event lists: one item per line ---------- */
   .bk-list{flex-direction:column;flex-wrap:nowrap;gap:8px;}
   .bk-list li{align-self:flex-start;max-width:100%;overflow-wrap:anywhere;}
+
+  /* ---------- Take the Stage: square grid (no sliding) ---------- */
+  .stage .stage-grid{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:20px;max-width:1200px;margin:0 auto;padding:0 6vw;
+  }
+  .stage .stage-grid .card{
+    width:100%;height:auto;aspect-ratio:1 / 1;margin:0;
+    opacity:1;transform:none;
+  }
+  .stage .stage-grid .card:hover{transform:translateY(-6px) scale(1.02);}
+  .stage .stage-grid .card__name{font-size:clamp(18px,2.2vw,28px);}
+  .stage .stage-grid .card__no{font-size:clamp(40px,5vw,64px);}
+  .stage .stage-grid .card__foot{height:52px;}
+  /* always 4 columns; cards shrink on small screens instead of stacking */
+  @media (max-width:760px){
+    .stage .stage-grid{gap:10px;padding:0 4vw;}
+    .stage .stage-grid .card__name{font-size:clamp(11px,3.2vw,16px);}
+    .stage .stage-grid .card__tag{font-size:10px;}
+    .stage .stage-grid .card__top{font-size:8px;}
+    .stage .stage-grid .card__no{display:none;}
+    .stage .stage-grid .card__art{padding:10px;}
+    .stage .stage-grid .card__foot{height:40px;padding:0 8px;}
+    .stage .stage-grid .card__foot small{font-size:8px;letter-spacing:.06em;}
+    .stage .stage-grid .card__btn{width:22px;height:22px;}
+    .stage .stage-grid .card__btn svg{width:10px;height:10px;}
+  }
+
+  /* ---------- Bigger play icons on the stage cards ---------- */
+  .card__btn{width:52px;height:52px;}
+  .card__btn svg{width:22px;height:22px;}
+  .stage .stage-grid .card__btn{width:52px;height:52px;}
+  .stage .stage-grid .card__btn svg{width:22px;height:22px;}
+  .stage .stage-grid .card__foot{height:64px;}
+  @media (max-width:760px){
+    .stage .stage-grid .card__btn{width:34px;height:34px;}
+    .stage .stage-grid .card__btn svg{width:14px;height:14px;}
+    .stage .stage-grid .card__foot{height:52px;}
+  }
+
+  /* ---------- Phones: bigger stage cards (2 per row) ---------- */
+  @media (max-width:560px){
+    .stage .stage-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:0 5vw;}
+    .stage .stage-grid .card__name{font-size:clamp(20px,6.2vw,28px);}
+    .stage .stage-grid .card__tag{font-size:13px;}
+    .stage .stage-grid .card__top{font-size:11px;}
+    .stage .stage-grid .card__no{display:block;font-size:56px;}
+    .stage .stage-grid .card__art{padding:14px;}
+    .stage .stage-grid .card__foot{height:60px;padding:0 12px 0 14px;}
+    .stage .stage-grid .card__foot small{font-size:11px;}
+    .stage .stage-grid .card__btn{width:42px;height:42px;}
+    .stage .stage-grid .card__btn svg{width:17px;height:17px;}
+  }
+
+  /* ---------- Book page 1 & 2: new design ---------- */
+  .bk-p1{background:radial-gradient(120% 60% at 0% 0%,rgba(255,45,122,.14),transparent 60%),#f7f1e4;}
+  .bk-p1-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#7a1418;margin-bottom:12px;}
+  .bk-p1-no{font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;font-size:30px;color:#000;opacity:.22;}
+  .bk-p1-title{font-size:clamp(32px,6vw,54px);line-height:.95;margin-bottom:14px;}
+  .bk-p1-bar{width:72px;height:5px;border-radius:5px;background:linear-gradient(90deg,var(--pink),var(--yellow));margin:0 0 20px;}
+  .bk-p1-list{list-style:none;display:grid;gap:10px;margin:0;padding:0;}
+  .bk-p1-list li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;background:#fff;border:2px solid #000;font-family:var(--font-space-mono),monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:800;}
+  .bk-p1-idx{flex:none;width:32px;height:32px;border-radius:8px;background:#000;color:#fff;display:grid;place-items:center;font-size:11px;}
+  .bk-p2{display:flex;flex-direction:column;gap:6px;}
+  .bk-guide-btn{margin-top:22px;cursor:pointer;padding:14px 22px;font-size:12px;}
+  .bk-guide-btn:hover{background:#1a1a22;}
+
+  /* ---------- Guideline webpage (opened from page 2) ---------- */
+  .gw-overlay{position:fixed;inset:0;z-index:300;background:#06060a;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+  .gw-page{max-width:820px;margin:0 auto;padding:0 0 64px;color:#f5f5f7;font-family:var(--font-inter),system-ui,sans-serif;}
+  .gw-hero{padding:24px 24px 40px;background:linear-gradient(160deg,var(--c1),var(--c2));}
+  .gw-back{background:rgba(0,0,0,.35);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:30px;padding:10px 16px;font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;}
+  .gw-back:hover{background:var(--pink);border-color:var(--pink);}
+  .gw-eyebrow{margin-top:34px;font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.9;}
+  .gw-title{margin-top:8px;font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;font-size:clamp(36px,8vw,68px);line-height:.95;text-transform:uppercase;text-shadow:0 4px 18px rgba(0,0,0,.35);}
+  .gw-tag{margin-top:10px;opacity:.92;font-size:16px;}
+  .gw-sec{margin:20px 20px 0;padding:22px 24px;background:#11121d;border:1px solid #1c1d2b;border-radius:14px;border-left:4px solid var(--pink);}
+  .gw-sec h2{font-family:var(--font-space-mono),monospace;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--yellow);margin-bottom:12px;}
+  .gw-sec ul{list-style:none;display:grid;gap:10px;}
+  .gw-sec li{position:relative;padding-left:20px;font-size:16px;line-height:1.6;color:#e6e6ee;}
+  .gw-sec li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--pink);}
+  .gw-foot{margin:30px 20px 0;text-align:center;}
+  .gw-reg{display:inline-block;background:var(--pink);color:#fff;padding:15px 30px;border-radius:40px;text-decoration:none;font-family:var(--font-space-mono),monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;box-shadow:0 8px 30px rgba(255,45,122,.4);}
+  @media (max-width:560px){
+    .gw-sec{margin:14px 12px 0;padding:18px 18px;}
+    .gw-hero{padding:20px 18px 32px;}
+  }
+
+  /* ---------- Colourful event page ---------- */
+  .gx-overlay{position:fixed;inset:0;z-index:300;background:#07060f;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+  .gx-page{position:relative;min-height:100%;padding-bottom:70px;color:#f5f5f7;font-family:var(--font-inter),system-ui,sans-serif;}
+  .gx-hero{position:relative;overflow:hidden;padding:26px 24px 44px;background:linear-gradient(135deg,var(--c1) 0%,var(--c2) 100%);}
+  .gx-blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;pointer-events:none;}
+  .gx-blob-a{width:280px;height:280px;background:#ff2d7a;top:-80px;right:-60px;}
+  .gx-blob-b{width:220px;height:220px;background:#ffc83d;bottom:-90px;left:-40px;}
+  .gx-close{position:relative;z-index:1;background:rgba(0,0,0,.35);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:30px;padding:10px 18px;font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;}
+  .gx-close:hover{background:#ff2d7a;border-color:#ff2d7a;}
+  .gx-eyebrow{position:relative;z-index:1;margin-top:34px;font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#fff;opacity:.9;}
+  .gx-title{position:relative;z-index:1;margin-top:10px;font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;font-size:clamp(38px,9vw,78px);line-height:.92;text-transform:uppercase;text-shadow:0 6px 24px rgba(0,0,0,.35);}
+  .gx-dept{position:relative;z-index:1;margin-top:12px;font-size:16px;opacity:.95;}
+  .gx-chips{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;}
+  .gx-chip{background:rgba(0,0,0,.28);border:2px solid var(--ac);border-radius:14px;padding:10px 14px;min-width:120px;}
+  .gx-chip span{display:block;font-family:var(--font-space-mono),monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ac);}
+  .gx-chip strong{display:block;margin-top:4px;font-size:14px;font-weight:700;color:#fff;}
+  .gx-body{padding:10px 16px 0;display:grid;gap:18px;max-width:900px;margin:0 auto;}
+  .gx-sec{position:relative;background:#11101c;border:1px solid #23203a;border-radius:18px;padding:22px 22px 20px 26px;overflow:hidden;}
+  .gx-sec::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--ac);}
+  .gx-sec::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--ac);opacity:.12;pointer-events:none;}
+  .gx-sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px;}
+  .gx-num{flex:none;width:46px;height:46px;border-radius:12px;background:var(--ac);color:#0b0a14;display:grid;place-items:center;font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;font-size:18px;}
+  .gx-sec h2{font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;font-size:clamp(20px,3.6vw,26px);line-height:1.1;text-transform:uppercase;color:#fff;}
+  .gx-meta{margin-top:6px;font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);}
+  .gx-rules{list-style:none;display:grid;gap:10px;counter-reset:r;}
+  .gx-rules li{position:relative;padding:10px 14px 10px 44px;border-radius:10px;background:rgba(255,255,255,.04);font-size:15.5px;line-height:1.6;color:#e8e6f2;}
+  .gx-rules li::before{counter-increment:r;content:counter(r);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:var(--ac);color:#0b0a14;font-family:var(--font-space-mono),monospace;font-size:11px;font-weight:700;display:grid;place-items:center;}
+  .gx-coords{display:flex;flex-wrap:wrap;gap:10px;}
+  .gx-coord{background:var(--ac);color:#0b0a14;border-radius:30px;padding:10px 16px;font-weight:700;font-size:15px;}
+  .gx-foot{text-align:center;margin-top:12px;}
+  .gx-reg{display:inline-block;background:linear-gradient(90deg,#ff2d7a,#9d6bff 50%,#ffc83d);color:#0b0a14;padding:16px 34px;border-radius:40px;text-decoration:none;font-family:var(--font-space-mono),monospace;font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;box-shadow:0 10px 36px rgba(255,45,122,.35);}
+  .gx-reg:hover{transform:translateY(-2px);}
+  @media (max-width:560px){
+    .gx-hero{padding:20px 18px 34px;}
+    .gx-body{padding:8px 10px 0;}
+    .gx-sec{padding:18px 16px 16px 20px;}
+    .gx-rules li{font-size:14.5px;padding:9px 12px 9px 40px;}
+    .gx-chip{min-width:0;flex:1 1 40%;}
+  }
+
+  /* ---------- Event page: no black background, colourful instead ---------- */
+  .gx-overlay{background:linear-gradient(160deg,#ff2d7a 0%,#9d6bff 45%,#3ddbd9 100%) !important;}
+  .gx-page{background:transparent;color:#15121a;}
+  .gx-hero{background:linear-gradient(135deg,#ff2d7a 0%,#9d6bff 55%,#ffc83d 100%);}
+  .gx-chip{background:rgba(255,255,255,.22);border-color:#fff;}
+  .gx-chip span{color:#fff;}
+  .gx-sec{background:rgba(255,255,255,.95);border-color:transparent;box-shadow:0 14px 40px rgba(20,0,40,.25);}
+  .gx-sec::after{opacity:.18;}
+  .gx-sec h2{color:#15121a;}
+  .gx-meta{color:#5b2a86;}
+  .gx-rules li{background:#f4f0ff;color:#15121a;}
+  .gx-contact{background:rgba(255,255,255,.95);}
+
+  /* ---------- Event header: centred, white text (no black) ---------- */
+  .gx-hero{text-align:center;}
+  .gx-close{display:inline-block;}
+  .gx-eyebrow,.gx-title,.gx-dept{color:#fff;}
+  .gx-title{text-shadow:0 6px 24px rgba(120,0,60,.35);}
+  .gx-chips{justify-content:center;}
+  .gx-chip{text-align:left;}
+
+  /* ---------- Hero: sponsor logos above the UDBHAV title ---------- */
+  .hero-sponsor-logos{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:clamp(12px,3vw,36px);margin-bottom:clamp(14px,2.5vw,26px);}
+  .hero-sponsor-logos img{height:clamp(44px,6.5vw,72px);width:auto;max-width:clamp(120px,22vw,220px);object-fit:contain;background:#fff;border-radius:12px;padding:8px 14px;box-shadow:0 8px 24px rgba(0,0,0,.35);}
+  @media (max-width:560px){
+    .hero-sponsor-logos{gap:10px;}
+    .hero-sponsor-logos img{height:40px;padding:6px 10px;}
+  }
+
+  /* ---------- Hero: bring the logo row down into view ---------- */
+  .hero{padding-top:110px;}
+  .hero-inner{transform:translateY(0);}
+  .hero-sponsor-logos{margin-top:8px;}
+  @media (max-width:560px){
+    .hero{padding-top:110px;}
+    .hero-inner{transform:none;}
+  }
+
+  /* ---------- Mobile: smaller top logos, bigger UDBHAV title ---------- */
+  @media (max-width:560px){
+    .hero-sponsor-logos{gap:8px;margin-bottom:12px;}
+    .hero-sponsor-logos img{height:26px;max-width:84px;padding:4px 7px;border-radius:8px;}
+    .hero-title{width:84vw;}
+  }
+
+  /* ---------- Hero date pill: violet background ---------- */
+  .btn.btn-outline.btn-date{background:#9d6bff;border-color:#9d6bff;color:#fff;box-shadow:0 8px 30px rgba(157,107,255,.45);}
+  .btn.btn-outline.btn-date1{background:#008080;border-color:#9d6bff;color:#fff;box-shadow:0 8px 30px rgba(157,107,255,.45);}
+
+  /* ---------- White background: countdown and "Udbhav means" sections ---------- */
+  .countdown{background:#ffffff;}
+  .countdown .cc-label{color:#7a3cff;}
+  .countdown .cc-sub{color:#444;}
+  .countdown .cc-tile{background:#ffffff;border-color:#e3e3ec;box-shadow:0 6px 20px rgba(0,0,0,.08);}
+  .countdown .cc-tile:nth-child(4)::before{background:#15121a;}
+  .countdown .cc-tile:nth-child(4) .cc-num{color:#15121a;}
+  .countdown .cc-cap{color:#555;}
+  .about{background:#ffffff;}
+  .about-eyebrow{color:#c2335e;}
+  .about-title{color:#15121a;}
+  .about-body{color:#333;}
+
+  /* ---------- All sections white (hero video and top nav unchanged) ---------- */
+  .infobar{background:#ffffff;color:#15121a;border-top-color:#e3e3ec;border-bottom-color:#e3e3ec;}
+  .stage{background:#ffffff;}
+  .stage__eyebrow{color:#555;}
+  .stage__title{color:#15121a;}
+  .stage__title span{color:#ff2d7a;}
+  .stage .stage-grid .card{box-shadow:0 14px 34px rgba(20,0,40,.18);}
+  .tk-section{background:#ffffff;}
+  .tk-face{box-shadow:0 14px 40px rgba(20,0,40,.12);border:1px solid #ece6dc;}
+  .tk-notch{background:#ffffff;}
+  .tk-hint{color:#7a1446;}
+  footer{background:#ffffff;color:#15121a;border-top:1px solid #e3e3ec;}
+  footer a{color:#15121a;}
+
+  /* ---------- Take the Stage: fill the section, bigger and a little taller boxes ---------- */
+  .stage .stage-grid{max-width:none;padding:0 3vw;gap:28px;}
+  .stage .stage-grid .card{aspect-ratio:1 / 1.15;}
+  .stage .stage-grid .card__name{font-size:clamp(22px,2.6vw,38px);}
+  .stage .stage-grid .card__tag{font-size:15px;}
+  .stage .stage-grid .card__foot{height:64px;}
+  .stage .stage-grid .card__foot small{font-size:13px;}
+  .stage .stage-grid .card__btn{width:56px;height:56px;}
+  .stage .stage-grid .card__btn svg{width:24px;height:24px;}
+  @media (max-width:560px){
+    .stage .stage-grid{gap:14px;padding:0 4vw;}
+    .stage .stage-grid .card{aspect-ratio:1 / 1.2;}
+  }
+
+  /* ---------- Desktop: smaller stage cards ---------- */
+  @media (min-width:761px){
+    .stage .stage-grid{max-width:1040px;margin:0 auto;padding:0 2vw;gap:22px;}
+    .stage .stage-grid .card{aspect-ratio:1 / 1.05;}
+    .stage .stage-grid .card__name{font-size:clamp(17px,1.7vw,24px);}
+    .stage .stage-grid .card__tag{font-size:13px;}
+    .stage .stage-grid .card__foot{height:52px;}
+    .stage .stage-grid .card__foot small{font-size:11px;}
+    .stage .stage-grid .card__btn{width:44px;height:44px;}
+    .stage .stage-grid .card__btn svg{width:18px;height:18px;}
+  }
+
+  /* ---------- Bigger stage boxes (desktop) ---------- */
+  @media (min-width:761px){
+    .stage .stage-grid{max-width:1340px;gap:26px;}
+    .stage .stage-grid .card{aspect-ratio:1 / 1.2;}
+    .stage .stage-grid .card__name{font-size:clamp(22px,2.2vw,32px);}
+    .stage .stage-grid .card__tag{font-size:15px;}
+    .stage .stage-grid .card__foot{height:60px;}
+    .stage .stage-grid .card__foot small{font-size:13px;}
+    .stage .stage-grid .card__btn{width:52px;height:52px;}
+    .stage .stage-grid .card__btn svg{width:22px;height:22px;}
+  }
+
+  /* ---------- Background colour: driven by the colour swatches ---------- */
+  html,body{background:var(--page-bg,#0B1A3D) !important;transition:background-color .5s ease;}
+  .nav{background:var(--nav-bg,#11285C) !important;border-bottom-color:var(--page-bg,#0B1A3D);transition:background-color .5s ease;}
+  .countdown,.about,.stage,.tk-section,.infobar{background:var(--page-bg,#0B1A3D) !important;transition:background-color .5s ease;}
+  .countdown{background:var(--page-bg,#0B1A3D) !important;}
+  footer{background:var(--page-bg,#0B1A3D) !important;color:#fff;border-top:1px solid rgba(255,255,255,.1);}
+  footer a{color:#fff;}
+  .countdown .cc-tile{background:var(--tile-bg,#11285C);border-color:rgba(255,255,255,.12);}
+  /* text colour follows the chosen background */
+  body,.about-title,.about-body,.stage__eyebrow,.stage__title,.cc-sub,.cc-cap,.infobar,footer,footer a{color:var(--text-color,#f5f5f7) !important;}
+  .stage__title span{color:var(--pink) !important;}
+  .nav,.nav .r a{color:var(--text-color,#fff) !important;}
+
+  /* colour swatches inside the top nav, beside the Instagram icon */
+  /* colour dropdown in the nav */
+  .bg-dd{position:relative;display:flex;align-items:center;}
+  .bg-dd-btn{display:flex;align-items:center;gap:7px;height:24px;padding:0 9px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;font-family:var(--font-space-mono),monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;}
+  .bg-dd-btn:hover{border-color:#fff;}
+  .bg-dd-btn:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+  .bg-dd-dot{width:12px;height:12px;border-radius:50%;border:1px solid rgba(128,128,128,.7);flex-shrink:0;display:inline-block;}
+  .bg-dd-caret{font-size:9px;opacity:.7;}
+  .bg-dd-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:160px;background:#0b0b12;border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:2px;box-shadow:0 12px 30px rgba(0,0,0,.5);z-index:60;}
+  .bg-dd-item{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:6px;border:0;background:transparent;color:#fff;font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;text-align:left;}
+  .bg-dd-item:hover{background:rgba(255,255,255,.08);}
+  .bg-dd-item.is-active{background:rgba(255,255,255,.16);}
+  .bg-dd-item:focus-visible{outline:2px solid #fff;outline-offset:-2px;}
+  /* (legacy swatch rules below are no longer used) */
+  .nav-swatches{display:none;}
+  .bg-swatch{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.5);cursor:pointer;padding:0;flex-shrink:0;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;}
+  .bg-swatch:hover{transform:scale(1.2);}
+  .bg-swatch:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+  .bg-swatch.is-active{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.35);}
+  @media (max-width:560px){ .bg-dd-btn{height:22px;padding:0 7px;font-size:9px;} .bg-dd-menu{min-width:140px;} }
 `;
 
 /* ============================================================
@@ -1388,6 +1639,19 @@ const HERO_POSTER_INLINE = 'PASTE_YOUR_ORIGINAL_BASE64_STRING_HERE';
 
 const REGISTER_URL = 'https://forms.gle/FRtR15uw3GDFC2N57';
 const INSTAGRAM_URL = 'https://www.instagram.com/kbn_udbhav?fqnt=MXg3dWM4cDB1dDdvZQ%3D%3D';
+
+// Background colour themes for the swatch bar.
+// `text` is a light tint of each background's own hue, so the text stays readable and matches the theme.
+const BG_THEMES = [
+  { name: 'Navy',     page: '#0B1A3D', nav: '#11285C', tile: '#11285C', text: '#dbe6ff' },
+  { name: 'Black',    page: '#06060a', nav: '#14141c', tile: '#14141c', text: '#f5f5f7' },
+  { name: 'Crimson',  page: '#4a0710', nav: '#6b0c17', tile: '#6b0c17', text: '#ffd9de' },
+  { name: 'Purple',   page: '#241045', nav: '#352062', tile: '#352062', text: '#e9dfff' },
+  { name: 'Forest',   page: '#0b2e1c', nav: '#14452b', tile: '#14452b', text: '#d7f5e1' },
+  { name: 'Teal',     page: '#06363a', nav: '#0c4c52', tile: '#0c4c52', text: '#d2f6f6' },
+  { name: 'Charcoal', page: '#2a2a2e', nav: '#3a3a40', tile: '#3a3a40', text: '#ececf0' },
+  { name: 'White',    page: '#ffffff', nav: '#e4e4ea', tile: '#ffffff', text: '#15121a' },
+];
 
 // Coordinators shown on page 3 of each event's book.
 const COORDINATORS = {
@@ -1423,7 +1687,14 @@ const BRANDS = [
   { src: '/attachments/udbhav_img/sbi.png', label: 'sbi bank', url: '' },
   { src: '/attachments/udbhav_img/nrc.png', label: 'naredco', url: '' },
 ];
-const BRAND_ROW = [...BRANDS, ...BRANDS];
+// These three are shown above the UDBHAV title, so they are left out of the scrolling strip.
+const TOP_LOGO_SRCS = [
+  '/attachments/udbhav_img/kc.png',
+  '/attachments/udbhav_img/exccell.png',
+  '/attachments/udbhav_img/tg.webp',
+];
+const SCROLL_BRANDS = BRANDS.filter((b) => !TOP_LOGO_SRCS.includes(b.src));
+const BRAND_ROW = [...SCROLL_BRANDS, ...SCROLL_BRANDS];
 
 // Text ticker shown under the info bar.
 // const MARQUEE_ITEMS = ['UDBHAV 2027', 'Take the Stage', 'KBN College', '7 & 8 January 2027', 'Vijayawada'];
@@ -1433,7 +1704,7 @@ const BRAND_ROW = [...BRANDS, ...BRANDS];
 const EVENTS = [
   {
     name: 'UDBHAV HACKATHON',
-    tag: 'UG Computer Science',
+    tag: 'Computer Science & Applications',
     c1: '#2a2a2e',
     c2: '#7a1418',
     img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=400&q=60',
@@ -1574,6 +1845,376 @@ const EVENTS = [
     },
   },
 ];
+
+/* Content for each event page, taken from the event PDFs. */
+const ACCENTS = ['#ff2d7a', '#9d6bff', '#ffc83d', '#3ddbd9', '#7cff6b', '#ff8a3d'];
+
+const EVENT_PAGES = {
+  'UDBHAV HACKATHON': {
+    dept: 'Department of Computer Science & Applications',
+    quick: [
+      ['Team size', '3 per group'],
+      ['Who can join', 'Students, innovators & entrepreneurs, same or different college'],
+      ['Prizes', '1st · 2nd · 3rd'],
+    ],
+    sections: [
+      {
+        title: 'How to take part',
+        rules: ['Form a group of 3 and choose one of the themes below.'],
+      },
+      {
+        title: 'Technology & Intelligent Systems',
+        rules: [
+          'AI & Machine Learning: smart systems, predictive models and neural networks.',
+          'Internet of Things (IoT): smart campus solutions, wearables and waste tracking.',
+          'Quantum Cryptography: quantum-safe encryption and secure communication.',
+        ],
+      },
+      {
+        title: 'Digital Security & Financial Innovation',
+        rules: [
+          'Cybersecurity & Privacy: secure applications, phishing protection and threat detection.',
+          'Blockchain & FinTech: smart contracts, decentralised applications and digital trust systems.',
+        ],
+      },
+      {
+        title: 'Software, Data & Innovation',
+        rules: [
+          'Web & App Development: user-friendly applications, portals and offline-first mobile experiences.',
+          'Data Science & Analytics: data visualisation, dashboards, social media analysis and predictions.',
+          'Open to All New Ideas: creative, out-of-the-box solutions for real-world challenges.',
+        ],
+      },
+    ],
+  },
+
+  'UDBHAV PRABANDH': {
+    dept: 'Department of Commerce & Management',
+    quick: [
+      ['Team size', '3 per team (Young Managers: individual)'],
+      ['Entry', '1 team per college for each event'],
+      ['Prizes', '1st & 2nd'],
+    ],
+    sections: [
+      {
+        title: 'Business Quiz',
+        meta: 'Team of 3',
+        rules: [
+          'Questions are on CEOs, business and brand logos.',
+          'Electronic gadgets are strictly prohibited.',
+          'Malpractice by a team leads to disqualification.',
+          'The quiz master’s decision is final.',
+        ],
+      },
+      {
+        title: 'Stock Game',
+        meta: 'Team of 3',
+        rules: ['Malpractice by a team leads to disqualification.', 'The judge’s decision is final.'],
+      },
+      {
+        title: 'Idea Generation',
+        meta: 'Team of 3',
+        rules: [
+          'A specific time is given to each team.',
+          'PPT is allowed; participants arrange their own charts.',
+          'The judge’s decision is final.',
+        ],
+      },
+      {
+        title: 'Market Makers',
+        meta: 'Team of 3',
+        rules: [
+          'A specific time is given to each team.',
+          'Participants arrange their own charts.',
+          'The judge’s decision is final.',
+        ],
+      },
+      {
+        title: 'Young Managers',
+        meta: 'Individual',
+        rules: ['Spike time will be provided.', 'The judge’s decision is final.'],
+      },
+    ],
+  },
+
+  'UDBHAV RASAYAN': {
+    dept: 'Biotechnology & Chemistry',
+    quick: [
+      ['Format', 'Group & individual events'],
+      ['Prizes', '3 per competition'],
+    ],
+    sections: [
+      {
+        title: 'Molecule Master',
+        meta: 'Group of 3 · Make molecules with ball-and-stick models',
+        rules: [
+          'Choose molecules from organic, inorganic or bioinorganic chemistry.',
+          'Models must show the correct molecular geometry and bonding.',
+          'Complete your model within the allotted time.',
+          'Label the name of each molecule.',
+        ],
+      },
+      {
+        title: 'Machine Periodic Table',
+        meta: 'Group of 3 · Form words using element symbols',
+        rules: [
+          'Make meaningful words by combining two or more element symbols.',
+          'Use only officially recognised symbols with correct capitalisation (e.g. H, He, Na, Cl).',
+          'Display the word with the corresponding element names and symbols.',
+          'Complete within the given time.',
+        ],
+      },
+      {
+        title: 'Cell Creation Challenge',
+        meta: 'Team of up to 3 · Build a cell model on site',
+        rules: [
+          'Build a plant, animal or microbial cell model on site within the stipulated time, with every component labelled.',
+          'Bring your own craft materials and accessories.',
+          'Ready-made or pre-assembled commercial models are strictly prohibited.',
+        ],
+      },
+      {
+        title: 'Microworld Explorer',
+        meta: 'Individual · Identify microscopic specimens',
+        rules: [
+          'Microscopes and prepared slides are provided by the organisers.',
+          'Observe and identify the given specimens within the time.',
+          'Record the name of each specimen and its identifying feature.',
+        ],
+      },
+    ],
+  },
+
+  'UDBHAV SYNTRON': {
+    dept: 'Physics & Electronics',
+    quick: [
+      ['Team size', 'Circuit: 1–2 · Robotics: 1–3'],
+      ['Prizes', '3 per event'],
+    ],
+    sections: [
+      {
+        title: 'Circuit Making (Circuitrix)',
+        meta: 'Individual or team of 2 · Test practical and troubleshooting skills',
+        rules: [
+          'Complete the circuit within the allotted time.',
+          'Explain the working principle of your circuit.',
+          'Ready-made circuits are not permitted.',
+          'Unsafe electrical connections lead to disqualification.',
+        ],
+      },
+      {
+        title: 'RoboWarz: Robot specifications',
+        meta: 'Day 1 · Race · Score · Navigate',
+        rules: [
+          'Maximum size 30 cm × 25 cm × 25 cm, maximum weight 3 kg.',
+          'Rechargeable battery up to 12V, 5000 mAh.',
+          'Remote or onboard control; 2-wheel or 4-wheel drive.',
+          'No sharp edges or exposed wires.',
+        ],
+      },
+      {
+        title: 'RoboWarz: Challenges & rules',
+        rules: [
+          'Challenges: Robo Race, Robo Football, Line Following Robot (LFR) Challenge.',
+          'Follow the arena boundaries and event rules.',
+          'No harmful or dangerous components.',
+          'Fair play: no remote interference.',
+          'Judged on speed & performance, control & accuracy, obstacle handling, teamwork & strategy, and rule compliance.',
+        ],
+      },
+      {
+        title: 'AI Humanoid Robotics: programming',
+        meta: 'Visual (Blockly) and Python',
+        rules: [
+          'Blockly: loops & conditions, robot actions.',
+          'Python: variables & functions, loops & conditions, robot control.',
+          'The humanoid robot should show camera vision, object recognition and gesture control.',
+        ],
+      },
+    ],
+  },
+
+  'UDBHAV SYNAPSE': {
+    dept: 'Bio-Tech, Chemistry & Electronics',
+    quick: [
+      ['Team size', '2 to 4 participants'],
+      ['Eligible', 'Degree & PG students'],
+      ['Prizes', '3'],
+    ],
+    sections: [
+      {
+        title: 'Science Expo: rules',
+        rules: [
+          'Register your project before the deadline.',
+          'Projects must be original and show scientific creativity.',
+          'Build your own models and presentations; ready-made commercial models are not encouraged.',
+          'Bring all materials needed to display your project.',
+          'Models must be safe, eco-friendly and cost-effective.',
+          'Hazardous chemicals, open flames, explosives and unsafe electrical setups are strictly prohibited.',
+          'Keep discipline and keep your exhibition area clean.',
+        ],
+      },
+      {
+        title: 'Categories of participation',
+        rules: [
+          'Chemistry Innovations: green chemistry, water purification, natural products, chemical sensors, sustainable materials.',
+          'Physics & Electronics: renewable energy, smart devices, magnetism, smart agriculture, automation and digital applications.',
+          'Life Sciences & Biotechnology: human health awareness, biotechnology, microbiology, agriculture, biodiversity.',
+          'Environmental Science: waste management, vermicomposting, pollution control, water conservation, eco-friendly technologies.',
+        ],
+      },
+    ],
+  },
+
+  'UDBHAV PRAGNA': {
+    dept: 'Debating & Quiz Club',
+    quick: [
+      ['Type', 'Individual events'],
+      ['Language', 'English only (speaking & writing)'],
+    ],
+    sections: [
+      {
+        title: 'Creative Expressions: JAM (Just A Minute)',
+        meta: 'Individual · English only',
+        rules: [
+          'A topic is given on the spot, with 15 minutes to prepare.',
+          'Speak for one minute continuously, without repetition or long pauses.',
+          'Avoid grammatical errors, irrelevant points and long introductions.',
+          'Mobile phones and written notes are not permitted.',
+        ],
+      },
+      {
+        title: 'Creative Expressions: News Decode',
+        meta: 'Individual · English only',
+        rules: [
+          'Read the newspaper article within 10 minutes.',
+          'Explain it in your own words within 3 minutes.',
+          'Cover what happened, who is involved, when and where, why it matters, and its impact on society.',
+          'Present the facts without reading the article out. Mobile phones and external help are not allowed.',
+        ],
+      },
+      {
+        title: 'Mind Masters: Sudoku',
+        meta: 'Individual',
+        rules: [
+          'Puzzles are given by the organisers only.',
+          'Fill 1 to 9 so every row, column and 3×3 box has each number once.',
+          'Winner is decided on accuracy and time taken; a tie-breaker puzzle is given in case of a tie.',
+          'Mobile phones, calculators and electronic devices are prohibited.',
+        ],
+      },
+      {
+        title: 'Mind Masters: Maths Puzzles',
+        meta: 'Individual',
+        rules: [
+          'Solve the puzzles independently within the allotted time.',
+          'Write answers clearly on the paper provided.',
+          'Winner is decided on correctness, logical reasoning and timely completion.',
+          'Calculators, gadgets and phones are not allowed.',
+        ],
+      },
+      {
+        title: 'Story Sparks: Storytelling',
+        meta: 'Individual · 3–5 minutes',
+        rules: [
+          'Tell a story on a theme set by the organisers, or your own original story.',
+          'Use a clear beginning, middle and conclusion.',
+          'Voice modulation and gestures are encouraged; props need prior approval.',
+          'Reading from paper or a phone is not encouraged.',
+        ],
+      },
+      {
+        title: 'Story Sparks: Headline Challenge',
+        meta: 'Individual · 10–15 minutes',
+        rules: [
+          'Write a headline for a news report, photo or incident.',
+          'You may submit up to three alternative headlines per item.',
+          'Headlines must be short, catchy, accurate and relevant. Misleading, exaggerated or offensive headlines are not permitted.',
+          'No mobile phones or internet.',
+        ],
+      },
+    ],
+  },
+
+  'UDBHAV KALA': {
+    dept: 'Dramatic Association',
+    quick: [
+      ['Team size', 'Varies by event'],
+      ['Entry', 'Team limits are listed per event'],
+      ['Prizes', '1st & 2nd'],
+    ],
+    sections: [
+      {
+        title: 'Movie & Sports Quiz',
+        meta: 'Team of 3 · 1 team per college',
+        rules: [
+          'Questions are on movies and sports.',
+          'Electronic gadgets are strictly prohibited.',
+          'College identity is compulsory.',
+          'The quiz master’s decision is final.',
+        ],
+      },
+      {
+        title: 'Treasure Hunt',
+        meta: 'Team of 3–5',
+        rules: [
+          'Every team receives the first clue from the organisers.',
+          'Solve each clue in order to find the next location.',
+          'Complete the hunt within the allotted time.',
+          'Do not damage or disturb any property, and do not take clues from other teams.',
+          'Mobile phones and the internet are not allowed unless the organisers permit them.',
+        ],
+      },
+      {
+        title: 'Spot Photography',
+        meta: '1 member per team · 1 team per college',
+        rules: ['A specific time is provided.', 'College identity is compulsory.', 'The judge’s decision is final.'],
+      },
+      {
+        title: 'Solo & Group Dance',
+        meta: 'Group of 4 or 6 · 2 teams per college',
+        rules: ['Performance time is 2 or 3 minutes.', 'College identity is compulsory.', 'The judge’s decision is final.'],
+      },
+      {
+        title: 'Ramp Walk',
+        meta: '1 member per team · 1 team per college',
+        rules: ['College identity is compulsory.', 'The judge’s decision is final.'],
+      },
+      {
+        title: 'Solo & Group Singing',
+        meta: 'Group of 2 or 3 · 1 team per college',
+        rules: ['Performance time is 3 or 5 minutes.', 'College identity is compulsory.', 'The judge’s decision is final.'],
+      },
+    ],
+  },
+
+  'UDBHAV YUKTHI': {
+    dept: 'PG Department of Computer Science',
+    quick: [
+      ['Eligibility', 'UG & PG students'],
+      ['Prizes', '1st · 2nd · 3rd'],
+    ],
+    sections: [
+      {
+        title: 'UI/UX Design Challenge',
+        meta: 'Team of 2 · 2 rounds · Imagine · Design · Create · Innovate',
+        rules: ['Group event for teams of 2 participants.'],
+      },
+      {
+        title: 'Code Clash',
+        meta: 'Individual · 1 round · Hack · Solve · Win',
+        rules: ['Individual event.'],
+      },
+      {
+        title: 'Tech Quiz',
+        meta: 'Team of 2–3 · 4 rounds · Think · Answer · Excel',
+        rules: ['Group event for teams of 2 to 3 participants.'],
+      },
+    ],
+  },
+};
+
+const getEventContent = (ev) => EVENT_PAGES[ev.name] || { dept: ev.tag, quick: [], sections: [] };
 
 /* Fades its section in once it scrolls into view. */
 function Reveal({ className = '', children }) {
@@ -2086,71 +2727,93 @@ function GuidelineZoom({ src, alt }) {
   );
 }
 
-function EventSlider() {
-  const stageRef = useRef(null);
-  const sliderRef = useRef(null);
-  const trackRef = useRef(null);
-  const s = useRef({
-    x: 0,
-    loopWidth: 0,
-    paused: false,
-    dragging: false,
-    startX: 0,
-    startOffset: 0,
-    didDrag: false,
-    nudge: 0,
-    last: 0,
-    bookOpen: false,
-  });
-  const [visible, setVisible] = useState(false);
-  const [dragging, setDraggingUI] = useState(false);
+/* Full colourful page for one event (opened when a card is clicked). */
+function GuidelinePage({ ev, onClose }) {
+  const page = getEventContent(ev);
+  const coords = COORDINATORS[ev.name] || [];
 
   useEffect(() => {
-    const state = s.current;
-    const track = trackRef.current;
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
+  return createPortal(
+    <div className="gx-overlay" role="dialog" aria-modal="true" aria-label={ev.name}>
+      <div className="gx-page" style={{ '--c1': ev.c1, '--c2': ev.c2 }}>
+        <header className="gx-hero">
+          <div className="gx-blob gx-blob-a" aria-hidden="true" />
+          <div className="gx-blob gx-blob-b" aria-hidden="true" />
+          <button className="gx-close" type="button" onClick={onClose}>&times; Close</button>
+          <p className="gx-eyebrow">UDBHAV 2027 · {ev.tag}</p>
+          <h1 className="gx-title">{ev.name}</h1>
+          {page.dept && <p className="gx-dept">{page.dept}</p>}
+          {page.quick && page.quick.length > 0 && (
+            <div className="gx-chips">
+              {page.quick.map(([k, v], i) => (
+                <div className="gx-chip" key={k} style={{ '--ac': ACCENTS[i % ACCENTS.length] }}>
+                  <span>{k}</span>
+                  <strong>{v}</strong>
+                </div>
+              ))}
+            </div>
+          )}
+        </header>
+
+        <main className="gx-body">
+          {page.sections.map((sec, i) => (
+            <section className="gx-sec" key={sec.title} style={{ '--ac': ACCENTS[(i + 1) % ACCENTS.length] }}>
+              <div className="gx-sec-head">
+                <span className="gx-num">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h2>{sec.title}</h2>
+                  {sec.meta && <p className="gx-meta">{sec.meta}</p>}
+                </div>
+              </div>
+              <ol className="gx-rules">
+                {sec.rules.map((r, k) => (
+                  <li key={k}>{r}</li>
+                ))}
+              </ol>
+            </section>
+          ))}
+
+          {coords.length > 0 && (
+            <section className="gx-sec gx-contact" style={{ '--ac': '#ffc83d' }}>
+              <div className="gx-sec-head">
+                <span className="gx-num">★</span>
+                <div>
+                  <h2>{coords.length > 1 ? 'Coordinators' : 'Coordinator'}</h2>
+                </div>
+              </div>
+              <div className="gx-coords">
+                {coords.map((c) => (
+                  <span key={c} className="gx-coord">{c}</span>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <div className="gx-foot">
+            <a className="gx-reg" href={REGISTER_URL} target="_blank" rel="noopener">Register now &rarr;</a>
+          </div>
+        </main>
+      </div>
+    </div>,
+    document.body
+  );
+}
+
+function EventSlider() {
+  const stageRef = useRef(null);
+  const [visible, setVisible] = useState(false);
+  const [openIdx, setOpenIdx] = useState(null); // index of the event shown on its page
+
+  useEffect(() => {
     const stage = stageRef.current;
-    if (!track || !stage) return;
-
-    const SPEED = 60; // px per second
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let raf = 0;
-
-    const measure = () => {
-      state.loopWidth = track.scrollWidth / 2;
-    };
-    const wrap = () => {
-      if (!state.loopWidth) return;
-      while (state.x <= -state.loopWidth) state.x += state.loopWidth;
-      while (state.x > 0) state.x -= state.loopWidth;
-    };
-    const apply = () => {
-      track.style.transform = `translate3d(${state.x}px,0,0)`;
-    };
-    const frame = (now) => {
-      const dt = Math.min((now - state.last) / 1000, 0.05);
-      state.last = now;
-      if (!state.paused && !state.bookOpen && !state.dragging && !reduceMotion) state.x -= SPEED * dt;
-      if (state.nudge !== 0) {
-        const step = state.nudge * 0.14;
-        state.x += step;
-        state.nudge -= step;
-        if (Math.abs(state.nudge) < 0.5) state.nudge = 0;
-      }
-      wrap();
-      apply();
-      raf = requestAnimationFrame(frame);
-    };
-
-    const imgs = track.querySelectorAll('.card__img');
-    imgs.forEach((img) => img.addEventListener('load', measure));
-    window.addEventListener('resize', measure);
-    window.addEventListener('load', measure);
-
-    measure();
-    apply();
-    state.last = performance.now();
-    raf = requestAnimationFrame(frame);
-
+    if (!stage) return;
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach((en) => {
@@ -2162,71 +2825,23 @@ function EventSlider() {
       { threshold: 0.2 }
     );
     io.observe(stage);
-
-    return () => {
-      cancelAnimationFrame(raf);
-      io.disconnect();
-      imgs.forEach((img) => img.removeEventListener('load', measure));
-      window.removeEventListener('resize', measure);
-      window.removeEventListener('load', measure);
-    };
+    return () => io.disconnect();
   }, []);
 
-  // Move one card left (dir -1) or right (dir 1).
-  const stepBy = (dir) => {
-    const card = trackRef.current?.querySelector('.card');
-    if (!card) return;
-    const w = card.offsetWidth + parseFloat(getComputedStyle(card).marginRight);
-    s.current.nudge += dir * w;
-  };
+  // Stop the page behind from scrolling while an event page is open.
+  useEffect(() => {
+    document.documentElement.classList.toggle('bk-lock', openIdx !== null);
+    return () => document.documentElement.classList.remove('bk-lock');
+  }, [openIdx]);
 
-  const onPointerDown = (e) => {
-    if (e.button !== 0 && e.pointerType === 'mouse') return;
-    const st = s.current;
-    st.dragging = true;
-    st.didDrag = false;
-    st.nudge = 0;
-    st.startX = e.clientX;
-    st.startOffset = st.x;
-    setDraggingUI(true);
-  };
-  const onPointerMove = (e) => {
-    const st = s.current;
-    if (!st.dragging) return;
-    const dx = e.clientX - st.startX;
-    if (Math.abs(dx) > 6 && !st.didDrag) {
-      st.didDrag = true;
-      try {
-        e.currentTarget.setPointerCapture(e.pointerId);
-      } catch (_) {}
-    }
-    st.x = st.startOffset + dx;
-  };
-  const endDrag = (e) => {
-    const st = s.current;
-    if (!st.dragging) return;
-    st.dragging = false;
-    setDraggingUI(false);
-    st.paused = false;
-    try {
-      e.currentTarget.releasePointerCapture(e.pointerId);
-    } catch (_) {}
-  };
-
-  const renderCard = (ev, i, clone) => (
+  const renderCard = (ev, i) => (
     <button
-      key={`${clone ? 'clone' : 'main'}-${i}`}
+      key={ev.name}
       type="button"
       className="card"
       style={{ '--c1': ev.c1, '--c2': ev.c2, '--i': i }}
-      aria-label={clone ? undefined : `${ev.name} — open details`}
-      aria-hidden={clone ? 'true' : undefined}
-      tabIndex={clone ? -1 : 0}
-      draggable={false}
-      onClick={() => {
-        if (s.current.didDrag) return;
-        openBook(i);
-      }}
+      aria-label={`${ev.name} — open details`}
+      onClick={() => setOpenIdx(i)}
     >
       <div className="card__art">
         {ev.img && (
@@ -2263,304 +2878,29 @@ function EventSlider() {
     </button>
   );
 
-  /* ---- Book pop-up: the cover swings open, Prev / Next turn the pages ---- */
-  const PAGES = 3;
-  const [book, setBook] = useState(null); // index of the event shown in the book
-  const [bookVisible, setBookVisible] = useState(false);
-  const [bookOpen, setBookOpen] = useState(false);
-  const [turned, setTurned] = useState(0); // pages turned over (0 = page 1 showing)
-  const closeBtnRef = useRef(null);
-  const lastFocus = useRef(null);
-  const hideTimer = useRef(0);
-
-  const openBook = (i) => {
-    if (s.current.bookOpen) return;
-    s.current.bookOpen = true;
-    lastFocus.current = document.activeElement;
-    clearTimeout(hideTimer.current);
-    setBook(i);
-    if (!bookVisible) setTurned(0);
-    setBookVisible(true);
-    document.documentElement.classList.add('bk-lock');
-    // two frames so the closed book paints first, then the cover swings open
-    requestAnimationFrame(() => requestAnimationFrame(() => setBookOpen(true)));
-  };
-  const closeBook = () => {
-    if (!s.current.bookOpen) return;
-    s.current.bookOpen = false;
-    setBookOpen(false);
-    document.documentElement.classList.remove('bk-lock');
-    hideTimer.current = setTimeout(() => {
-      setBookVisible(false);
-      setTurned(0); // reset while hidden so nothing visibly flips back
-    }, 1000);
-    lastFocus.current?.focus?.({ preventScroll: true });
-  };
-  const nextPage = () => setTurned((t) => Math.min(PAGES - 1, t + 1));
-  const prevPage = () => setTurned((t) => Math.max(0, t - 1));
-  // swipe right-to-left turns forward, left-to-right turns back.
-  // Touch events drive it on phones; the mouse uses pointer events. Swipes that start on a zoomed image pan instead.
-  const swipeStart = useRef(null);
-  const swipeBegin = (x, y, target) => {
-    const zoomed = target.closest?.('.bk-zoom-view[data-zoomed="true"]');
-    swipeStart.current = zoomed ? null : { x, y };
-  };
-  const swipeEnd = (x, y) => {
-    const st = swipeStart.current;
-    swipeStart.current = null;
-    if (!st) return;
-    const dx = x - st.x;
-    const dy = y - st.y;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-      if (dx < 0) nextPage();
-      else prevPage();
-    }
-  };
-
-  useEffect(() => {
-    if (!bookOpen) return;
-    closeBtnRef.current?.focus({ preventScroll: true });
-    const onKey = (e) => {
-      if (e.key === 'Escape') closeBook();
-      else if (e.key === 'ArrowRight') nextPage();
-      else if (e.key === 'ArrowLeft') prevPage();
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [bookOpen]);
-
-  useEffect(
-    () => () => {
-      clearTimeout(hideTimer.current);
-      document.documentElement.classList.remove('bk-lock');
-    },
-    []
-  );
-
-  const ev = book === null ? null : EVENTS[book];
-  const info = ev?.info || {};
-  const subs = info.subs || info.list || [];
-  const pdfs = info.pdfs || [];
-  const coords = ev ? COORDINATORS[ev.name] || [] : [];
-  // markup order is bottom page first; reading order is page 1, 2, 3
-  const leafClass = (page) => `bk-leaf${page < turned ? ' is-turned' : ''}`;
-
   return (
     <>
-    <section
-      ref={stageRef}
-      className={`stage${visible ? ' is-visible' : ''}`}
-      id="stage"
-      aria-labelledby="stage-title"
-    >
-      <header className="stage__head">
-        <p className="stage__eyebrow">Udbhav 2027</p>
-        <h2 className="stage__title" id="stage-title">
-          Take the <span>Stage</span>
-        </h2>
-      </header>
-
-      <div
-        ref={sliderRef}
-        className={`slider${dragging ? ' is-dragging' : ''}`}
-        id="slider"
-        aria-roledescription="carousel"
-        aria-label="Fest events"
-        tabIndex={0}
-        onMouseEnter={() => (s.current.paused = true)}
-        onMouseLeave={() => {
-          if (!s.current.dragging) s.current.paused = false;
-        }}
-        onFocus={() => (s.current.paused = true)}
-        onBlur={() => {
-          if (!s.current.dragging) s.current.paused = false;
-        }}
-        onKeyDown={(e) => {
-          if (e.key === 'ArrowRight') {
-            stepBy(-1);
-            e.preventDefault();
-          }
-          if (e.key === 'ArrowLeft') {
-            stepBy(1);
-            e.preventDefault();
-          }
-        }}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={endDrag}
-        onPointerCancel={endDrag}
-        onPointerLeave={(e) => {
-          if (e.pointerType === 'mouse') endDrag(e);
-        }}
-        onClickCapture={(e) => {
-          if (s.current.didDrag) e.preventDefault();
-        }}
+      <section
+        ref={stageRef}
+        className={`stage${visible ? ' is-visible' : ''}`}
+        id="stage"
+        aria-labelledby="stage-title"
       >
-        <div className="track" ref={trackRef}>
-          {EVENTS.map((ev, i) => renderCard(ev, i, false))}
-          {EVENTS.map((ev, i) => renderCard(ev, i, true))}
-        </div>
-      </div>
+        <header className="stage__head">
+          <p className="stage__eyebrow">Udbhav 2027</p>
+          <h2 className="stage__title" id="stage-title">
+            Take the <span>Stage</span>
+          </h2>
+        </header>
 
-      <nav className="controls" aria-label="Slider controls">
-        <button type="button" id="prev" aria-label="Previous event" onClick={() => stepBy(1)}>
-          <svg viewBox="0 0 24 24">
-            <path d="M15.4 4.6 8 12l7.4 7.4 1.4-1.4L10.8 12l6-6z" />
-          </svg>
-        </button>
-        <button type="button" id="next" aria-label="Next event" onClick={() => stepBy(-1)}>
-          <svg viewBox="0 0 24 24">
-            <path d="M8.6 4.6 16 12l-7.4 7.4-1.4-1.4 6-6-6-6z" />
-          </svg>
-        </button>
-      </nav>
-      <p className="hint">Hover or drag to pause</p>
-    </section>
-
-    <div
-      className={`bk-overlay${bookVisible ? ' is-visible' : ''}${bookOpen ? ' is-open' : ''}`}
-      aria-hidden={bookOpen ? 'false' : 'true'}
-    >
-      <button className="bk-backdrop" type="button" tabIndex={-1} aria-label="Close" onClick={closeBook} />
-      <div className="bk-stage" role="dialog" aria-modal="true" aria-labelledby="bkTitle">
-        <button ref={closeBtnRef} className="bk-close" type="button" aria-label="Close event" onClick={closeBook}>
-          &times;
-        </button>
-        {ev && (
-          <div
-            className="bk-book"
-            style={{ '--c1': ev.c1, '--c2': ev.c2, touchAction: 'pan-y' }}
-            onTouchStart={(e) => {
-              if (e.touches.length !== 1) {
-                swipeStart.current = null;
-                return;
-              }
-              swipeBegin(e.touches[0].clientX, e.touches[0].clientY, e.target);
-            }}
-            onTouchEnd={(e) => {
-              const t = e.changedTouches[0];
-              if (t) swipeEnd(t.clientX, t.clientY);
-            }}
-            onTouchCancel={() => (swipeStart.current = null)}
-            onPointerDown={(e) => {
-              if (e.pointerType === 'mouse') swipeBegin(e.clientX, e.clientY, e.target);
-            }}
-            onPointerUp={(e) => {
-              if (e.pointerType === 'mouse') swipeEnd(e.clientX, e.clientY);
-            }}
-            onPointerCancel={() => (swipeStart.current = null)}
-          >
-            {/* page 3 (bottom of the stack): coordinators and register */}
-            <div className={leafClass(2)} style={{ '--z': '2px' }}>
-              <div className="bk-face bk-front">
-                <div className="bk-content">
-                  <div className="bk-kicker">Register</div>
-                  <p className="bk-desc3">Interested participants are requested to register here.</p>
-                  {coords.length > 0 && (
-                    <>
-                      <div className="bk-kicker bk-kicker--sub">
-                        {coords.length > 1 ? 'Coordinators' : 'Coordinator'}
-                      </div>
-                      <ul className="bk-list">
-                        {coords.map((c) => (
-                          <li key={c}>{c}</li>
-                        ))}
-                      </ul>
-                    </>
-                  )}
-                  <div className="bk-actions">
-                    <a className="bk-btn bk-btn-primary" href={REGISTER_URL} target="_blank" rel="noopener">
-                      Register Here
-                    </a>
-                  </div>
-                </div>
-              </div>
-              <div className="bk-face bk-back" />
-            </div>
-            {/* page 2: view and download PDFs */}
-            <div className={leafClass(1)} style={{ '--z': '4px' }}>
-              <div className="bk-face bk-front">
-                <div className="bk-content">
-                  <div className="bk-kicker">Guidelines</div>
-                  {pdfs.length === 0 && (
-                    <span className="bk-btn" aria-disabled="true">Coming soon</span>
-                  )}
-                  <div className="bk-doc-list">
-                    {pdfs.map((p) => (
-                      <div className="bk-doc" key={p.url}>
-                        <div className="bk-doc-icon" aria-hidden="true">PDF</div>
-                        <div className="bk-doc-caption">
-                          <strong>{p.label}</strong>
-                          <span>Document · PDF</span>
-                        </div>
-                        <div className="bk-doc-btns">
-                          <a className="bk-btn" href={p.url} target="_blank" rel="noopener">
-                            View {p.label}
-                          </a>
-                          <a className="bk-btn bk-btn-primary bk-doc-dl" href={p.url} download>
-                            Download
-                          </a>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                  {info.desc && <p className="bk-desc">{info.desc}</p>}
-                  <InfoBody info={info} />
-                </div>
-              </div>
-              <div className="bk-face bk-back" />
-            </div>
-            {/* page 1 (top of the stack, read first) */}
-            <div className={leafClass(0)} style={{ '--z': '6px' }}>
-              <div className="bk-face bk-front">
-                <div className="bk-content">
-                  <div className="bk-kicker">{info.dept || ev.tag}</div>
-                  <h3 className="bk-title" id="bkTitle">{ev.name}</h3>
-                  {subs.length > 0 ? (
-                    <>
-                      <div className="bk-kicker bk-kicker--sub">{info.subsKicker || 'Sub events'}</div>
-                      <ul className="bk-list">
-                        {subs.map((t) => (
-                          <li key={t}>{t}</li>
-                        ))}
-                      </ul>
-                    </>
-                  ) : (
-                    <p className="bk-desc">{info.desc || 'Details will be announced soon.'}</p>
-                  )}
-                  <p className="bk-hint">Turn the page for guidelines &rarr;</p>
-                </div>
-              </div>
-              <div className="bk-face bk-back" />
-            </div>
-            {/* front cover */}
-            <div className="bk-cover" style={{ '--z': '8px' }}>
-              <div className="bk-cover-top">
-                <span>UDBHAV</span>
-                <span>2027</span>
-              </div>
-              <div className="bk-cover-no">{String(book + 1).padStart(2, '0')}</div>
-              <div className="bk-cover-body">
-                <div className="bk-cover-tag">{ev.tag}</div>
-                <div className="bk-cover-name">{ev.name}</div>
-              </div>
-            </div>
-          </div>
-        )}
-        <div className="bk-nav">
-          <button className="bk-nav-btn bk-prev" type="button" onClick={prevPage} disabled={turned === 0}>
-            &larr; Prev
-          </button>
-          <span className="bk-pager" aria-live="polite">
-            {turned + 1} / {PAGES}
-          </span>
-          <button className="bk-nav-btn bk-next" type="button" onClick={nextPage} disabled={turned === PAGES - 1}>
-            Next &rarr;
-          </button>
+        <div className="stage-grid" id="stage-grid">
+          {EVENTS.map((ev, i) => renderCard(ev, i))}
         </div>
-      </div>
-    </div>
+      </section>
+
+      {openIdx !== null && EVENTS[openIdx] && (
+        <GuidelinePage ev={EVENTS[openIdx]} onClose={() => setOpenIdx(null)} />
+      )}
     </>
   );
 }
@@ -2769,6 +3109,38 @@ export default function Home() {
   const [heroReady, setHeroReady] = useState(false);
   const [videoMissing, setVideoMissing] = useState(false);
   const markVideoMissing = useCallback(() => setVideoMissing(true), []);
+  const [themeIdx, setThemeIdx] = useState(0);
+  const theme = BG_THEMES[themeIdx];
+  const [menuOpen, setMenuOpen] = useState(false);
+  const ddRef = useRef(null);
+
+  // Close the colour dropdown on outside click or Escape.
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onDown = (e) => {
+      if (ddRef.current && !ddRef.current.contains(e.target)) setMenuOpen(false);
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('touchstart', onDown, { passive: true });
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('touchstart', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [menuOpen]);
+
+  // Push the chosen colours into CSS variables on <html>.
+  useEffect(() => {
+    const root = document.documentElement.style;
+    root.setProperty('--page-bg', theme.page);
+    root.setProperty('--nav-bg', theme.nav);
+    root.setProperty('--tile-bg', theme.tile);
+    root.setProperty('--text-color', theme.text);
+  }, [theme]);
 
   // Hero background video: fetched only after the page has finished loading (so it never delays
   // the first paint), smaller file on phones, skipped for data-saver / reduced-motion users.
@@ -2821,6 +3193,40 @@ export default function Home() {
           <span className="sep">·</span>
         </div>
         <div className="r">
+          <div className="bg-dd" ref={ddRef}>
+            <button
+              type="button"
+              className="bg-dd-btn"
+              aria-haspopup="listbox"
+              aria-expanded={menuOpen}
+              aria-label="Choose background colour"
+              onClick={() => setMenuOpen((o) => !o)}
+            >
+              <span className="bg-dd-dot" style={{ background: theme.page }} />
+              <span className="bg-dd-name">{theme.name}</span>
+              <span className="bg-dd-caret" aria-hidden="true">▾</span>
+            </button>
+            {menuOpen && (
+              <div className="bg-dd-menu" role="listbox" aria-label="Background colours">
+                {BG_THEMES.map((t, i) => (
+                  <button
+                    key={t.name}
+                    type="button"
+                    role="option"
+                    aria-selected={i === themeIdx}
+                    className={`bg-dd-item${i === themeIdx ? ' is-active' : ''}`}
+                    onClick={() => {
+                      setThemeIdx(i);
+                      setMenuOpen(false);
+                    }}
+                  >
+                    <span className="bg-dd-dot" style={{ background: t.page }} />
+                    {t.name}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
           <a
             href={INSTAGRAM_URL}
             target="_blank"
@@ -2868,6 +3274,11 @@ export default function Home() {
         <div className="hero-video-shade" aria-hidden="true" />
 
         <div className="hero-inner">
+          <div className="hero-sponsor-logos">
+            <img src="/attachments/udbhav_img/kc.png" alt="KC Overseas Education" loading="eager" />
+            <img src="/attachments/udbhav_img/exccell.png" alt="Excell Broadband" loading="eager" />
+            <img src="/attachments/udbhav_img/tg.webp" alt="Garini Satyanarayana Charities" loading="eager" />
+          </div>
           <img
             className="hero-title"
             src="/attachments/udbhav_img/udbhav-logo-1100.webp"
@@ -2879,7 +3290,8 @@ export default function Home() {
           />
           <div className="btns">
             <a className="btn btn-primary" href="#stage">EVENTS</a>
-            <span className="btn btn-outline">7 &amp; 8 January 2027</span>
+            <span className="btn btn-outline btn-date">7 &amp; 8 January 2027</span>
+           <a href="#"> <span className="btn btn-outline btn-date1">REGISTER</span></a>
           </div>
         </div>
       </section>
@@ -2915,18 +3327,6 @@ export default function Home() {
         <span>Scroll —</span>
       </div>
 
-      {/* TEXT MARQUEE (right -> left, seamless loop)
-      <div className="marquee" aria-label="Udbhav 2027 announcements">
-        <div className="marquee-track">
-          {MARQUEE_ROW.map((item, i) => (
-            <span key={`m-${i}`}>
-              {item}
-              <span className="dia" aria-hidden="true">◆</span>
-            </span>
-          ))}
-        </div>
-      </div> */}
-
       <Reveal className={videoMissing ? 'countdown no-video' : 'countdown'}>
         <div className="cc-left">
           <div className="cc-label">The Premiere</div>
@@ -2936,7 +3336,7 @@ export default function Home() {
         <Countdown />
       </Reveal>
 
-      <Reveal className="about">
+      {/* <Reveal className="about">
         <div className="about-eyebrow">#kbncollege</div>
         <h2 className="about-title">
           UDBHAV MEANS
@@ -2948,7 +3348,7 @@ export default function Home() {
           teamwork. Bringing together enthusiastic young minds, the fest provides a dynamic platform to showcase skills,
           explore talents, participate in exciting competitions, and create unforgettable memories.
         </p>
-      </Reveal>
+      </Reveal> */}
 
       <EventSlider />
 
