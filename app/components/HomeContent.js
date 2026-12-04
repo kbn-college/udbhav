@@ -3354,7 +3354,7 @@ export default function Home() {
             <span className="btn btn-outline btn-date">7 &amp; 8 January 2027</span>
             <a href="#" className="reg-wrap">
               <span className="btn btn-outline btn-date1">REGISTER</span>
-              <span className="reg-tip" role="tooltip">Registrations are open</span>
+              <span className="reg-tip" role="tooltip">Registrations will open soon </span>
             </a>
           </div>
         </div>
