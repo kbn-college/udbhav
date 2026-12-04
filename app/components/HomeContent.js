@@ -3165,6 +3165,35 @@ function Ticket() {
   );
 }
 
+const eventJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: 'UDBHAV 2027 – National Level Student Fest',
+  startDate: '2027-01-07',
+  endDate: '2027-01-08',
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: {
+    '@type': 'Place',
+    name: 'KBN College',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Vijayawada',
+      addressRegion: 'Andhra Pradesh',
+      addressCountry: 'IN',
+    },
+  },
+  organizer: {
+    '@type': 'EducationalOrganization',
+    name: 'KBN College',
+    url: 'https://udbhav.kbncollege.ac.in',
+  },
+  description:
+    'National level student fest with hackathon, science expo, robotics, business quiz, debating, dance, singing, drama and design challenges.',
+  url: 'https://udbhav.kbncollege.ac.in',
+  image: 'https://udbhav.kbncollege.ac.in/attachments/udbhav_img/udbhav-logo-1600.webp',
+};
+
 export default function Home() {
   const heroVideo = useRef(null);
   const [heroReady, setHeroReady] = useState(false);
@@ -3243,8 +3272,8 @@ export default function Home() {
 
   return (
     <>
-      <title>UDBHAV — NATIONAL LEVEL Student Fest</title>
       <style dangerouslySetInnerHTML={{ __html: css }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd) }} />
 
       <div className="nav">
         <div className="l">
@@ -3340,6 +3369,9 @@ export default function Home() {
             <img src="/attachments/udbhav_img/exccell.png" alt="Excell Broadband" loading="eager" />
             <img src="/attachments/udbhav_img/tg.webp" alt="Garini Satyanarayana Charities" loading="eager" />
           </div>
+          <h1 style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' }}>
+            UDBHAV 2027 – National Level Student Fest at KBN College, Vijayawada
+          </h1>
           <img
             className="hero-title"
             src="/attachments/udbhav_img/udbhav-logo-1100.webp"
@@ -3347,14 +3379,14 @@ export default function Home() {
             sizes="(max-width: 560px) 58vw, min(68vw, 1100px)"
             width={2200}
             height={1142}
-            alt="UDBHAV 2027"
+            alt="UDBHAV 2027 National Level Student Fest logo"
           />
           <div className="btns">
             <a className="btn btn-primary" href="#stage">EVENTS</a>
             <span className="btn btn-outline btn-date">7 &amp; 8 January 2027</span>
             <a href="#" className="reg-wrap">
               <span className="btn btn-outline btn-date1">REGISTER</span>
-              <span className="reg-tip" role="tooltip">Registrations will open soon </span>
+              <span className="reg-tip" role="tooltip">Registrations will open soon</span>
             </a>
           </div>
         </div>
