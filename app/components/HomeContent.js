@@ -1472,7 +1472,8 @@ const css = `
   .gx-rules li::before{counter-increment:r;content:counter(r);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:var(--ac);color:#0b0a14;font-family:var(--font-space-mono),monospace;font-size:11px;font-weight:700;display:grid;place-items:center;}
   .gx-coords{display:flex;flex-wrap:wrap;gap:10px;}
   .gx-coord{background:var(--ac);color:#0b0a14;border-radius:30px;padding:10px 16px;font-weight:700;font-size:15px;}
-  .gx-foot{text-align:center;margin-top:12px;}
+  .gx-foot{text-align:center;margin-top:12px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;}
+  .gx-close-foot{margin:0;padding:16px 30px;border-radius:40px;font-size:13px;letter-spacing:.18em;font-weight:700;}
   .gx-reg{display:inline-block;background:linear-gradient(90deg,#ff2d7a,#9d6bff 50%,#ffc83d);color:#0b0a14;padding:16px 34px;border-radius:40px;text-decoration:none;font-family:var(--font-space-mono),monospace;font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;box-shadow:0 10px 36px rgba(255,45,122,.35);}
   .gx-reg:hover{transform:translateY(-2px);}
   @media (max-width:560px){
@@ -1609,6 +1610,11 @@ const css = `
   body,.about-title,.about-body,.stage__eyebrow,.stage__title,.cc-sub,.cc-cap,.infobar,footer,footer a{color:var(--text-color,#f5f5f7) !important;}
   .stage__title span{color:var(--pink) !important;}
   .nav,.nav .r a{color:var(--text-color,#fff) !important;}
+  /* info bar: background uses the theme's text colour, with the page colour as its text */
+  .infobar{background:var(--text-color,#f5f5f7) !important;color:var(--page-bg,#0B1A3D) !important;border-top-color:var(--text-color,#f5f5f7) !important;border-bottom-color:var(--text-color,#f5f5f7) !important;}
+  /* footer: same treatment as the info bar */
+  footer{background:var(--text-color,#f5f5f7) !important;color:var(--page-bg,#0B1A3D) !important;border-top:1px solid var(--text-color,#f5f5f7) !important;}
+  footer a{color:var(--page-bg,#0B1A3D) !important;}
 
   /* colour swatches inside the top nav, beside the Instagram icon */
   /* colour dropdown in the nav */
@@ -1645,13 +1651,14 @@ const INSTAGRAM_URL = 'https://www.instagram.com/kbn_udbhav?fqnt=MXg3dWM4cDB1dDd
 // Background colour themes for the swatch bar.
 // `text` is a light tint of each background's own hue, so the text stays readable and matches the theme.
 const BG_THEMES = [
-  { name: 'Black',    page: '#06060a', nav: '#14141c', tile: '#14141c', text: '#f5f5f7' },
-  { name: 'Navy',     page: '#0B1A3D', nav: '#11285C', tile: '#11285C', text: '#dbe6ff' },
-  { name: 'Crimson',  page: '#4a0710', nav: '#6b0c17', tile: '#6b0c17', text: '#ffd9de' },
-  { name: 'Purple',   page: '#241045', nav: '#352062', tile: '#352062', text: '#e9dfff' },
-  { name: 'Forest',   page: '#0b2e1c', nav: '#14452b', tile: '#14452b', text: '#d7f5e1' },
-  { name: 'Teal',     page: '#06363a', nav: '#0c4c52', tile: '#0c4c52', text: '#d2f6f6' },
   { name: 'Charcoal', page: '#2a2a2e', nav: '#3a3a40', tile: '#3a3a40', text: '#ececf0' },
+  // { name: 'Black',    page: '#06060a', nav: '#14141c', tile: '#14141c', text: '#f5f5f7' },
+  // { name: 'Navy',     page: '#0B1A3D', nav: '#11285C', tile: '#11285C', text: '#dbe6ff' },
+  // { name: 'Crimson',  page: '#4a0710', nav: '#6b0c17', tile: '#6b0c17', text: '#ffd9de' },
+  { name: 'Purple',   page: '#241045', nav: '#352062', tile: '#352062', text: '#e9dfff' },
+  // { name: 'Forest',   page: '#0b2e1c', nav: '#14452b', tile: '#14452b', text: '#d7f5e1' },
+  { name: 'Teal',     page: '#06363a', nav: '#0c4c52', tile: '#0c4c52', text: '#d2f6f6' },
+  // { name: 'Charcoal', page: '#2a2a2e', nav: '#3a3a40', tile: '#3a3a40', text: '#ececf0' },
   { name: 'White',    page: '#ffffff', nav: '#e4e4ea', tile: '#ffffff', text: '#15121a' },
 ];
 
@@ -1709,7 +1716,7 @@ const EVENTS = [
     tag: 'Computer Science & Applications',
     c1: '#2a2a2e',
     c2: '#7a1418',
-    img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=400&q=60',
+    img: 'https://images.unsplash.com/photo-1758873268745-dd2cf0d677b5?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
     info: {
       dept: 'Department of Computer Science & Applications',
 
@@ -1785,7 +1792,7 @@ const EVENTS = [
     tag: 'Bio-Tech, Chemistry & Electronics',
     c1: '#4a2a10',
     c2: '#f0a040',
-    img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=400&q=60',
+    img: 'https://plus.unsplash.com/premium_photo-1663100735245-51b57fe1e24a?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
     info: {
       dept: 'Bio-Tech, Chemistry & Electronics',
       desc: 'The science Expo',
@@ -2799,7 +2806,7 @@ function GuidelinePage({ ev, onClose }) {
           )}
 
           <div className="gx-foot">
-            <button className="gx-close-bottom" type="button" onClick={onClose}>&times; Back</button> 
+            <button className="gx-close gx-close-foot" type="button" onClick={onClose}>&times; Close</button>
             <a className="gx-reg" href={REGISTER_URL} target="_blank" rel="noopener">Register now &rarr;</a>
           </div>
         </main>
