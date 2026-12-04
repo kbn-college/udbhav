@@ -1455,6 +1455,7 @@ const css = `
   .gx-eyebrow{position:relative;z-index:1;margin-top:34px;font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#fff;opacity:.9;}
   .gx-title{position:relative;z-index:1;margin-top:10px;font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;font-size:clamp(38px,9vw,78px);line-height:.92;text-transform:uppercase;text-shadow:0 6px 24px rgba(0,0,0,.35);}
   .gx-dept{position:relative;z-index:1;margin-top:12px;font-size:16px;opacity:.95;}
+  .gx-subtitle{position:relative;z-index:1;margin-top:8px;font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;font-size:clamp(20px,3vw,32px);letter-spacing:.08em;text-transform:uppercase;color:#fff;text-shadow:0 4px 18px rgba(120,0,60,.35);}
   .gx-chips{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;}
   .gx-chip{background:rgba(0,0,0,.28);border:2px solid var(--ac);border-radius:14px;padding:10px 14px;min-width:120px;}
   .gx-chip span{display:block;font-family:var(--font-space-mono),monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ac);}
@@ -1636,6 +1637,27 @@ const css = `
   .bg-swatch:focus-visible{outline:2px solid #fff;outline-offset:2px;}
   .bg-swatch.is-active{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.35);}
   @media (max-width:560px){ .bg-dd-btn{height:22px;padding:0 7px;font-size:9px;} .bg-dd-menu{min-width:140px;} }
+
+  /* ---------- REGISTER hover tooltip ---------- */
+  .reg-wrap{position:relative;display:inline-block;text-decoration:none;}
+  .reg-tip{
+    position:absolute;left:50%;bottom:calc(100% + 14px);
+    transform:translate(-50%,6px);
+    opacity:0;pointer-events:none;white-space:nowrap;
+    background:#ffffff;color:#000;
+    font-family:var(--font-space-mono),monospace;font-size:12px;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;
+    padding:9px 16px;border-radius:8px;
+    box-shadow:0 8px 24px rgba(0,0,0,.35);
+    transition:opacity .2s ease,transform .2s ease;
+    z-index:5;
+  }
+  .reg-tip::after{
+    content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);
+    border:7px solid transparent;border-top-color:#ffffff;
+  }
+  .reg-wrap:hover .reg-tip,
+  .reg-wrap:focus-visible .reg-tip{opacity:1;transform:translate(-50%,0);}
 `;
 
 /* ============================================================
@@ -1662,16 +1684,23 @@ const BG_THEMES = [
   { name: 'White',    page: '#ffffff', nav: '#e4e4ea', tile: '#ffffff', text: '#15121a' },
 ];
 
-// Coordinators shown on page 3 of each event's book.
+// Coordinators shown on page 3 of each event's book. Each entry is [name, phone].
 const COORDINATORS = {
-  'UDBHAV HACKATHON': ['Mr. R. Ravindra','7981064500'],
-  'UDBHAV PRABANDH': ['Dr. K. Siva Prakash','9866696277'],
-  'UDBHAV RASAYAN': ['Dr. O. Sailaja', '9985019882','Dr. M. Teja','9704090851'],
-  'UDBHAV SYNTRON': ['Mr. R. Uday Kumar','9491543772'],
-  'UDBHAV SYNAPSE': ['Dr. O. Sailaja','9985019882', 'Dr. M. Teja','9704090851', 'Mr. R. Uday Kumar','9491543772'],
-  'UDBHAV PRAGNA': ['Mr. M. Jayavardhan','9290207799'],
-  'UDBHAV KALA': ['Dr. S. Venkatesh','9885766676'],
-  'UDBHAV YUKTHI': ['Dr. V. T. Ram Pavan Kumar','9985103102'],
+  'UDBHAV HACKATHON': [['Mr. R. Ravindra', '7981064500']],
+  'UDBHAV PRABANDH': [['Dr. K. Siva Prakash', '9866696277']],
+  'UDBHAV RASAYAN': [
+    ['Dr. O. Sailaja', '9985019882'],
+    ['Dr. M. Teja', '9704090851'],
+  ],
+  'UDBHAV SYNTRON': [['Mr. R. Uday Kumar', '9491543772']],
+  'UDBHAV SYNAPSE': [
+    ['Dr. O. Sailaja', '9985019882'],
+    ['Dr. M. Teja', '9704090851'],
+    ['Mr. R. Uday Kumar', '9491543772'],
+  ],
+  'UDBHAV PRAGNA': [['Mr. M. Jayavardhan', '9290207799']],
+  'UDBHAV KALA': [['Dr. S. Venkatesh', '9885766676']],
+  'UDBHAV YUKTHI': [['Dr. V. T. Ram Pavan Kumar', '9985103102']],
 };
 
 const hideOnError = (e) => {
@@ -1687,14 +1716,22 @@ const BRANDS = [
   { src: '/attachments/udbhav_img/eagle.png', label: 'Eagle Coats', url: '' },
   { src: '/attachments/udbhav_img/ykn.png', label: 'yt', url: '' },
   { src: '/attachments/udbhav_img/pf.png', label: 'pf', url: '' },
-  { src: '/attachments/udbhav_img/eenadu.png', label: 'eenadu', url: '' },
-  { src: '/attachments/udbhav_img/ee fm.png', label: 'ee fm ', url: '' },
-  { src: '/attachments/udbhav_img/etv.png', label: 'etv', url: '' },
-  { src: '/attachments/udbhav_img/crown.png', label: 'crown', url: '' },
   { src: '/attachments/udbhav_img/se.png', label: 'se', url: '' },
   { src: '/attachments/udbhav_img/cb.png', label: 'canara bank', url: '' },
   { src: '/attachments/udbhav_img/sbi.png', label: 'sbi bank', url: '' },
   { src: '/attachments/udbhav_img/nrc.png', label: 'naredco', url: '' },
+  { src: '/attachments/udbhav_img/vxl.png', label: 'vxl', url: '' },
+  { src: '/attachments/udbhav_img/crown.png', label: 'crown', url: '' },
+  { src: '/attachments/udbhav_img/so.png', label: 'so', url: '' },
+   { src: '/attachments/udbhav_img/sa.png', label: 'sa', url: '' },
+  { src: '/attachments/udbhav_img/rs.png', label: 'rs', url: '' },
+  { src: '/attachments/udbhav_img/ex.png', label: 'ex', url: '' },
+  // { src: '/attachments/udbhav_img/sm.png', label: 'naredco', url: '' },
+   // { src: '/attachments/udbhav_img/eenadu.png', label: 'eenadu', url: '' },
+  // { src: '/attachments/udbhav_img/ee fm.png', label: 'ee fm ', url: '' },
+  // { src: '/attachments/udbhav_img/etv.png', label: 'etv', url: '' },
+ 
+  
 ];
 // These three are shown above the UDBHAV title, so they are left out of the scrolling strip.
 const TOP_LOGO_SRCS = [
@@ -1860,6 +1897,7 @@ const ACCENTS = ['#ff2d7a', '#9d6bff', '#ffc83d', '#3ddbd9', '#7cff6b', '#ff8a3d
 
 const EVENT_PAGES = {
   'UDBHAV HACKATHON': {
+    subtitle: 'CODESPARK-2027',
     dept: 'Department of Computer Science & Applications',
     quick: [
       ['Team size', '3 per group'],
@@ -2758,6 +2796,7 @@ function GuidelinePage({ ev, onClose }) {
           <button className="gx-close" type="button" onClick={onClose}>&times; Close</button>
           <p className="gx-eyebrow">UDBHAV 2027 · {ev.tag}</p>
           <h1 className="gx-title">{ev.name}</h1>
+          {page.subtitle && <h3 className="gx-subtitle">{page.subtitle}</h3>}
           {page.dept && <p className="gx-dept">{page.dept}</p>}
           {page.quick && page.quick.length > 0 && (
             <div className="gx-chips">
@@ -2798,8 +2837,10 @@ function GuidelinePage({ ev, onClose }) {
                 </div>
               </div>
               <div className="gx-coords">
-                {coords.map((c) => (
-                  <span key={c} className="gx-coord">{c}</span>
+                {coords.map(([name, phone]) => (
+                  <span key={name} className="gx-coord">
+                    {name} · {phone}
+                  </span>
                 ))}
               </div>
             </section>
@@ -2844,6 +2885,27 @@ function EventSlider() {
     return () => document.documentElement.classList.remove('bk-lock');
   }, [openIdx]);
 
+  // Browser Back while an event is open closes the event instead of leaving the site.
+  useEffect(() => {
+    const onPop = () => setOpenIdx(null);
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  const openEvent = (i) => {
+    window.history.pushState({ udbhavEvent: true }, '');
+    setOpenIdx(i);
+  };
+
+  // Close via the page's buttons or Escape. Removes the history entry we added.
+  const closeEvent = useCallback(() => {
+    if (window.history.state && window.history.state.udbhavEvent) {
+      window.history.back(); // popstate listener above clears openIdx
+    } else {
+      setOpenIdx(null);
+    }
+  }, []);
+
   const renderCard = (ev, i) => (
     <button
       key={ev.name}
@@ -2851,7 +2913,7 @@ function EventSlider() {
       className="card"
       style={{ '--c1': ev.c1, '--c2': ev.c2, '--i': i }}
       aria-label={`${ev.name} — open details`}
-      onClick={() => setOpenIdx(i)}
+      onClick={() => openEvent(i)}
     >
       <div className="card__art">
         {ev.img && (
@@ -2909,7 +2971,7 @@ function EventSlider() {
       </section>
 
       {openIdx !== null && EVENTS[openIdx] && (
-        <GuidelinePage ev={EVENTS[openIdx]} onClose={() => setOpenIdx(null)} />
+        <GuidelinePage ev={EVENTS[openIdx]} onClose={closeEvent} />
       )}
     </>
   );
@@ -3114,6 +3176,35 @@ function Ticket() {
   );
 }
 
+const eventJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: 'UDBHAV 2027 – National Level Student Fest',
+  startDate: '2027-01-07',
+  endDate: '2027-01-08',
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: {
+    '@type': 'Place',
+    name: 'KBN College',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Vijayawada',
+      addressRegion: 'Andhra Pradesh',
+      addressCountry: 'IN',
+    },
+  },
+  organizer: {
+    '@type': 'EducationalOrganization',
+    name: 'KBN College',
+    url: 'https://udbhav.kbncollege.ac.in',
+  },
+  description:
+    'National level student fest with hackathon, science expo, robotics, business quiz, debating, dance, singing, drama and design challenges.',
+  url: 'https://udbhav.kbncollege.ac.in',
+  image: 'https://udbhav.kbncollege.ac.in/attachments/udbhav_img/udbhav-logo-1600.webp',
+};
+
 export default function Home() {
   const heroVideo = useRef(null);
   const [heroReady, setHeroReady] = useState(false);
@@ -3192,8 +3283,8 @@ export default function Home() {
 
   return (
     <>
-      <title>UDBHAV — NATIONAL LEVEL Student Fest</title>
       <style dangerouslySetInnerHTML={{ __html: css }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd) }} />
 
       <div className="nav">
         <div className="l">
@@ -3289,6 +3380,9 @@ export default function Home() {
             <img src="/attachments/udbhav_img/exccell.png" alt="Excell Broadband" loading="eager" />
             <img src="/attachments/udbhav_img/tg.webp" alt="Garini Satyanarayana Charities" loading="eager" />
           </div>
+          <h1 style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' }}>
+            UDBHAV 2027 – National Level Student Fest at KBN College, Vijayawada
+          </h1>
           <img
             className="hero-title"
             src="/attachments/udbhav_img/udbhav-logo-1100.webp"
@@ -3296,12 +3390,15 @@ export default function Home() {
             sizes="(max-width: 560px) 58vw, min(68vw, 1100px)"
             width={2200}
             height={1142}
-            alt="UDBHAV 2027"
+            alt="UDBHAV 2027 National Level Student Fest logo"
           />
           <div className="btns">
             <a className="btn btn-primary" href="#stage">EVENTS</a>
             <span className="btn btn-outline btn-date">7 &amp; 8 January 2027</span>
-           <a href="#"> <span className="btn btn-outline btn-date1">REGISTER</span></a>
+            <a href="#" className="reg-wrap">
+              <span className="btn btn-outline btn-date1">REGISTER</span>
+              <span className="reg-tip" role="tooltip">Registrations will open soon</span>
+            </a>
           </div>
         </div>
       </section>
