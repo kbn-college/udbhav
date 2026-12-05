@@ -1058,11 +1058,6 @@ const css = `
     text-align: center;
   }
 
-  /* cut lines drawn over the ticket: a gap in the paper plus a dashed tear line */
-  .tk-cuts { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 2; }
-  .tk-cut-gap { fill: none; stroke: var(--page-bg, #ffffff); stroke-width: 5px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-  .tk-cut-line { fill: none; stroke: #ff2d7a; stroke-width: 1.5px; stroke-dasharray: 6 5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-
   @keyframes tkRise {
     from { opacity: 0; transform: translateY(24px); }
     to   { opacity: 1; transform: none; }
@@ -2226,9 +2221,11 @@ const EVENT_PAGES = {
         ],
       },
       {
-        title: 'Spot Photography',
-        meta: '1 member per team · 1 team per college',
-        rules: ['A specific time is provided.', 'College identity is compulsory.', 'The judge’s decision is final.'],
+        title: 'Reel IT',
+        meta: '3-4 members per team · 1 team per college - own smartphones, cameras - their own internet connectivity ',
+        rules: ['1.	Team Size: Each team must consist of 3–4 members.', '2.	Theme: College Event Vibe.', '3.	Duration: The final reel must be between 30 and 60 seconds.','4.	Time Limit: Participants will be given approximately 2 hours to shoot and edit their reels.','5.	Competition Rounds: The competition will have only one round.','6.	Original Content: Participants must create original content during the event.','7.	Shooting Equipment: Participants are free to use smartphones or cameras.',
+'8.	Same-Day Production: Both shooting and editing must be completed on the event day.','9.	Prohibited Content: Previously created videos, downloaded clips or AI content are strictly prohibited','10.	Copyright: Copyrighted music or content without permission and inappropriate content are not allowed.','11.	Submission: The final reel must be submitted before the deadline specified by the organizers.']
+
       },
       {
         title: 'Solo & Group Dance',
@@ -2806,7 +2803,7 @@ function GuidelinePage({ ev, onClose }) {
         <header className="gx-hero">
           <div className="gx-blob gx-blob-a" aria-hidden="true" />
           <div className="gx-blob gx-blob-b" aria-hidden="true" />
-          <button className="gx-close" type="button" onClick={onClose}>&times; Close</button>
+          <button className="gx-close" type="button" onClick={onClose}>&times; Back To Events</button>
           <p className="gx-eyebrow">UDBHAV 2027 · {ev.tag}</p>
           <h1 className="gx-title">{ev.name}</h1>
           {page.subtitle && <h3 className="gx-subtitle">{page.subtitle}</h3>}
@@ -2860,7 +2857,7 @@ function GuidelinePage({ ev, onClose }) {
           )}
 
           <div className="gx-foot">
-            <button className="gx-close gx-close-foot" type="button" onClick={onClose}>&times; Close</button>
+            <button className="gx-close gx-close-foot" type="button" onClick={onClose}>&times; Back TO Events</button>
             <a className="gx-reg" href={REGISTER_URL} target="_blank" rel="noopener">Register now &rarr;</a>
           </div>
         </main>
@@ -3048,36 +3045,71 @@ function TicketFace({ inert = false }) {
   );
 }
 
-/* Admit ticket you cut by swiping. The cut follows the exact path of your finger or mouse,
-   so a zig-zag swipe makes a zig-zag cut. Keyboard: Enter / Space adds a straight cut. */
+/* Admit ticket you cut by swiping across it. Every swipe adds a cut where it crossed;
+   after 15 cuts the ticket resets. Keyboard: Enter / Space adds a cut. */
 const TK_MAX_CUTS = 15;
-const TK_MIN_SWIPE = 40; // px the pointer must travel before it counts as a cut
+const TK_MIN_SWIPE = 40; // px a pointer must travel to count as a swipe
 const TK_RESET_DELAY = 1200;
-const TK_MIN_STEP = 0.004; // minimum distance between stored points (normalised), keeps paths light
+const TK_SQUARE = [[0, 0], [1, 0], [1, 1], [0, 1]]; // ticket face in normalised (0-1) coordinates
 
-// Normalised [x, y] points (0 to 1) -> SVG points string on a 0-100 grid.
-const tkPointsAttr = (pts) => pts.map(([x, y]) => `${(x * 100).toFixed(2)},${(y * 100).toFixed(2)}`).join(' ');
+// A cut is an infinite line through (mx, my) with direction (dx, dy), in normalised coordinates.
+// Keep the part of polygon `pts` on the `sign` side of that line (Sutherland-Hodgman clipping).
+function tkClip(pts, cut, sign) {
+  const f = (q) => sign * (cut.dx * (q[1] - cut.my) - cut.dy * (q[0] - cut.mx));
+  const out = [];
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i];
+    const b = pts[(i + 1) % pts.length];
+    const fa = f(a);
+    const fb = f(b);
+    if (fa >= 0) out.push(a);
+    if (fa >= 0 !== fb >= 0) {
+      const t = fa / (fa - fb);
+      out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+    }
+  }
+  return out;
+}
+
+// Every region the cuts leave behind, with its polygon and centroid.
+function tkPieces(cuts) {
+  const pieces = [];
+  for (let mask = 0; mask < 1 << cuts.length; mask++) {
+    let poly = TK_SQUARE;
+    cuts.forEach((c, i) => {
+      if (poly.length) poly = tkClip(poly, c, mask & (1 << i) ? 1 : -1);
+    });
+    if (poly.length < 3) continue;
+    let area = 0;
+    let cx = 0;
+    let cy = 0;
+    poly.forEach((p, i) => {
+      const q = poly[(i + 1) % poly.length];
+      const cr = p[0] * q[1] - q[0] * p[1];
+      area += cr;
+      cx += (p[0] + q[0]) * cr;
+      cy += (p[1] + q[1]) * cr;
+    });
+    area /= 2;
+    if (Math.abs(area) < 1e-6) continue;
+    pieces.push({ poly, cx: cx / (6 * area), cy: cy / (6 * area) });
+  }
+  return pieces;
+}
 
 function Ticket() {
   const ticketRef = useRef(null);
-  const [cuts, setCuts] = useState([]); // finished cuts, each an array of [x, y] points
-  const [live, setLive] = useState(null); // the cut currently being drawn
-  const drag = useRef(null); // { id, pts, pxLen, lastX, lastY }
+  const [cuts, setCuts] = useState([]); // list of cut lines (normalised coordinates)
   const busy = useRef(false); // true while the automatic reset is pending
+  const track = useRef({ on: false, x: 0, y: 0 });
   const resetTimer = useRef(0);
 
   useEffect(() => () => clearTimeout(resetTimer.current), []);
 
-  // Pointer position as a normalised point on the ticket.
-  const toNorm = (clientX, clientY) => {
-    const r = ticketRef.current.getBoundingClientRect();
-    return [(clientX - r.left) / r.width, (clientY - r.top) / r.height];
-  };
-
-  const addCut = (pts) => {
-    if (busy.current || pts.length < 2) return;
+  const addCut = (cut) => {
+    if (busy.current) return;
     setCuts((prev) => {
-      const next = [...prev, pts];
+      const next = [...prev, cut];
       if (next.length >= TK_MAX_CUTS) {
         busy.current = true;
         resetTimer.current = setTimeout(() => {
@@ -3089,68 +3121,67 @@ function Ticket() {
     });
   };
 
+  const pieces = tkPieces(cuts);
+
   return (
     <section className="tk-section" aria-label="UDBHAV 2027 admit ticket">
       <div
         ref={ticketRef}
-        className="tk-ticket"
+        className={`tk-ticket${cuts.length ? ' is-split' : ''}`}
         id="tkTicket"
         role="button"
         tabIndex={0}
         aria-label="Swipe across the ticket in any direction to cut it"
         onPointerDown={(e) => {
-          if (e.target.closest('a, button') || busy.current) return;
-          const p = toNorm(e.clientX, e.clientY);
-          drag.current = { id: e.pointerId, pts: [p], pxLen: 0, lastX: e.clientX, lastY: e.clientY };
-          e.currentTarget.setPointerCapture?.(e.pointerId);
-          setLive([p]);
-        }}
-        onPointerMove={(e) => {
-          const d = drag.current;
-          if (!d || d.id !== e.pointerId) return;
-          const p = toNorm(e.clientX, e.clientY);
-          const last = d.pts[d.pts.length - 1];
-          if (Math.hypot(p[0] - last[0], p[1] - last[1]) < TK_MIN_STEP) return;
-          d.pts.push(p);
-          d.pxLen += Math.hypot(e.clientX - d.lastX, e.clientY - d.lastY);
-          d.lastX = e.clientX;
-          d.lastY = e.clientY;
-          setLive([...d.pts]);
+          const on = !e.target.closest('a, button') && !busy.current;
+          track.current = { on, x: e.clientX, y: e.clientY };
+          if (on) e.currentTarget.setPointerCapture?.(e.pointerId);
         }}
         onPointerUp={(e) => {
-          const d = drag.current;
-          if (!d || d.id !== e.pointerId) return;
-          drag.current = null;
-          setLive(null);
-          if (d.pxLen < TK_MIN_SWIPE) return; // too short: a tap, not a cut
-          d.pts.push(toNorm(e.clientX, e.clientY));
-          addCut(d.pts);
+          const t = track.current;
+          if (!t.on) return;
+          t.on = false;
+          if (Math.hypot(e.clientX - t.x, e.clientY - t.y) < TK_MIN_SWIPE) return;
+          const r = ticketRef.current.getBoundingClientRect();
+          const sx = (t.x - r.left) / r.width;
+          const sy = (t.y - r.top) / r.height;
+          const ex = (e.clientX - r.left) / r.width;
+          const ey = (e.clientY - r.top) / r.height;
+          addCut({ mx: (sx + ex) / 2, my: (sy + ey) / 2, dx: ex - sx, dy: ey - sy });
         }}
         onPointerCancel={() => {
-          drag.current = null;
-          setLive(null);
+          track.current.on = false;
         }}
         onKeyDown={(e) => {
           if (e.target.closest('a, button')) return;
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            // keyboard cut: a straight vertical line, spaced evenly
-            const x = (cuts.length + 1) / (TK_MAX_CUTS + 1);
-            addCut([[x, 0], [x, 1]]);
+            // keyboard cuts are vertical, spaced evenly
+            addCut({ mx: (cuts.length + 1) / (TK_MAX_CUTS + 1), my: 0.5, dx: 0, dy: 1 });
           }
         }}
       >
         <TicketFace />
-        <svg className="tk-cuts" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          {[...cuts, ...(live ? [live] : [])].map((pts, i) => (
-            <g key={i}>
-              <polyline className="tk-cut-gap" points={tkPointsAttr(pts)} />
-              <polyline className="tk-cut-line" points={tkPointsAttr(pts)} />
-            </g>
+        {cuts.length > 0 &&
+          pieces.map((p, i) => (
+            <div
+              key={`${cuts.length}-${i}`}
+              className="tk-piece"
+              aria-hidden="true"
+              style={{
+                clipPath: `polygon(${p.poly
+                  .map(([x, y]) => `${(x * 100).toFixed(2)}% ${(y * 100).toFixed(2)}%`)
+                  .join(', ')})`,
+                '--tx': `${(p.cx - 0.5) * 36}px`,
+                '--ty': `${(p.cy - 0.5) * 24}px`,
+                '--r': `${(p.cx - 0.5) * 6}deg`,
+              }}
+            >
+              <TicketFace inert />
+            </div>
           ))}
-        </svg>
       </div>
-      <p className="tk-hint">Swipe in any direction, zig-zag included, to cut it · 15 cuts and it resets</p>
+      <p className="tk-hint">Swipe any direction to cut it · 15 cuts and it resets</p>
     </section>
   );
 }
