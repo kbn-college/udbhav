@@ -1708,7 +1708,7 @@ const COORDINATORS = {
     ['Dr. M. Teja', '9704090851'],
     ['Mr. R. Uday Kumar', '9491543772'],
   ],
-  'UDBHAV PRAGNA': [['Mr. M. Jayavardhan', '9290207799']],
+  'UDBHAV PRAGNA': [['Mr. M. Jayavardhan', '9290209435']],
   'UDBHAV KALA': [['Dr. S. Venkatesh', '9885766676']],
   'UDBHAV YUKTHI': [['Dr. V. T. Ram Pavan Kumar', '9985103102']],
 };
