@@ -2211,7 +2211,7 @@ const EVENT_PAGES = {
       },
       {
         title: 'Treasure Hunt',
-        meta: 'Team of 3–5',
+        meta: 'Team of 3',
         rules: [
           'Every team receives the first clue from the organisers.',
           'Solve each clue in order to find the next location.',
