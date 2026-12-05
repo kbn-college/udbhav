@@ -2223,8 +2223,8 @@ const EVENT_PAGES = {
       {
         title: 'Reel IT',
         meta: '3-4 members per team · 1 team per college - own smartphones, cameras - their own internet connectivity ',
-        rules: ['1.	Team Size: Each team must consist of 3–4 members.', '2.	Theme: College Event Vibe.', '3.	Duration: The final reel must be between 30 and 60 seconds.','4.	Time Limit: Participants will be given approximately 2 hours to shoot and edit their reels.','5.	Competition Rounds: The competition will have only one round.','6.	Original Content: Participants must create original content during the event.','7.	Shooting Equipment: Participants are free to use smartphones or cameras.',
-'8.	Same-Day Production: Both shooting and editing must be completed on the event day.','9.	Prohibited Content: Previously created videos, downloaded clips or AI content are strictly prohibited','10.	Copyright: Copyrighted music or content without permission and inappropriate content are not allowed.','11.	Submission: The final reel must be submitted before the deadline specified by the organizers.']
+        rules: ['Team Size: Each team must consist of 3–4 members.', '	Theme: College Event Vibe.', '	Duration: The final reel must be between 30 and 60 seconds.','	Time Limit: Participants will be given approximately 2 hours to shoot and edit their reels.','	Competition Rounds: The competition will have only one round.','	Original Content: Participants must create original content during the event.','Shooting Equipment: Participants are free to use smartphones or cameras.',
+'Same-Day Production: Both shooting and editing must be completed on the event day.','	Prohibited Content: Previously created videos, downloaded clips or AI content are strictly prohibited','	Copyright: Copyrighted music or content without permission and inappropriate content are not allowed.','	Submission: The final reel must be submitted before the deadline specified by the organizers.']
 
       },
       {
