@@ -1058,11 +1058,6 @@ const css = `
     text-align: center;
   }
 
-  /* cut lines drawn over the ticket: a gap in the paper plus a dashed tear line */
-  .tk-cuts { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 2; }
-  .tk-cut-gap { fill: none; stroke: var(--page-bg, #ffffff); stroke-width: 5px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-  .tk-cut-line { fill: none; stroke: #ff2d7a; stroke-width: 1.5px; stroke-dasharray: 6 5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-
   @keyframes tkRise {
     from { opacity: 0; transform: translateY(24px); }
     to   { opacity: 1; transform: none; }
@@ -1713,7 +1708,7 @@ const COORDINATORS = {
     ['Dr. M. Teja', '9704090851'],
     ['Mr. R. Uday Kumar', '9491543772'],
   ],
-  'UDBHAV PRAGNA': [['Mr. M. Jayavardhan', '9290207799']],
+  'UDBHAV PRAGNA': [['Mr. M. Jayavardhan', '9290209435']],
   'UDBHAV KALA': [['Dr. S. Venkatesh', '9885766676']],
   'UDBHAV YUKTHI': [['Dr. V. T. Ram Pavan Kumar', '9985103102']],
 };
@@ -2053,42 +2048,51 @@ const EVENT_PAGES = {
     ],
     sections: [
       {
-        title: 'Circuit Making (Circuitrix)',
-        meta: 'Individual or team of 2 · Test practical and troubleshooting skills',
+        title: 'CIRCUIT MAKING COMPETITION (Circuitrix)',
+        meta: 'Objective: To test students: practical knowledge, creativity and troubleshooting skills in designing and assembling electronic circuits',
         rules: [
-          'Complete the circuit within the allotted time.',
-          'Explain the working principle of your circuit.',
+          'Students can participate individually or in teams of 2 members',
+          'Participants must complete the circuit within the allotted time.',
+          'Participants must explain the working principle of their circuit.',
           'Ready-made circuits are not permitted.',
-          'Unsafe electrical connections lead to disqualification.',
+          'Any unsafe electrical connections will lead to disqualification',
         ],
       },
       {
-        title: 'RoboWarz: Robot specifications',
-        meta: 'Day 1 · Race · Score · Navigate',
+        title: 'AI HUMANOID ROBOTICS CHALLENGES DAY 1: ROBOWARZ',
+        meta: 'Physical Robot Challenges: Race • Score • Navigate',
         rules: [
-          'Maximum size 30 cm × 25 cm × 25 cm, maximum weight 3 kg.',
-          'Rechargeable battery up to 12V, 5000 mAh.',
-          'Remote or onboard control; 2-wheel or 4-wheel drive.',
-          'No sharp edges or exposed wires.',
+          'Maximum Dimensions 30 cm (L) × 25 cm (W) × 25 cm (H)',
+          'Maximum Weight 3 kg',
+          'Battery Capacity Maximum 12V, 5000 mAh',
+          'Power Source Rechargeable Battery',
+          'Control Remote or Onboard Controller',
+          'Drive System 2-Wheel / 4-Wheel Drive',
+          'Safety No sharp edges / exposed wires',
         ],
       },
+      // {
+      //   title: 'RoboWarz: Challenges & rules',
+      //   rules: [
+      //     'Challenges: Robo Race, Robo Football, Line Following Robot (LFR) Challenge.',
+      //     'Follow the arena boundaries and event rules.',
+      //     'No harmful or dangerous components.',
+      //     'Fair play: no remote interference.',
+      //     'Judged on speed & performance, control & accuracy, obstacle handling, teamwork & strategy, and rule compliance.',
+      //   ],
+      // },
       {
-        title: 'RoboWarz: Challenges & rules',
-        rules: [
-          'Challenges: Robo Race, Robo Football, Line Following Robot (LFR) Challenge.',
-          'Follow the arena boundaries and event rules.',
-          'No harmful or dangerous components.',
-          'Fair play: no remote interference.',
-          'Judged on speed & performance, control & accuracy, obstacle handling, teamwork & strategy, and rule compliance.',
-        ],
-      },
-      {
-        title: 'AI Humanoid Robotics: programming',
+        title: 'AI Humanoid Robotics: programming & Rules an regulations ',
         meta: 'Visual (Blockly) and Python',
         rules: [
-          'Blockly: loops & conditions, robot actions.',
-          'Python: variables & functions, loops & conditions, robot control.',
-          'The humanoid robot should show camera vision, object recognition and gesture control.',
+          'Challenges : Participants can compete in the following challenges:1. Robo Race 2. Robo Football 3. Line Following Robot (LFR) Challenge', 
+          'Rules and Regulations :1. Follow arena boundaries and event rules. 2. Use approved robot and battery limits. 3. No harmful or dangerous components. 4. Team size: 1–3 members. 5. Fair play – no remote interference.',
+          '. Evaluation Criteria • Speed and Performance  • Control and Accuracy • Obstacle Handling • Teamwork and Strategy • Rule Compliance',
+          'Visual Programming – Blockly Blocks: • Blockly Blocks • Loops & Conditions • Robot Actions',
+          'Python Programming:  • Variables & Functions • Loops & Conditions • Robot Control',             
+          '. AI Capabilities: The humanoid robot should demonstrate the following AI capabilities: Camera Vision, Object Recognition, Gesture Control',
+          'Challenge Activities: The competition focuses on programming and intelligent robot performance using visual programming and Python programming.',
+        
         ],
       },
     ],
@@ -2137,60 +2141,97 @@ const EVENT_PAGES = {
         title: 'Creative Expressions: JAM (Just A Minute)',
         meta: 'Individual · English only',
         rules: [
-          'A topic is given on the spot, with 15 minutes to prepare.',
-          'Speak for one minute continuously, without repetition or long pauses.',
-          'Avoid grammatical errors, irrelevant points and long introductions.',
-          'Mobile phones and written notes are not permitted.',
+          'Each participant will be given a topic on the spot.',
+          'Participants will get 15 minutes for preparation',
+          'Each participant must speak for one minute on the given topic.',
+          'Participants should speak continuously without unnecessary pauses orrepetition.',  
+          'Avoid grammatical errors, irrelevant points and lengthy introductions.',
+          'The use of mobile phones or written notes is not permitted.',
+          'The decision of the judges will be final.',
+          'Medium of preferable language is English only.',
         ],
       },
       {
         title: 'Creative Expressions: News Decode',
         meta: 'Individual · English only',
         rules: [
-          'Read the newspaper article within 10 minutes.',
-          'Explain it in your own words within 3 minutes.',
-          'Cover what happened, who is involved, when and where, why it matters, and its impact on society.',
-          'Present the facts without reading the article out. Mobile phones and external help are not allowed.',
-        ],
+          'Each participant will be provided with a newspaper article or a selected newspaper clipping.',
+          'Participants will be given 10 minutes to read and understand the article',
+          'Each participant must explain the article in their own words within 3 minutes.',
+          'The explanation should cover: ❖ What is the news about?❖ Who is involved?❖ When and where did it happen?  ❖ Why is it important?   ❖ What is its impact on society?',
+          'Participants should present the main facts without simply reading the article.',
+          ' Personal opinions or suggestions may be added wherever relevant.',
+          'Participants must maintain clarity, accuracy and originality.',
+          'The use of mobile phones or external assistance is not permitted.',
+          ' The decision of the judges will be final.',
+          'Medium of preferable language is English only',
+          
+
+
+           ],
       },
       {
         title: 'Mind Masters: Sudoku',
         meta: 'Individual',
         rules: [
-          'Puzzles are given by the organisers only.',
-          'Fill 1 to 9 so every row, column and 3×3 box has each number once.',
-          'Winner is decided on accuracy and time taken; a tie-breaker puzzle is given in case of a tie.',
+           'Solve the puzzles independently within the allotted time.',
+          'Sudoku puzzles will be given to each participant by the organisers only',
+          'The grid must be filled with the numbers 1 to 9. Each row, each column and each 3×3 box must contain every number from 1 to 9 without repetition.',
+          'The puzzle must be completed within the allotted time. ',
+          'The winner will be decided on accuracy and the time taken to complete thegrid.',
           'Mobile phones, calculators and electronic devices are prohibited.',
+          'In case of a tie, a tie-breaker puzzle will be given.',
+          'Participants will be disqualified for malpractice.',
+          'The decision of the judges is final.',
         ],
       },
       {
         title: 'Mind Masters: Maths Puzzles',
         meta: 'Individual',
-        rules: [
-          'Solve the puzzles independently within the allotted time.',
-          'Write answers clearly on the paper provided.',
-          'Winner is decided on correctness, logical reasoning and timely completion.',
-          'Calculators, gadgets and phones are not allowed.',
+        rules: ['',
+          'This is an individual event. Teams or groups are not allowed.',
+          'The organisers will give the puzzles to each participant.',
+          'Participants must solve the puzzles independently within the allotted time.',
+          'Answers must be written clearly on the paper provided.',
+          'Electronic gadgets, calculators and phones are not allowed.',
+          'The winner will be decided on correctness, logical reasoning and completionon time.',
+          'In case of a tie, an additional puzzle will be given.',
+          'Participants will be disqualified for malpractice.',
+          'The decision of the judges is final.',
+         
         ],
       },
       {
         title: 'Story Sparks: Storytelling',
         meta: 'Individual · 3–5 minutes',
         rules: [
-          'Tell a story on a theme set by the organisers, or your own original story.',
-          'Use a clear beginning, middle and conclusion.',
-          'Voice modulation and gestures are encouraged; props need prior approval.',
-          'Reading from paper or a phone is not encouraged.',
+          'Participants will be given a theme or may choose their own story, as decided by the organisers.',
+          'The story must be original or presented in the participants own narrative style',
+          ' Each participant will be given 3–5 minutes to narrate the story.',
+          'The story should have a clear beginning, middle and conclusion.',
+          'Participants may use voice modulation, facial expressions and appropriate gestures.',
+          'Props and visual aids may be permitted only with prior approval.',
+          'Reading directly from a paper or mobile phone is not encouraged.',
+          'The story should convey an interesting message, idea or takeaway.',
+          'Inappropriate, offensive or discriminatory content is not permitted.',
+          'Exceeding the time limit may result in deduction of marks.',
+          'The judges decision will be final.',
         ],
       },
       {
         title: 'Story Sparks: Headline Challenge',
         meta: 'Individual · 10–15 minutes',
         rules: [
-          'Write a headline for a news report, photo or incident.',
-          'You may submit up to three alternative headlines per item.',
-          'Headlines must be short, catchy, accurate and relevant. Misleading, exaggerated or offensive headlines are not permitted.',
-          'No mobile phones or internet.',
+          'Participants will be provided with a news report, photograph or brief description of an incident.',
+          'Each participant must create an appropriate and attractive headline based on the given content.',
+          'Participants will be given 10–15 minutes to complete the task.',
+          'A maximum of three alternative headlines may be submitted for each given item.',
+          'Headlines must be short, meaningful, catchy and relevant.',
+          'Participants should ensure that headlines accurately reflect the given information.',
+          'Misleading, exaggerated or offensive headlines are not permitted.',
+          'Participants must create headlines independently.',
+          'The use of mobile phones and internet is not permitted',
+          'The judges decision will be final.',
         ],
       },
     ],
@@ -2216,7 +2257,7 @@ const EVENT_PAGES = {
       },
       {
         title: 'Treasure Hunt',
-        meta: 'Team of 3–5',
+        meta: 'Team of 3',
         rules: [
           'Every team receives the first clue from the organisers.',
           'Solve each clue in order to find the next location.',
@@ -2226,9 +2267,11 @@ const EVENT_PAGES = {
         ],
       },
       {
-        title: 'Spot Photography',
-        meta: '1 member per team · 1 team per college',
-        rules: ['A specific time is provided.', 'College identity is compulsory.', 'The judge’s decision is final.'],
+        title: 'Reel IT',
+        meta: '3-4 members per team · 1 team per college - own smartphones, cameras - their own internet connectivity ',
+        rules: ['Team Size: Each team must consist of 3–4 members.', '	Theme: College Event Vibe.', '	Duration: The final reel must be between 30 and 60 seconds.','	Time Limit: Participants will be given approximately 2 hours to shoot and edit their reels.','	Competition Rounds: The competition will have only one round.','	Original Content: Participants must create original content during the event.','Shooting Equipment: Participants are free to use smartphones or cameras.',
+'Same-Day Production: Both shooting and editing must be completed on the event day.','	Prohibited Content: Previously created videos, downloaded clips or AI content are strictly prohibited','	Copyright: Copyrighted music or content without permission and inappropriate content are not allowed.','	Submission: The final reel must be submitted before the deadline specified by the organizers.']
+
       },
       {
         title: 'Solo & Group Dance',
@@ -2806,7 +2849,7 @@ function GuidelinePage({ ev, onClose }) {
         <header className="gx-hero">
           <div className="gx-blob gx-blob-a" aria-hidden="true" />
           <div className="gx-blob gx-blob-b" aria-hidden="true" />
-          <button className="gx-close" type="button" onClick={onClose}>&times; Close</button>
+          <button className="gx-close" type="button" onClick={onClose}>&times; Back To Events</button>
           <p className="gx-eyebrow">UDBHAV 2027 · {ev.tag}</p>
           <h1 className="gx-title">{ev.name}</h1>
           {page.subtitle && <h3 className="gx-subtitle">{page.subtitle}</h3>}
@@ -2860,7 +2903,7 @@ function GuidelinePage({ ev, onClose }) {
           )}
 
           <div className="gx-foot">
-            <button className="gx-close gx-close-foot" type="button" onClick={onClose}>&times; Close</button>
+            <button className="gx-close gx-close-foot" type="button" onClick={onClose}>&times; Back TO Events</button>
             <a className="gx-reg" href={REGISTER_URL} target="_blank" rel="noopener">Register now &rarr;</a>
           </div>
         </main>
@@ -3048,36 +3091,71 @@ function TicketFace({ inert = false }) {
   );
 }
 
-/* Admit ticket you cut by swiping. The cut follows the exact path of your finger or mouse,
-   so a zig-zag swipe makes a zig-zag cut. Keyboard: Enter / Space adds a straight cut. */
+/* Admit ticket you cut by swiping across it. Every swipe adds a cut where it crossed;
+   after 15 cuts the ticket resets. Keyboard: Enter / Space adds a cut. */
 const TK_MAX_CUTS = 15;
-const TK_MIN_SWIPE = 40; // px the pointer must travel before it counts as a cut
+const TK_MIN_SWIPE = 40; // px a pointer must travel to count as a swipe
 const TK_RESET_DELAY = 1200;
-const TK_MIN_STEP = 0.004; // minimum distance between stored points (normalised), keeps paths light
+const TK_SQUARE = [[0, 0], [1, 0], [1, 1], [0, 1]]; // ticket face in normalised (0-1) coordinates
 
-// Normalised [x, y] points (0 to 1) -> SVG points string on a 0-100 grid.
-const tkPointsAttr = (pts) => pts.map(([x, y]) => `${(x * 100).toFixed(2)},${(y * 100).toFixed(2)}`).join(' ');
+// A cut is an infinite line through (mx, my) with direction (dx, dy), in normalised coordinates.
+// Keep the part of polygon `pts` on the `sign` side of that line (Sutherland-Hodgman clipping).
+function tkClip(pts, cut, sign) {
+  const f = (q) => sign * (cut.dx * (q[1] - cut.my) - cut.dy * (q[0] - cut.mx));
+  const out = [];
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i];
+    const b = pts[(i + 1) % pts.length];
+    const fa = f(a);
+    const fb = f(b);
+    if (fa >= 0) out.push(a);
+    if (fa >= 0 !== fb >= 0) {
+      const t = fa / (fa - fb);
+      out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+    }
+  }
+  return out;
+}
+
+// Every region the cuts leave behind, with its polygon and centroid.
+function tkPieces(cuts) {
+  const pieces = [];
+  for (let mask = 0; mask < 1 << cuts.length; mask++) {
+    let poly = TK_SQUARE;
+    cuts.forEach((c, i) => {
+      if (poly.length) poly = tkClip(poly, c, mask & (1 << i) ? 1 : -1);
+    });
+    if (poly.length < 3) continue;
+    let area = 0;
+    let cx = 0;
+    let cy = 0;
+    poly.forEach((p, i) => {
+      const q = poly[(i + 1) % poly.length];
+      const cr = p[0] * q[1] - q[0] * p[1];
+      area += cr;
+      cx += (p[0] + q[0]) * cr;
+      cy += (p[1] + q[1]) * cr;
+    });
+    area /= 2;
+    if (Math.abs(area) < 1e-6) continue;
+    pieces.push({ poly, cx: cx / (6 * area), cy: cy / (6 * area) });
+  }
+  return pieces;
+}
 
 function Ticket() {
   const ticketRef = useRef(null);
-  const [cuts, setCuts] = useState([]); // finished cuts, each an array of [x, y] points
-  const [live, setLive] = useState(null); // the cut currently being drawn
-  const drag = useRef(null); // { id, pts, pxLen, lastX, lastY }
+  const [cuts, setCuts] = useState([]); // list of cut lines (normalised coordinates)
   const busy = useRef(false); // true while the automatic reset is pending
+  const track = useRef({ on: false, x: 0, y: 0 });
   const resetTimer = useRef(0);
 
   useEffect(() => () => clearTimeout(resetTimer.current), []);
 
-  // Pointer position as a normalised point on the ticket.
-  const toNorm = (clientX, clientY) => {
-    const r = ticketRef.current.getBoundingClientRect();
-    return [(clientX - r.left) / r.width, (clientY - r.top) / r.height];
-  };
-
-  const addCut = (pts) => {
-    if (busy.current || pts.length < 2) return;
+  const addCut = (cut) => {
+    if (busy.current) return;
     setCuts((prev) => {
-      const next = [...prev, pts];
+      const next = [...prev, cut];
       if (next.length >= TK_MAX_CUTS) {
         busy.current = true;
         resetTimer.current = setTimeout(() => {
@@ -3089,68 +3167,67 @@ function Ticket() {
     });
   };
 
+  const pieces = tkPieces(cuts);
+
   return (
     <section className="tk-section" aria-label="UDBHAV 2027 admit ticket">
       <div
         ref={ticketRef}
-        className="tk-ticket"
+        className={`tk-ticket${cuts.length ? ' is-split' : ''}`}
         id="tkTicket"
         role="button"
         tabIndex={0}
         aria-label="Swipe across the ticket in any direction to cut it"
         onPointerDown={(e) => {
-          if (e.target.closest('a, button') || busy.current) return;
-          const p = toNorm(e.clientX, e.clientY);
-          drag.current = { id: e.pointerId, pts: [p], pxLen: 0, lastX: e.clientX, lastY: e.clientY };
-          e.currentTarget.setPointerCapture?.(e.pointerId);
-          setLive([p]);
-        }}
-        onPointerMove={(e) => {
-          const d = drag.current;
-          if (!d || d.id !== e.pointerId) return;
-          const p = toNorm(e.clientX, e.clientY);
-          const last = d.pts[d.pts.length - 1];
-          if (Math.hypot(p[0] - last[0], p[1] - last[1]) < TK_MIN_STEP) return;
-          d.pts.push(p);
-          d.pxLen += Math.hypot(e.clientX - d.lastX, e.clientY - d.lastY);
-          d.lastX = e.clientX;
-          d.lastY = e.clientY;
-          setLive([...d.pts]);
+          const on = !e.target.closest('a, button') && !busy.current;
+          track.current = { on, x: e.clientX, y: e.clientY };
+          if (on) e.currentTarget.setPointerCapture?.(e.pointerId);
         }}
         onPointerUp={(e) => {
-          const d = drag.current;
-          if (!d || d.id !== e.pointerId) return;
-          drag.current = null;
-          setLive(null);
-          if (d.pxLen < TK_MIN_SWIPE) return; // too short: a tap, not a cut
-          d.pts.push(toNorm(e.clientX, e.clientY));
-          addCut(d.pts);
+          const t = track.current;
+          if (!t.on) return;
+          t.on = false;
+          if (Math.hypot(e.clientX - t.x, e.clientY - t.y) < TK_MIN_SWIPE) return;
+          const r = ticketRef.current.getBoundingClientRect();
+          const sx = (t.x - r.left) / r.width;
+          const sy = (t.y - r.top) / r.height;
+          const ex = (e.clientX - r.left) / r.width;
+          const ey = (e.clientY - r.top) / r.height;
+          addCut({ mx: (sx + ex) / 2, my: (sy + ey) / 2, dx: ex - sx, dy: ey - sy });
         }}
         onPointerCancel={() => {
-          drag.current = null;
-          setLive(null);
+          track.current.on = false;
         }}
         onKeyDown={(e) => {
           if (e.target.closest('a, button')) return;
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            // keyboard cut: a straight vertical line, spaced evenly
-            const x = (cuts.length + 1) / (TK_MAX_CUTS + 1);
-            addCut([[x, 0], [x, 1]]);
+            // keyboard cuts are vertical, spaced evenly
+            addCut({ mx: (cuts.length + 1) / (TK_MAX_CUTS + 1), my: 0.5, dx: 0, dy: 1 });
           }
         }}
       >
         <TicketFace />
-        <svg className="tk-cuts" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          {[...cuts, ...(live ? [live] : [])].map((pts, i) => (
-            <g key={i}>
-              <polyline className="tk-cut-gap" points={tkPointsAttr(pts)} />
-              <polyline className="tk-cut-line" points={tkPointsAttr(pts)} />
-            </g>
+        {cuts.length > 0 &&
+          pieces.map((p, i) => (
+            <div
+              key={`${cuts.length}-${i}`}
+              className="tk-piece"
+              aria-hidden="true"
+              style={{
+                clipPath: `polygon(${p.poly
+                  .map(([x, y]) => `${(x * 100).toFixed(2)}% ${(y * 100).toFixed(2)}%`)
+                  .join(', ')})`,
+                '--tx': `${(p.cx - 0.5) * 36}px`,
+                '--ty': `${(p.cy - 0.5) * 24}px`,
+                '--r': `${(p.cx - 0.5) * 6}deg`,
+              }}
+            >
+              <TicketFace inert />
+            </div>
           ))}
-        </svg>
       </div>
-      <p className="tk-hint">Swipe in any direction, zig-zag included, to cut it · 15 cuts and it resets</p>
+      <p className="tk-hint">Swipe any direction to cut it · 15 cuts and it resets</p>
     </section>
   );
 }
