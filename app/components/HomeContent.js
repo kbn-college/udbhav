@@ -37,7 +37,7 @@ const css = `
     padding:0 22px;
     font-family:var(--font-space-mono),monospace;font-size:10.5px;
     letter-spacing:.18em;text-transform:uppercase;color:#fff;
-    border-bottom:1px solid #16161c;
+    border-bottom:1px lid #16161c;
     gap:12px;
   }
   .nav .l{display:flex;align-items:center;gap:10px;min-width:0}
@@ -47,12 +47,12 @@ const css = `
   @keyframes blink{0%,60%{opacity:1}80%{opacity:.2}100%{opacity:1}}
   .nav .sep{opacity:.5}
   .nav .r{display:flex;gap:22px;flex-shrink:0}
-  .nav .r a{color:#fff;text-decoration:none;opacity:.85;cursor:pointer;white-space:nowrap}
+  .nav .r a{color:#fff;text-decoration:none;opacity:.85;curr:pointer;white-space:nowrap}
   .nav .r a:last-child{color:#fff;opacity:1}
   @media (max-width:560px){
     .nav{font-size:9.5px;letter-spacing:.14em;padding:0 14px;gap:10px}
     .nav .l{gap:8px}
-    /* collapse the scene tags on small screens so the brand links don't crowd */
+    /* collapse the scene tags on small screens  the brand links don't crowd */
     .nav .l .sep,.nav .l span:nth-child(n+5){display:none}
     .nav .r{gap:16px}
     .nav .r a:nth-child(2){display:none}
@@ -70,13 +70,13 @@ const css = `
   }
   /* ---------- Hero background: KBN drone video ---------- */
   .hero-video{
-    position:absolute;inset:0;width:100%;height:100%;
+    position:ablute;inset:0;width:100%;height:100%;
     object-fit:cover;z-index:0;pointer-events:none;background:#000;
   }
   .hero-poster{z-index:0}
   video.hero-video{opacity:0;transition:opacity .8s ease;background:transparent}
   /* The video is kept a touch shorter than the poster (fading into it at the bottom, under the dark shade),
-     so browsers keep the instant poster as the page's LCP instead of waiting for the video. */
+      browsers keep the instant poster as the page's LCP instead of waiting for the video. */
   video.hero-video{height:94%;bottom:auto;
     -webkit-mask-image:linear-gradient(180deg,#000 88%,transparent);mask-image:linear-gradient(180deg,#000 88%,transparent)}
   @media (min-width:769px){
@@ -84,7 +84,7 @@ const css = `
   }
   video.hero-video.is-ready{opacity:1}
   .hero-video-shade{
-    position:absolute;inset:0;z-index:1;pointer-events:none;
+    position:ablute;inset:0;z-index:1;pointer-events:none;
     background:linear-gradient(180deg,rgba(6,6,10,.55) 0%,rgba(6,6,10,.12) 35%,rgba(6,6,10,.30) 70%,rgba(6,6,10,.92) 100%);
   }
 
@@ -92,7 +92,7 @@ const css = `
 
   /* hero corner logos (KBN college badge, left & right) */
   .hero-logo{
-    position:absolute;top:46px;z-index:4;
+    position:ablute;top:46px;z-index:4;
     width:clamp(64px,7vw,92px);height:auto;
     object-fit:contain;
     filter:drop-shadow(0 4px 14px rgba(0,0,0,.55));
@@ -144,31 +144,31 @@ const css = `
     .hero-banks .lbl{display:none}
   }
 
-  /* ---------- hero sponsor strip (new design) ---------- */
-  .hero-sponsors{
-    position:absolute;left:0;right:0;bottom:0;z-index:3;
+  /* ---------- hero sponr strip (new design) ---------- */
+  .hero-sponrs{
+    position:ablute;left:0;right:0;bottom:0;z-index:3;
     padding:16px clamp(16px,4vw,40px) 20px;
     background:linear-gradient(180deg, rgba(6,6,10,0) 0%, rgba(6,6,10,.72) 28%, rgba(6,6,10,.94) 100%);
     -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
-    border-top:1px solid rgba(255,255,255,.08);
+    border-top:1px lid rgba(255,255,255,.08);
     display:flex;flex-direction:column;gap:12px;
     animation:fadeUp .9s ease 1.1s both;
   }
-  .hero-sponsors-head{
+  .hero-sponrs-head{
     display:flex;align-items:center;gap:12px;
     font-family:var(--font-space-mono),monospace;font-size:10px;letter-spacing:.3em;
     text-transform:uppercase;color:var(--muted);
   }
-  .hero-sponsors-head .pip{width:6px;height:6px;border-radius:50%;background:var(--pink);
+  .hero-sponrs-head .pip{width:6px;height:6px;border-radius:50%;background:var(--pink);
     box-shadow:0 0 8px var(--pink);flex-shrink:0}
-  .hero-sponsors-head .line{flex:1;height:1px;
+  .hero-sponrs-head .line{flex:1;height:1px;
     background:linear-gradient(90deg,rgba(255,255,255,.18),rgba(255,255,255,0))}
-  .hero-sponsors-head span:last-child{color:#c9c9d4;opacity:.8}
-  .hero-sponsors-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+  .hero-sponrs-head span:last-child{color:#c9c9d4;opacity:.8}
+  .hero-sponrs-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
   .sp{
     display:flex;align-items:center;justify-content:center;gap:6px;
     min-height:52px;padding:8px 10px;border-radius:10px;
-    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);
+    background:rgba(255,255,255,.04);border:1px lid rgba(255,255,255,.10);
     font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;
     font-size:clamp(11px,1.25vw,15px);letter-spacing:.02em;color:#c9c9d4;
     text-transform:uppercase;text-align:center;line-height:1.05;
@@ -187,7 +187,7 @@ const css = `
     font-family:var(--font-space-mono),monospace;font-size:10px;letter-spacing:.16em;
   }
   .sp.open .plus{font-size:13px;opacity:.6}
-  @media (max-width:760px){.hero-sponsors-grid{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:760px){.hero-sponrs-grid{grid-template-columns:repeat(3,1fr)}}
   @media (max-width:560px){
     .hero-sponsors{padding:14px 14px 18px}
     .hero-sponsors-grid{grid-template-columns:repeat(3,1fr);gap:8px}
@@ -1730,7 +1730,6 @@ const BRANDS = [
   { src: '/attachments/udbhav_img/cb.png', label: 'canara bank', url: '' },
   { src: '/attachments/udbhav_img/sbi.png', label: 'sbi bank', url: '' },
   { src: '/attachments/udbhav_img/nrc.png', label: 'naredco', url: '' },
-  { src: '/attachments/udbhav_img/vxlit.png', label: 'vxl', url: '' },
   { src: '/attachments/udbhav_img/crown.png', label: 'crown', url: '' },
   { src: '/attachments/udbhav_img/so.png', label: 'so', url: '' },
   { src: '/attachments/udbhav_img/sa.png', label: 'sa', url: '' },
