@@ -1692,7 +1692,7 @@ const BG_THEMES = [
 
 // Coordinators shown on each event page. Each entry is [name, phone].
 const COORDINATORS = {
-  'UDBHAV HACKATHON': [['Mr. R. Ravindra', '7981064500']],
+  'UDBHAV HACKATHON': [['Mr. P. Ravindra', '7981064500']],
   'UDBHAV PRABANDH': [['Dr. K. Siva Prakash', '9866696277']],
   'UDBHAV RASAYAN': [
     ['Dr. O. Sailaja', '9985019882'],
