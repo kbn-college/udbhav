@@ -1677,6 +1677,7 @@ const css = `
    ============================================================ */
 const HERO_POSTER_INLINE = 'PASTE_YOUR_ORIGINAL_BASE64_STRING_HERE';
 
+// Default registration form. Used by any event whose regUrl is empty, and by the hero REGISTER button.
 const REGISTER_URL = 'https://forms.gle/FRtR15uw3GDFC2N57';
 const INSTAGRAM_URL = 'https://www.instagram.com/kbn_udbhav?fqnt=MXg3dWM4cDB1dDdvZQ%3D%3D';
 
@@ -1684,17 +1685,12 @@ const INSTAGRAM_URL = 'https://www.instagram.com/kbn_udbhav?fqnt=MXg3dWM4cDB1dDd
 // `text` is a light tint of each background's own hue, so the text stays readable and matches the theme.
 const BG_THEMES = [
   { name: 'Charcoal', page: '#2a2a2e', nav: '#3a3a40', tile: '#3a3a40', text: '#ececf0' },
-  // { name: 'Black',    page: '#06060a', nav: '#14141c', tile: '#14141c', text: '#f5f5f7' },
-  // { name: 'Navy',     page: '#0B1A3D', nav: '#11285C', tile: '#11285C', text: '#dbe6ff' },
-  // { name: 'Crimson',  page: '#4a0710', nav: '#6b0c17', tile: '#6b0c17', text: '#ffd9de' },
   { name: 'Purple',   page: '#241045', nav: '#352062', tile: '#352062', text: '#e9dfff' },
-  // { name: 'Forest',   page: '#0b2e1c', nav: '#14452b', tile: '#14452b', text: '#d7f5e1' },
   { name: 'Teal',     page: '#06363a', nav: '#0c4c52', tile: '#0c4c52', text: '#d2f6f6' },
-  // { name: 'Charcoal', page: '#2a2a2e', nav: '#3a3a40', tile: '#3a3a40', text: '#ececf0' },
   { name: 'White',    page: '#ffffff', nav: '#e4e4ea', tile: '#ffffff', text: '#15121a' },
 ];
 
-// Coordinators shown on page 3 of each event's book. Each entry is [name, phone].
+// Coordinators shown on each event page. Each entry is [name, phone].
 const COORDINATORS = {
   'UDBHAV HACKATHON': [['Mr. R. Ravindra', '7981064500']],
   'UDBHAV PRABANDH': [['Dr. K. Siva Prakash', '9866696277']],
@@ -1735,10 +1731,6 @@ const BRANDS = [
   { src: '/attachments/udbhav_img/sa.png', label: 'sa', url: '' },
   { src: '/attachments/udbhav_img/rs.png', label: 'rs', url: '' },
   { src: '/attachments/udbhav_img/ex.png', label: 'ex', url: '' },
-  // { src: '/attachments/udbhav_img/sm.png', label: 'naredco', url: '' },
-  // { src: '/attachments/udbhav_img/eenadu.png', label: 'eenadu', url: '' },
-  // { src: '/attachments/udbhav_img/ee fm.png', label: 'ee fm ', url: '' },
-  // { src: '/attachments/udbhav_img/etv.png', label: 'etv', url: '' },
 ];
 // These three are shown above the UDBHAV title, so they are left out of the scrolling strip.
 const TOP_LOGO_SRCS = [
@@ -1749,21 +1741,16 @@ const TOP_LOGO_SRCS = [
 const SCROLL_BRANDS = BRANDS.filter((b) => !TOP_LOGO_SRCS.includes(b.src));
 const BRAND_ROW = [...SCROLL_BRANDS, ...SCROLL_BRANDS];
 
-// Text ticker shown under the info bar.
-// const MARQUEE_ITEMS = ['UDBHAV 2027', 'Take the Stage', 'KBN College', '7 & 8 January 2027', 'Vijayawada'];
-// const MARQUEE_ROW = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
-
-
 const EVENTS = [
   {
     name: 'UDBHAV HACKATHON',
     tag: 'Computer Science & Applications',
+    regUrl: 'https://forms.gle/b4rVNwdWW1EN5eA36', // paste this event's form link here
     c1: '#2a2a2e',
     c2: '#7a1418',
     img: 'https://images.unsplash.com/photo-1758873268745-dd2cf0d677b5?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
     info: {
       dept: 'Department of Computer Science & Applications',
-
       subsKicker: 'CODESPARK Themes',
       subs: [
         'AI & Machine Learning',
@@ -1783,6 +1770,7 @@ const EVENTS = [
   {
     name: 'UDBHAV PRABANDH',
     tag: 'Commerce Management',
+    regUrl: '', // paste this event's form link here
     c1: '#3b1d6e',
     c2: '#1e7a3a',
     img: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=400&q=60',
@@ -1798,12 +1786,12 @@ const EVENTS = [
   {
     name: 'UDBHAV RASAYAN',
     tag: 'Bio-Technology & Chemistry',
+    regUrl: '', // paste this event's form link here
     c1: '#1f6fc2',
     c2: '#b9dcff',
     img: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=400&q=60',
     info: {
       dept: 'Biotechnology & Chemistry',
-
       subsKicker: 'Competitions',
       subs: [
         'Molecule Master',
@@ -1819,6 +1807,7 @@ const EVENTS = [
   {
     name: 'UDBHAV SYNTRON',
     tag: 'Electronics',
+    regUrl: '', // paste this event's form link here
     c1: '#1a0508',
     c2: '#c4202a',
     img: 'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=400&q=60',
@@ -1834,6 +1823,7 @@ const EVENTS = [
   {
     name: 'UDBHAV SYNAPSE',
     tag: 'Bio-Tech, Chemistry & Electronics',
+    regUrl: '', // paste this event's form link here
     c1: '#4a2a10',
     c2: '#f0a040',
     img: 'https://plus.unsplash.com/premium_photo-1663100735245-51b57fe1e24a?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
@@ -1848,13 +1838,14 @@ const EVENTS = [
   {
     name: 'UDBHAV PRAGNA',
     tag: 'Debating & Quiz Club',
+    regUrl: '', // paste this event's form link here
     c1: '#2a0a0e',
     c2: '#8c1c22',
     img: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=400&q=60',
     info: {
       dept: 'Debating & Quiz Club',
       subsKicker: 'Events',
-      subs: ['CREATIVE EXPRESSIONS', 'MIND MASTERS', 'STORY SPARKS ', ],
+      subs: ['CREATIVE EXPRESSIONS', 'MIND MASTERS', 'STORY SPARKS '],
       pdfs: [
         { label: 'Fine & Literary Arts Guidelines', url: '/attachments/udbhav_img/udbhav pragna.pdf' },
       ],
@@ -1863,6 +1854,7 @@ const EVENTS = [
   {
     name: 'UDBHAV KALA',
     tag: 'Dramatic Association',
+    regUrl: '', // paste this event's form link here
     c1: '#ffbf00',
     c2: '#2b7fb8',
     img: 'https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=400&q=60',
@@ -1884,12 +1876,12 @@ const EVENTS = [
   {
     name: 'UDBHAV YUKTHI',
     tag: 'PG Computer Science',
+    regUrl: '', // paste this event's form link here
     c1: '#f4f1ea',
     c2: '#7b2fb0',
     img: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&q=60',
     info: {
       dept: 'PG Computer Science',
-
       subsKicker: 'Events',
       subs: ['UI/UX Design Challenge', 'Code Clash', 'Tech Quiz'],
       pdfs: [
@@ -1955,37 +1947,38 @@ const EVENT_PAGES = {
         meta: 'Team of 3',
         rules: [
           '3 members per a team',
-'Only 1 team allowed from college',
-'Malpractice of teams can lead to disqualify.',
-'College Identity is compulsory.',
-'Electronic gadgets are strictly prohibited.',
-'Quiz master decision will be final.',
-'1 st & 2nd prices will be given',
-'Questions related to CEO,BUSINESS,BRAND LOG',
+          'Only 1 team allowed from college',
+          'Malpractice of teams can lead to disqualify.',
+          'College Identity is compulsory.',
+          'Electronic gadgets are strictly prohibited.',
+          'Quiz master decision will be final.',
+          '1 st & 2nd prices will be given',
+          'Questions related to CEO,BUSINESS,BRAND LOG',
         ],
       },
       {
         title: 'Stock Game',
         meta: 'Team of 3',
-        rules: [' 3 members per a team',
-' Only 1 team allowed From College.',
-'Malpractice of teams can lead to disqualify.',
-'College Identity is compulsory.',
-'Judge decision will be final.',
-'1 st & 2nd prices will be given',
-],
+        rules: [
+          ' 3 members per a team',
+          ' Only 1 team allowed From College.',
+          'Malpractice of teams can lead to disqualify.',
+          'College Identity is compulsory.',
+          'Judge decision will be final.',
+          '1 st & 2nd prices will be given',
+        ],
       },
       {
         title: 'Idea Generation',
         meta: 'Team of 3',
         rules: [
           '3 members per a team',
-'Only 1 team allowed fron college.',
-'Specific time will be provided for each team',
-'College Identity is compulsory.',
-'Ppt is Allowed and Charts will arrange by Participants itself',
-'Judge decision will be final.',
-'1st & 2nd  prices will be given',
+          'Only 1 team allowed fron college.',
+          'Specific time will be provided for each team',
+          'College Identity is compulsory.',
+          'Ppt is Allowed and Charts will arrange by Participants itself',
+          'Judge decision will be final.',
+          '1st & 2nd  prices will be given',
         ],
       },
       {
@@ -1993,23 +1986,25 @@ const EVENT_PAGES = {
         meta: 'Team of 3',
         rules: [
           ' 3 members per a team',
-'Only 1 team allowed for college.',
-'Specific time will be provided for each team',
-'College Identity is compulsory.',
-'Charts will arrange by Participants itself',
-'Judge decision will be final.',
-'1st & 2nd  prices will be given',
+          'Only 1 team allowed for college.',
+          'Specific time will be provided for each team',
+          'College Identity is compulsory.',
+          'Charts will arrange by Participants itself',
+          'Judge decision will be final.',
+          '1st & 2nd  prices will be given',
         ],
       },
       {
         title: 'Young Managers',
         meta: 'Individual',
-        rules: ['1 members per a team',
-'Only 1 team allowed for college.',
-'Spike time will proved',
-'College Identity is compulsory.',
-'Judge decision will be final.',
-'1st & 2nd prices will be given'],
+        rules: [
+          '1 members per a team',
+          'Only 1 team allowed for college.',
+          'Spike time will proved',
+          'College Identity is compulsory.',
+          'Judge decision will be final.',
+          '1st & 2nd prices will be given',
+        ],
       },
     ],
   },
@@ -2026,21 +2021,21 @@ const EVENT_PAGES = {
         meta: 'Group of 3 · Make molecules with ball-and-stick models',
         rules: [
           'Each participant or team must prepare molecular models using ball-and-stick materials.',
-'Participants can select molecules from organic, inorganic, and bioinorganic chemistry.',
-' Models must represent the correct molecular geometry and bonding arrangements.',
-'Participants should complete their models within the allotted time.',
-'Participants should label the name of the molecule.',
+          'Participants can select molecules from organic, inorganic, and bioinorganic chemistry.',
+          ' Models must represent the correct molecular geometry and bonding arrangements.',
+          'Participants should complete their models within the allotted time.',
+          'Participants should label the name of the molecule.',
         ],
       },
       {
         title: 'Machine Periodic Table',
         meta: 'Group of 3 · Form words using element symbols',
         rules: [
-         'Participants must form meaningful words using the symbols of chemical elements from the periodic table within the given time.',
-'Each word must be made by combining two or more element symbols.',
-'Only officially recognised chemical element symbols are allowed.',
-'Element symbols must be written with the correct capitalization (e.g., H, He, Na, Cl).',
-'Participants must display the formed word along with the corresponding element names and symbols.',
+          'Participants must form meaningful words using the symbols of chemical elements from the periodic table within the given time.',
+          'Each word must be made by combining two or more element symbols.',
+          'Only officially recognised chemical element symbols are allowed.',
+          'Element symbols must be written with the correct capitalization (e.g., H, He, Na, Cl).',
+          'Participants must display the formed word along with the corresponding element names and symbols.',
         ],
       },
       {
@@ -2049,9 +2044,8 @@ const EVENT_PAGES = {
         rules: [
           'Each team shall consist of a maximum of three participants.',
           'Participants must construct a model of a plant, animal, or microbial cell on-site within the stipulated time, ensuring accurate representation and labelling of cellular components.',
-'Participants must bring their own craft materials and other necessary accessories.',
-'Ready-made or pre-assembled commercial models are strictly prohibited.',
-
+          'Participants must bring their own craft materials and other necessary accessories.',
+          'Ready-made or pre-assembled commercial models are strictly prohibited.',
         ],
       },
       {
@@ -2059,9 +2053,9 @@ const EVENT_PAGES = {
         meta: 'Individual · Identify microscopic specimens',
         rules: [
           'Participation is strictly individual',
-'Microscopes and prepared microscopic slides will be provided by the organizers.',
-'Participants must observe and identify the given specimens within the stipulated time.',
-'Participants must record the name of each specimen and its identifying feature.',
+          'Microscopes and prepared microscopic slides will be provided by the organizers.',
+          'Participants must observe and identify the given specimens within the stipulated time.',
+          'Participants must record the name of each specimen and its identifying feature.',
         ],
       },
     ],
@@ -2098,28 +2092,17 @@ const EVENT_PAGES = {
           'Safety No sharp edges / exposed wires',
         ],
       },
-      // {
-      //   title: 'RoboWarz: Challenges & rules',
-      //   rules: [
-      //     'Challenges: Robo Race, Robo Football, Line Following Robot (LFR) Challenge.',
-      //     'Follow the arena boundaries and event rules.',
-      //     'No harmful or dangerous components.',
-      //     'Fair play: no remote interference.',
-      //     'Judged on speed & performance, control & accuracy, obstacle handling, teamwork & strategy, and rule compliance.',
-      //   ],
-      // },
       {
         title: 'AI Humanoid Robotics: programming & Rules an regulations ',
         meta: 'Visual (Blockly) and Python',
         rules: [
-          'Challenges : Participants can compete in the following challenges:1. Robo Race 2. Robo Football 3. Line Following Robot (LFR) Challenge', 
+          'Challenges : Participants can compete in the following challenges:1. Robo Race 2. Robo Football 3. Line Following Robot (LFR) Challenge',
           'Rules and Regulations :1. Follow arena boundaries and event rules. 2. Use approved robot and battery limits. 3. No harmful or dangerous components. 4. Team size: 1–3 members. 5. Fair play – no remote interference.',
           'Evaluation Criteria • Speed and Performance  • Control and Accuracy • Obstacle Handling • Teamwork and Strategy • Rule Compliance',
           'Visual Programming – Blockly Blocks: • Blockly Blocks • Loops & Conditions • Robot Actions',
-          'Python Programming:  • Variables & Functions • Loops & Conditions • Robot Control',             
+          'Python Programming:  • Variables & Functions • Loops & Conditions • Robot Control',
           'AI Capabilities: The humanoid robot should demonstrate the following AI capabilities: Camera Vision, Object Recognition, Gesture Control',
           'Challenge Activities: The competition focuses on programming and intelligent robot performance using visual programming and Python programming.',
-        
         ],
       },
     ],
@@ -2171,7 +2154,7 @@ const EVENT_PAGES = {
           'Each participant will be given a topic on the spot.',
           'Participants will get 15 minutes for preparation',
           'Each participant must speak for one minute on the given topic.',
-          'Participants should speak continuously without unnecessary pauses orrepetition.',  
+          'Participants should speak continuously without unnecessary pauses or repetition.',
           'Avoid grammatical errors, irrelevant points and lengthy introductions.',
           'The use of mobile phones or written notes is not permitted.',
           'The decision of the judges will be final.',
@@ -2187,25 +2170,22 @@ const EVENT_PAGES = {
           'Each participant must explain the article in their own words within 3 minutes.',
           'The explanation should cover: ❖ What is the news about?❖ Who is involved?❖ When and where did it happen?  ❖ Why is it important?   ❖ What is its impact on society?',
           'Participants should present the main facts without simply reading the article.',
-          ' Personal opinions or suggestions may be added wherever relevant.',
+          'Personal opinions or suggestions may be added wherever relevant.',
           'Participants must maintain clarity, accuracy and originality.',
           'The use of mobile phones or external assistance is not permitted.',
-          ' The decision of the judges will be final.',
+          'The decision of the judges will be final.',
           'Medium of preferable language is English only',
-          
-
-
-           ],
+        ],
       },
       {
         title: 'Mind Masters: Sudoku',
         meta: 'Individual',
         rules: [
-           'Solve the puzzles independently within the allotted time.',
+          'Solve the puzzles independently within the allotted time.',
           'Sudoku puzzles will be given to each participant by the organisers only',
           'The grid must be filled with the numbers 1 to 9. Each row, each column and each 3×3 box must contain every number from 1 to 9 without repetition.',
-          'The puzzle must be completed within the allotted time. ',
-          'The winner will be decided on accuracy and the time taken to complete thegrid.',
+          'The puzzle must be completed within the allotted time.',
+          'The winner will be decided on accuracy and the time taken to complete the grid.',
           'Mobile phones, calculators and electronic devices are prohibited.',
           'In case of a tie, a tie-breaker puzzle will be given.',
           'Participants will be disqualified for malpractice.',
@@ -2215,17 +2195,16 @@ const EVENT_PAGES = {
       {
         title: 'Mind Masters: Maths Puzzles',
         meta: 'Individual',
-        rules: ['',
+        rules: [
           'This is an individual event. Teams or groups are not allowed.',
           'The organisers will give the puzzles to each participant.',
           'Participants must solve the puzzles independently within the allotted time.',
           'Answers must be written clearly on the paper provided.',
           'Electronic gadgets, calculators and phones are not allowed.',
-          'The winner will be decided on correctness, logical reasoning and completionon time.',
+          'The winner will be decided on correctness, logical reasoning and completion on time.',
           'In case of a tie, an additional puzzle will be given.',
           'Participants will be disqualified for malpractice.',
           'The decision of the judges is final.',
-         
         ],
       },
       {
@@ -2234,7 +2213,7 @@ const EVENT_PAGES = {
         rules: [
           'Participants will be given a theme or may choose their own story, as decided by the organisers.',
           'The story must be original or presented in the participants own narrative style',
-          ' Each participant will be given 3–5 minutes to narrate the story.',
+          'Each participant will be given 3–5 minutes to narrate the story.',
           'The story should have a clear beginning, middle and conclusion.',
           'Participants may use voice modulation, facial expressions and appropriate gestures.',
           'Props and visual aids may be permitted only with prior approval.',
@@ -2295,10 +2274,20 @@ const EVENT_PAGES = {
       },
       {
         title: 'Reel IT',
-        meta: '3-4 members per team · 1 team per college - own smartphones, cameras - their own internet connectivity ',
-        rules: ['Team Size: Each team must consist of 3–4 members.', '	Theme: College Event Vibe.', '	Duration: The final reel must be between 30 and 60 seconds.','	Time Limit: Participants will be given approximately 2 hours to shoot and edit their reels.','	Competition Rounds: The competition will have only one round.','	Original Content: Participants must create original content during the event.','Shooting Equipment: Participants are free to use smartphones or cameras.',
-'Same-Day Production: Both shooting and editing must be completed on the event day.','	Prohibited Content: Previously created videos, downloaded clips or AI content are strictly prohibited','	Copyright: Copyrighted music or content without permission and inappropriate content are not allowed.','	Submission: The final reel must be submitted before the deadline specified by the organizers.']
-
+        meta: '3-4 members per team · 1 team per college - own smartphones, cameras - their own internet connectivity',
+        rules: [
+          'Team Size: Each team must consist of 3–4 members.',
+          'Theme: College Event Vibe.',
+          'Duration: The final reel must be between 30 and 60 seconds.',
+          'Time Limit: Participants will be given approximately 2 hours to shoot and edit their reels.',
+          'Competition Rounds: The competition will have only one round.',
+          'Original Content: Participants must create original content during the event.',
+          'Shooting Equipment: Participants are free to use smartphones or cameras.',
+          'Same-Day Production: Both shooting and editing must be completed on the event day.',
+          'Prohibited Content: Previously created videos, downloaded clips or AI content are strictly prohibited',
+          'Copyright: Copyrighted music or content without permission and inappropriate content are not allowed.',
+          'Submission: The final reel must be submitted before the deadline specified by the organizers.',
+        ],
       },
       {
         title: 'Solo & Group Dance',
@@ -2328,27 +2317,32 @@ const EVENT_PAGES = {
       {
         title: 'UI/UX Design Challenge',
         meta: 'Imagine • Design • Create • Innovate',
-        rules: ['Team Size 2 Participants (Group Event)',
-'Winner First, Second & Third Prize',
-'Number of Rounds 2',
-'Eligibility UG & PG Students',],
+        rules: [
+          'Team Size 2 Participants (Group Event)',
+          'Winner First, Second & Third Prize',
+          'Number of Rounds 2',
+          'Eligibility UG & PG Students',
+        ],
       },
       {
         title: 'Code Clash',
         meta: 'Hack • Solve • Win',
-        rules: ['Team Size 1 Participant (Individual event)',
+        rules: [
+          'Team Size 1 Participant (Individual event)',
           'Winner First, Second & Third Prize',
-'Number of Rounds 1',
-'Eligibility UG & PG Students',
-],
+          'Number of Rounds 1',
+          'Eligibility UG & PG Students',
+        ],
       },
       {
         title: 'Tech Quiz',
         meta: 'Think • Answer • Excel',
-        rules: ['Team Size 2–3 Participants (Group Event)',
-'Winner First, Second & Third Prize',
-'Number of Rounds 4',
-'Eligibility UG & PG Students',],
+        rules: [
+          'Team Size 2–3 Participants (Group Event)',
+          'Winner First, Second & Third Prize',
+          'Number of Rounds 4',
+          'Eligibility UG & PG Students',
+        ],
       },
     ],
   },
@@ -2412,7 +2406,6 @@ function Brand({ src, label, url, hidden }) {
 }
 
 /* Countdown to the opening day, pinned to IST. */
-
 function Countdown() {
   const [t, setT] = useState({ d: 0, h: '00', m: '00', s: '00' });
 
@@ -2692,7 +2685,6 @@ function CountdownVideo({ onMissing }) {
   );
 }
 
-/* Auto-scrolling event carousel: drag, swipe, arrow keys and buttons. */
 // Facts list, shared by the text pages.
 function InfoBody({ info }) {
   if (!info.facts) return null;
@@ -2871,6 +2863,7 @@ function GuidelineZoom({ src, alt }) {
 function GuidelinePage({ ev, onClose }) {
   const page = getEventContent(ev);
   const coords = COORDINATORS[ev.name] || [];
+  const regLink = ev.regUrl || REGISTER_URL;
 
   useEffect(() => {
     const onKey = (e) => {
@@ -2941,7 +2934,7 @@ function GuidelinePage({ ev, onClose }) {
 
           <div className="gx-foot">
             <button className="gx-close gx-close-foot" type="button" onClick={onClose}>&times; Back TO Events</button>
-            <a className="gx-reg" href={REGISTER_URL} target="_blank" rel="noopener">Register now &rarr;</a>
+            <a className="gx-reg" href={regLink} target="_blank" rel="noopener">Register now &rarr;</a>
           </div>
         </main>
       </div>
@@ -3488,10 +3481,7 @@ export default function Home() {
           <div className="btns">
             <a className="btn btn-primary" href="#stage">EVENTS</a>
             <span className="btn btn-outline btn-date">7 &amp; 8 January 2027</span>
-            <a href="#" className="reg-wrap">
-              <span className="btn btn-outline btn-date1">REGISTER</span>
-              <span className="reg-tip" role="tooltip">Registrations will open soon</span>
-            </a>
+            <a className="btn btn-outline btn-date1" href={REGISTER_URL} target="_blank" rel="noopener">REGISTER</a>
           </div>
         </div>
       </section>
@@ -3535,20 +3525,6 @@ export default function Home() {
         </div>
         <Countdown />
       </Reveal>
-
-      {/* <Reveal className="about">
-        <div className="about-eyebrow">#kbncollege</div>
-        <h2 className="about-title">
-          UDBHAV MEANS
-          <br />
-          <span className="grad">EMERGENCE</span>
-        </h2>
-        <p className="about-body">
-          UDBHAV 2027, hosted by KBN College, is a vibrant celebration of student talent, creativity, innovation, and
-          teamwork. Bringing together enthusiastic young minds, the fest provides a dynamic platform to showcase skills,
-          explore talents, participate in exciting competitions, and create unforgettable memories.
-        </p>
-      </Reveal> */}
 
       <EventSlider />
 
