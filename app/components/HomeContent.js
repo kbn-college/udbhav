@@ -3288,7 +3288,7 @@ const eventJsonLd = {
   description:
     'National level student fest with hackathon, science expo, robotics, business quiz, debating, dance, singing, drama and design challenges.',
   url: 'https://udbhav.kbncollege.ac.in',
-  image: 'https://udbhav.kbncollege.ac.in/attachments/udbhav_img/udbhav-logo-1600.webp',
+  image: 'https://udbhav.kbncollege.ac.in/attachments/udbhav_img/udbhav-logo.webp',
 };
 
 export default function Home() {
@@ -3471,8 +3471,8 @@ export default function Home() {
           </h1>
           <img
             className="hero-title"
-            src="/attachments/udbhav_img/udbhav-logo-1100.webp"
-            srcSet="/attachments/udbhav_img/udbhav-logo-640.webp 640w, /attachments/udbhav_img/udbhav-logo-1100.webp 1100w, /attachments/udbhav_img/udbhav-logo-1600.webp 1600w, /attachments/udbhav_img/udbhav-logo-2200.webp 2200w"
+            src="/attachments/udbhav_img/udbhav-logo.webp"
+            srcSet="/attachments/udbhav_img/udbhav-logo.webp 640w, /attachments/udbhav_img/udbhav-logo.webp 1100w, /attachments/udbhav_img/udbhav-logo.webp 1600w, /attachments/udbhav_img/udbhav-logo.webp 2200w"
             sizes="(max-width: 560px) 58vw, min(68vw, 1100px)"
             width={2200}
             height={1142}
