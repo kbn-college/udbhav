@@ -1678,7 +1678,7 @@ const css = `
 const HERO_POSTER_INLINE = 'PASTE_YOUR_ORIGINAL_BASE64_STRING_HERE';
 
 // Default registration form. Used by any event whose regUrl is empty, and by the hero REGISTER button.
-const REGISTER_URL = 'https://forms.gle/FRtR15uw3GDFC2N57';
+const REGISTER_URL = '';
 const INSTAGRAM_URL = 'https://www.instagram.com/kbn_udbhav?fqnt=MXg3dWM4cDB1dDdvZQ%3D%3D';
 
 // Background colour themes for the swatch bar.
@@ -1770,7 +1770,7 @@ const EVENTS = [
   {
     name: 'UDBHAV PRABANDH',
     tag: 'Commerce Management',
-    regUrl: '', // paste this event's form link here
+    regUrl: 'https://forms.gle/Je3zNkjvXLxyYgK88', // paste this event's form link here
     c1: '#3b1d6e',
     c2: '#1e7a3a',
     img: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=400&q=60',
@@ -1786,7 +1786,7 @@ const EVENTS = [
   {
     name: 'UDBHAV RASAYAN',
     tag: 'Bio-Technology & Chemistry',
-    regUrl: '', // paste this event's form link here
+    regUrl: 'https://forms.gle/6AQMs9f2EjFk4MWh9', // paste this event's form link here
     c1: '#1f6fc2',
     c2: '#b9dcff',
     img: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=400&q=60',
@@ -1807,7 +1807,7 @@ const EVENTS = [
   {
     name: 'UDBHAV SYNTRON',
     tag: 'Electronics',
-    regUrl: '', // paste this event's form link here
+    regUrl: 'https://forms.gle/iDkpYaHgnoMSxz2p8', // paste this event's form link here
     c1: '#1a0508',
     c2: '#c4202a',
     img: 'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=400&q=60',
@@ -1823,7 +1823,7 @@ const EVENTS = [
   {
     name: 'UDBHAV SYNAPSE',
     tag: 'Bio-Tech, Chemistry & Electronics',
-    regUrl: '', // paste this event's form link here
+    regUrl: 'https://forms.gle/5YA3LY21mYkkKddH9', // paste this event's form link here
     c1: '#4a2a10',
     c2: '#f0a040',
     img: 'https://plus.unsplash.com/premium_photo-1663100735245-51b57fe1e24a?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
@@ -1838,7 +1838,7 @@ const EVENTS = [
   {
     name: 'UDBHAV PRAGNA',
     tag: 'Debating & Quiz Club',
-    regUrl: '', // paste this event's form link here
+    regUrl: 'https://forms.gle/vASvNXWRzXJEL9LD8', // paste this event's form link here
     c1: '#2a0a0e',
     c2: '#8c1c22',
     img: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=400&q=60',
@@ -1854,7 +1854,7 @@ const EVENTS = [
   {
     name: 'UDBHAV KALA',
     tag: 'Dramatic Association',
-    regUrl: '', // paste this event's form link here
+    regUrl: 'https://forms.gle/f1bv9m4cXw5ikVVL6', // paste this event's form link here
     c1: '#ffbf00',
     c2: '#2b7fb8',
     img: 'https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=400&q=60',
@@ -1876,7 +1876,7 @@ const EVENTS = [
   {
     name: 'UDBHAV YUKTHI',
     tag: 'PG Computer Science',
-    regUrl: '', // paste this event's form link here
+    regUrl: 'https://forms.gle/BDwBDunF5EHXML2NA', // paste this event's form link here
     c1: '#f4f1ea',
     c2: '#7b2fb0',
     img: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&q=60',
