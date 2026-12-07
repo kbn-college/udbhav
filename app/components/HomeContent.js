@@ -1724,7 +1724,6 @@ const BRANDS = [
   { src: '/attachments/udbhav_img/exccell.png', label: 'exccell', url: '' },
   { src: '/attachments/udbhav_img/kvyb.png', label: 'kvb', url: '' },
   { src: '/attachments/udbhav_img/eagle.png', label: 'Eagle Coats', url: '' },
-  { src: '/attachments/udbhav_img/ykn.png', label: 'yt', url: '' },
   { src: '/attachments/udbhav_img/pf.png', label: 'pf', url: '' },
   { src: '/attachments/udbhav_img/se.png', label: 'se', url: '' },
   { src: '/attachments/udbhav_img/cb.png', label: 'canara bank', url: '' },
