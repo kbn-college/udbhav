@@ -1901,7 +1901,7 @@ const EVENT_PAGES = {
     quick: [
       ['Team size', '3 per group'],
       ['Who can join', 'Students, innovators & entrepreneurs, same or different college'],
-      ['Prizes', '1st · 2nd · 3rd'],
+      
     ],
     sections: [
       {
@@ -1939,7 +1939,7 @@ const EVENT_PAGES = {
     quick: [
       ['Team size', '3 per team (Young Managers: individual)'],
       ['Entry', '1 team per college for each event'],
-      ['Prizes', '1st & 2nd'],
+    
     ],
     sections: [
       {
@@ -2013,7 +2013,7 @@ const EVENT_PAGES = {
     dept: 'Biotechnology & Chemistry',
     quick: [
       ['Format', 'Group & individual events'],
-      ['Prizes', '3 per competition'],
+  
     ],
     sections: [
       {
@@ -2065,7 +2065,7 @@ const EVENT_PAGES = {
     dept: 'Physics & Electronics',
     quick: [
       ['Team size', 'Circuit: 1–2 · Robotics: 1–3'],
-      ['Prizes', '3 per event'],
+   
     ],
     sections: [
       {
@@ -2113,7 +2113,7 @@ const EVENT_PAGES = {
     quick: [
       ['Team size', '2 to 4 participants'],
       ['Eligible', 'Degree & PG students'],
-      ['Prizes', '3'],
+    
     ],
     sections: [
       {
@@ -2248,7 +2248,7 @@ const EVENT_PAGES = {
     quick: [
       ['Team size', 'Varies by event'],
       ['Entry', 'Team limits are listed per event'],
-      ['Prizes', '1st & 2nd'],
+    
     ],
     sections: [
       {
@@ -2274,7 +2274,7 @@ const EVENT_PAGES = {
       },
       {
         title: 'Reel IT',
-        meta: '3-4 members per team · 1 team per college - own smartphones, cameras - their own internet connectivity',
+        meta: '3-4 members per team ·  own smartphones, cameras - their own internet connectivity',
         rules: [
           'Team Size: Each team must consist of 3–4 members.',
           'Theme: College Event Vibe.',
@@ -2311,7 +2311,7 @@ const EVENT_PAGES = {
     dept: 'PG Department of Computer Science',
     quick: [
       ['Eligibility', 'UG & PG students'],
-      ['Prizes', '1st · 2nd · 3rd'],
+    
     ],
     sections: [
       {
