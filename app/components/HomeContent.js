@@ -1947,12 +1947,12 @@ const EVENT_PAGES = {
         meta: 'Team of 3',
         rules: [
           '3 members per a team',
-          'Only 1 team allowed from college',
+          
           'Malpractice of teams can lead to disqualify.',
           'College Identity is compulsory.',
           'Electronic gadgets are strictly prohibited.',
           'Quiz master decision will be final.',
-          '1 st & 2nd prices will be given',
+          
           'Questions related to CEO,BUSINESS,BRAND LOG',
         ],
       },
@@ -1961,11 +1961,11 @@ const EVENT_PAGES = {
         meta: 'Team of 3',
         rules: [
           ' 3 members per a team',
-          ' Only 1 team allowed From College.',
+          
           'Malpractice of teams can lead to disqualify.',
           'College Identity is compulsory.',
           'Judge decision will be final.',
-          '1 st & 2nd prices will be given',
+          
         ],
       },
       {
@@ -1973,12 +1973,12 @@ const EVENT_PAGES = {
         meta: 'Team of 3',
         rules: [
           '3 members per a team',
-          'Only 1 team allowed fron college.',
+          
           'Specific time will be provided for each team',
           'College Identity is compulsory.',
           'Ppt is Allowed and Charts will arrange by Participants itself',
           'Judge decision will be final.',
-          '1st & 2nd  prices will be given',
+          
         ],
       },
       {
@@ -1986,12 +1986,12 @@ const EVENT_PAGES = {
         meta: 'Team of 3',
         rules: [
           ' 3 members per a team',
-          'Only 1 team allowed for college.',
+          
           'Specific time will be provided for each team',
           'College Identity is compulsory.',
-          'Charts will arrange by Participants itself',
+          
           'Judge decision will be final.',
-          '1st & 2nd  prices will be given',
+          
         ],
       },
       {
@@ -1999,11 +1999,11 @@ const EVENT_PAGES = {
         meta: 'Individual',
         rules: [
           '1 members per a team',
-          'Only 1 team allowed for college.',
+          
           'Spike time will proved',
           'College Identity is compulsory.',
           'Judge decision will be final.',
-          '1st & 2nd prices will be given',
+          
         ],
       },
     ],
@@ -2064,7 +2064,7 @@ const EVENT_PAGES = {
   'UDBHAV SYNTRON': {
     dept: 'Physics & Electronics',
     quick: [
-      ['Team size', 'Circuit: 1–2 · Robotics: 1–3'],
+      
    
     ],
     sections: [
@@ -2072,7 +2072,7 @@ const EVENT_PAGES = {
         title: 'CIRCUIT MAKING COMPETITION (Circuitrix)',
         meta: 'Objective: To test students: practical knowledge, creativity and troubleshooting skills in designing and assembling electronic circuits',
         rules: [
-          'Students can participate individually or in teams of 2 members',
+          'Students can participate individually or in teams of 3 members',
           'Participants must complete the circuit within the allotted time.',
           'Participants must explain the working principle of their circuit.',
           'Ready-made circuits are not permitted.',
@@ -2148,7 +2148,8 @@ const EVENT_PAGES = {
     ],
     sections: [
       {
-        title: 'Creative Expressions: JAM (Just A Minute)',
+        title: 'Creative Expressions:JAM (Just A Minute)  (Round-1)',
+        num: 1,
         meta: 'Individual · English only',
         rules: [
           'Each participant will be given a topic on the spot.',
@@ -2162,7 +2163,8 @@ const EVENT_PAGES = {
         ],
       },
       {
-        title: 'Creative Expressions: News Decode',
+        title: 'Creative Expressions: News Decode(Round-2 )',
+        num: 1,
         meta: 'Individual · English only',
         rules: [
           'Each participant will be provided with a newspaper article or a selected newspaper clipping.',
@@ -2178,7 +2180,8 @@ const EVENT_PAGES = {
         ],
       },
       {
-        title: 'Mind Masters: Sudoku',
+        title: 'Mind Masters: Sudoku (Round 1)',
+        num: 2,
         meta: 'Individual',
         rules: [
           'Solve the puzzles independently within the allotted time.',
@@ -2193,7 +2196,8 @@ const EVENT_PAGES = {
         ],
       },
       {
-        title: 'Mind Masters: Maths Puzzles',
+        title: 'Mind Masters: Maths Puzzles (Round-2)',
+        num: 2,
         meta: 'Individual',
         rules: [
           'This is an individual event. Teams or groups are not allowed.',
@@ -2208,7 +2212,8 @@ const EVENT_PAGES = {
         ],
       },
       {
-        title: 'Story Sparks: Storytelling',
+        title: 'Story Sparks: Storytelling (Round-1)',
+        num: 3,
         meta: 'Individual · 3–5 minutes',
         rules: [
           'Participants will be given a theme or may choose their own story, as decided by the organisers.',
@@ -2225,7 +2230,8 @@ const EVENT_PAGES = {
         ],
       },
       {
-        title: 'Story Sparks: Headline Challenge',
+        title: 'Story Sparks: Headline Challenge (Round -2)',
+        num: 3,
         meta: 'Individual · 10–15 minutes',
         rules: [
           'Participants will be provided with a news report, photograph or brief description of an incident.',
@@ -2253,7 +2259,7 @@ const EVENT_PAGES = {
     sections: [
       {
         title: 'Movie & Sports Quiz',
-        meta: 'Team of 3 · 1 team per college',
+        meta: 'Team of 3 ',
         rules: [
           'Questions are on movies and sports.',
           'Electronic gadgets are strictly prohibited.',
@@ -2274,7 +2280,7 @@ const EVENT_PAGES = {
       },
       {
         title: 'Reel IT',
-        meta: '3-4 members per team ·  own smartphones, cameras - their own internet connectivity',
+        meta: '3 members per team ·  own smartphones, cameras - their own internet connectivity',
         rules: [
           'Team Size: Each team must consist of 3–4 members.',
           'Theme: College Event Vibe.',
@@ -2291,17 +2297,17 @@ const EVENT_PAGES = {
       },
       {
         title: 'Solo & Group Dance',
-        meta: 'Group of 4 or 6 · 2 teams per college',
-        rules: ['Performance time is 2 or 3 minutes.', 'College identity is compulsory.', 'The judge’s decision is final.'],
+        meta: 'Group of 4 or 6 ',
+        rules: ['Performance time is 3 or 5 minutes.', 'College identity is compulsory.', 'The judge’s decision is final.'],
       },
       {
         title: 'Ramp Walk',
-        meta: '1 member per team · 1 team per college',
+        meta: '1 member per team ',
         rules: ['College identity is compulsory.', 'The judge’s decision is final.'],
       },
       {
         title: 'Solo & Group Singing',
-        meta: 'Group of 2 or 3 · 1 team per college',
+        meta: 'Group of 2 or 3 · ',
         rules: ['Performance time is 3 or 5 minutes.', 'College identity is compulsory.', 'The judge’s decision is final.'],
       },
     ],
@@ -2318,7 +2324,7 @@ const EVENT_PAGES = {
         title: 'UI/UX Design Challenge',
         meta: 'Imagine • Design • Create • Innovate',
         rules: [
-          'Team Size 2 Participants (Group Event)',
+          'Team Size 3 Participants (Group Event)',
           'Winner First, Second & Third Prize',
           'Number of Rounds 2',
           'Eligibility UG & PG Students',
@@ -2338,7 +2344,7 @@ const EVENT_PAGES = {
         title: 'Tech Quiz',
         meta: 'Think • Answer • Excel',
         rules: [
-          'Team Size 2–3 Participants (Group Event)',
+          'Team Size 2 Participants (Group Event)',
           'Winner First, Second & Third Prize',
           'Number of Rounds 4',
           'Eligibility UG & PG Students',
@@ -2900,7 +2906,7 @@ function GuidelinePage({ ev, onClose }) {
           {page.sections.map((sec, i) => (
             <section className="gx-sec" key={sec.title} style={{ '--ac': ACCENTS[(i + 1) % ACCENTS.length] }}>
               <div className="gx-sec-head">
-                <span className="gx-num">{String(i + 1).padStart(2, '0')}</span>
+                <span className="gx-num">{String(sec.num ?? i + 1).padStart(2, '0')}</span>
                 <div>
                   <h2>{sec.title}</h2>
                   {sec.meta && <p className="gx-meta">{sec.meta}</p>}
