@@ -1704,7 +1704,7 @@ const COORDINATORS = {
     ['Dr. M. Teja', '9704090851'],
     ['Mr. R. Uday Kumar', '9491543772'],
   ],
-  'UDBHAV PRAGNA': [['Mr. M. Jayavardhan', '9290209435']],
+  'UDBHAV PRAGNA': [['Mr. M. Jayavardhan', '7382011557']],
   'UDBHAV KALA': [['Dr. S. Venkatesh', '9885766676']],
   'UDBHAV YUKTHI': [['Dr. V. T. Ram Pavan Kumar', '9985103102']],
 };
@@ -2614,7 +2614,7 @@ function CountdownVideo({ onMissing }) {
         tabIndex={0}
         onKeyDown={onKeyDown}
       >
-        <source data-src="/attachments/udbhav_img/lights-up-720.mp4" type="video/mp4" />
+        <source data-src="/attachments/udbhav_img/lights_up.mp4" type="video/mp4" />
       </video>
 
       <div
@@ -2673,7 +2673,7 @@ function CountdownVideo({ onMissing }) {
         </button>
         <a
           className="vc-btn vc-dl"
-          href="/attachments/udbhav_img/lights-up-720.mp4"
+          href="/attachments/udbhav_img/lights_up.mp4"
           download="lights-up.mp4"
           title="Download video"
           aria-label="Download video"
