@@ -2046,7 +2046,7 @@ const EVENT_PAGES = {
           
           'Specific time will be provided for each team',
           'College Identity is compulsory.',
-          'Ppt is Allowed and Charts will arrange by Participants itself',
+          'PPTs is Allowed and Charts will arrange by Participants themself ',
           'Judge decision will be final.',
           
         ],
@@ -2065,12 +2065,10 @@ const EVENT_PAGES = {
         ],
       },
       {
-        title: 'Young Managers',
+        title: 'Young Manager',
         meta: 'Individual',
         rules: [
-          '1 members per a team',
-          
-          'Spike time will proved',
+          '1 members per a team',        
           'College Identity is compulsory.',
           'Judge decision will be final.',
           
@@ -2082,7 +2080,7 @@ const EVENT_PAGES = {
   'UDBHAV RASAYAN': {
     dept: 'Biotechnology & Chemistry',
     quick: [
-      ['Format', 'Group & individual events'],
+      ['Format', 'Group & Individual Events'],
   
     ],
     sections: [
@@ -2150,7 +2148,7 @@ const EVENT_PAGES = {
         ],
       },
       {
-        title: 'AI HUMANOID ROBOTICS CHALLENGES DAY 1: ROBOWARZ',
+        title: 'AI HUMANOID ROBOTICS CHALLENGES: ROBOWARZ',
         meta: 'Physical Robot Challenges: Race • Score • Navigate',
         rules: [
           'Maximum Dimensions 30 cm (L) × 25 cm (W) × 25 cm (H)',
@@ -2302,11 +2300,11 @@ const EVENT_PAGES = {
       {
         title: 'Story Sparks: Headline Challenge (Round -2)',
         num: 3,
-        meta: 'Individual · 10–15 minutes',
+        meta: 'Individual · 3-5 minutes',
         rules: [
           'Participants will be provided with a news report, photograph or brief description of an incident.',
           'Each participant must create an appropriate and attractive headline based on the given content.',
-          'Participants will be given 10–15 minutes to complete the task.',
+          'Participants will be given 3-5  minutes to complete the task.',
           'A maximum of three alternative headlines may be submitted for each given item.',
           'Headlines must be short, meaningful, catchy and relevant.',
           'Participants should ensure that headlines accurately reflect the given information.',
@@ -2323,7 +2321,7 @@ const EVENT_PAGES = {
     dept: 'Dramatic Association',
     quick: [
       ['Team size', 'Varies by event'],
-      ['Entry', 'Team limits are listed per event'],
+     
     
     ],
     sections: [
@@ -2352,7 +2350,7 @@ const EVENT_PAGES = {
         title: 'Reel IT',
         meta: '3 members per team ·  own smartphones, cameras - their own internet connectivity',
         rules: [
-          'Team Size: Each team must consist of 3–4 members.',
+          'Team Size: Each team must consist of 3 members.',
           'Theme: College Event Vibe.',
           'Duration: The final reel must be between 30 and 60 seconds.',
           'Time Limit: Participants will be given approximately 2 hours to shoot and edit their reels.',
@@ -2361,9 +2359,7 @@ const EVENT_PAGES = {
           'Shooting Equipment: Participants are free to use smartphones or cameras.',
           'Same-Day Production: Both shooting and editing must be completed on the event day.',
           'Prohibited Content: Previously created videos, downloaded clips or AI content are strictly prohibited',
-          'Copyright: Copyrighted music or content without permission and inappropriate content are not allowed.',
-          'Submission: The final reel must be submitted before the deadline specified by the organizers.',
-        ],
+                  ],
       },
       {
         title: 'Solo & Group Dance',
@@ -3200,11 +3196,11 @@ function TicketFace({ inert = false }) {
   return (
     <div className="tk-face" aria-hidden={inert ? 'true' : undefined}>
       <div className="tk-main">
-        <p className="tk-admit">ADMIT ONE · ALL ACCESS</p>
+        <p className="tk-admit">ADMIT CARD · EVENT ACCESS</p>
         <h2 className="tk-title">
           UDBHAV <span>2027</span>
         </h2>
-        <p className="tk-tagline">National Level Student Fest · Scene 01 · Emergence</p>
+        <p className="tk-tagline">National Level Student Fest · #kbncollege</p>
 
         <div className="tk-info">
           <div>
@@ -3668,7 +3664,7 @@ export default function Home() {
 
       <footer>
         <span>UDBHAV · 2027</span>
-        <span>B12 · Scene 01 · Emergence</span>
+        <span>#KBNCOLLEGE</span>
         <span>7 &amp; 8 January 2027</span>
       </footer>
     </>
