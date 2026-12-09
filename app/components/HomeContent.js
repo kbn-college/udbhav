@@ -1668,6 +1668,76 @@ const css = `
   }
   .reg-wrap:hover .reg-tip,
   .reg-wrap:focus-visible .reg-tip{opacity:1;transform:translate(-50%,0);}
+
+  /* ---------- Common guidelines: one box, fee on the left, rules on the right ---------- */
+  .cg-section{
+    background:var(--page-bg,#ffffff);
+    color:var(--text-color,#15121a);
+    padding:64px 6vw 72px;
+  }
+  .cg-head{text-align:center;margin-bottom:36px;}
+  .cg-eyebrow{
+    font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.34em;
+    text-transform:uppercase;color:var(--pink);margin-bottom:12px;
+  }
+  .cg-title{
+    font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;
+    font-size:clamp(30px,5vw,56px);line-height:.95;letter-spacing:-.02em;
+    text-transform:uppercase;color:inherit;
+  }
+  .cg-title span{color:var(--yellow-deep);}
+  .cg-box{
+    position:relative;overflow:hidden;
+    max-width:1000px;margin:0 auto;
+    display:grid;grid-template-columns:minmax(240px,300px) 1fr;gap:32px;
+    background:rgba(127,127,127,.07);
+    border:1px solid rgba(127,127,127,.25);
+    border-radius:20px;padding:32px;
+    box-shadow:0 18px 44px rgba(0,0,0,.14);
+  }
+  .cg-box::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:4px;
+    background:linear-gradient(90deg,var(--pink),var(--purple),var(--yellow),#3ddbd9);
+  }
+  .cg-fee{
+    padding-right:32px;border-right:1px dashed rgba(127,127,127,.4);
+  }
+  .cg-fee h3{
+    font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;
+    font-size:clamp(20px,2.2vw,26px);line-height:1.05;text-transform:uppercase;
+    color:inherit;margin-bottom:16px;
+  }
+  .cg-fees{list-style:none;display:grid;gap:10px;}
+  .cg-fees li{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    padding:12px 14px;border-radius:12px;background:rgba(127,127,127,.1);font-size:15px;
+  }
+  .cg-fees strong{
+    font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;
+    font-size:18px;color:var(--pink);white-space:nowrap;
+  }
+  .cg-list{list-style:none;display:grid;gap:12px;counter-reset:cg;}
+  .cg-item{
+    display:flex;align-items:flex-start;gap:14px;
+    padding:12px 14px;border-radius:12px;background:rgba(127,127,127,.06);
+    font-size:15.5px;line-height:1.55;
+  }
+  .cg-num{
+    flex:none;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;
+    background:var(--ac,var(--pink));color:#0b0a14;
+    font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;font-size:13px;
+  }
+  .cg-item p{padding-top:6px;}
+  @media (max-width:760px){
+    .cg-box{grid-template-columns:1fr;gap:24px;padding:24px 20px;}
+    .cg-fee{padding-right:0;padding-bottom:22px;border-right:0;border-bottom:1px dashed rgba(127,127,127,.4);}
+  }
+  @media (max-width:560px){
+    .cg-section{padding:44px 5vw 50px;}
+    .cg-item{font-size:14.5px;padding:10px 12px;}
+    .cg-num{width:30px;height:30px;font-size:12px;}
+    .cg-item p{padding-top:5px;}
+  }
 `;
 
 /* ============================================================
@@ -1678,7 +1748,7 @@ const css = `
 const HERO_POSTER_INLINE = 'PASTE_YOUR_ORIGINAL_BASE64_STRING_HERE';
 
 // Default registration form. Used by any event whose regUrl is empty, and by the hero REGISTER button.
-const REGISTER_URL = '';
+const REGISTER_URL = 'https://hackathon.futureskillsindia.com/udbhav/register.php';
 const INSTAGRAM_URL = 'https://www.instagram.com/kbn_udbhav?fqnt=MXg3dWM4cDB1dDdvZQ%3D%3D';
 
 // Background colour themes for the swatch bar.
@@ -1745,7 +1815,7 @@ const EVENTS = [
   {
     name: 'UDBHAV HACKATHON',
     tag: 'Computer Science & Applications',
-    regUrl: 'https://forms.gle/b4rVNwdWW1EN5eA36', // paste this event's form link here
+    regUrl: 'https://hackathon.futureskillsindia.com/udbhav/register.php',
     c1: '#2a2a2e',
     c2: '#7a1418',
     img: 'https://images.unsplash.com/photo-1758873268745-dd2cf0d677b5?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
@@ -1770,7 +1840,7 @@ const EVENTS = [
   {
     name: 'UDBHAV PRABANDH',
     tag: 'Commerce Management',
-    regUrl: 'https://forms.gle/Je3zNkjvXLxyYgK88', // paste this event's form link here
+    regUrl: 'https://hackathon.futureskillsindia.com/udbhav/register.php',
     c1: '#3b1d6e',
     c2: '#1e7a3a',
     img: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=400&q=60',
@@ -1786,7 +1856,7 @@ const EVENTS = [
   {
     name: 'UDBHAV RASAYAN',
     tag: 'Bio-Technology & Chemistry',
-    regUrl: 'https://forms.gle/6AQMs9f2EjFk4MWh9', // paste this event's form link here
+    regUrl: 'https://hackathon.futureskillsindia.com/udbhav/register.php',
     c1: '#1f6fc2',
     c2: '#b9dcff',
     img: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=400&q=60',
@@ -1807,7 +1877,7 @@ const EVENTS = [
   {
     name: 'UDBHAV SYNTRON',
     tag: 'Electronics',
-    regUrl: 'https://forms.gle/iDkpYaHgnoMSxz2p8', // paste this event's form link here
+    regUrl: 'https://hackathon.futureskillsindia.com/udbhav/register.php',
     c1: '#1a0508',
     c2: '#c4202a',
     img: 'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=400&q=60',
@@ -1823,7 +1893,7 @@ const EVENTS = [
   {
     name: 'UDBHAV SYNAPSE',
     tag: 'Bio-Tech, Chemistry & Electronics',
-    regUrl: 'https://forms.gle/5YA3LY21mYkkKddH9', // paste this event's form link here
+    regUrl: 'https://hackathon.futureskillsindia.com/udbhav/register.php',
     c1: '#4a2a10',
     c2: '#f0a040',
     img: 'https://plus.unsplash.com/premium_photo-1663100735245-51b57fe1e24a?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
@@ -1838,7 +1908,7 @@ const EVENTS = [
   {
     name: 'UDBHAV PRAGNA',
     tag: 'Debating & Quiz Club',
-    regUrl: 'https://forms.gle/vASvNXWRzXJEL9LD8', // paste this event's form link here
+    regUrl: 'https://hackathon.futureskillsindia.com/udbhav/register.php',
     c1: '#2a0a0e',
     c2: '#8c1c22',
     img: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=400&q=60',
@@ -1854,7 +1924,7 @@ const EVENTS = [
   {
     name: 'UDBHAV KALA',
     tag: 'Dramatic Association',
-    regUrl: 'https://forms.gle/f1bv9m4cXw5ikVVL6', // paste this event's form link here
+    regUrl: 'https://hackathon.futureskillsindia.com/udbhav/register.php',
     c1: '#ffbf00',
     c2: '#2b7fb8',
     img: 'https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=400&q=60',
@@ -1876,7 +1946,7 @@ const EVENTS = [
   {
     name: 'UDBHAV YUKTHI',
     tag: 'PG Computer Science',
-    regUrl: 'https://forms.gle/BDwBDunF5EHXML2NA', // paste this event's form link here
+    regUrl: 'https://hackathon.futureskillsindia.com/udbhav/register.php',
     c1: '#f4f1ea',
     c2: '#7b2fb0',
     img: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&q=60',
@@ -1937,8 +2007,8 @@ const EVENT_PAGES = {
   'UDBHAV PRABANDH': {
     dept: 'Department of Commerce & Management',
     quick: [
-      ['Team size', '3 per team (Young Managers: individual)'],
-      ['Entry', '1 team per college for each event'],
+      ['Team size', '3 per team '],
+      
     
     ],
     sections: [
@@ -2111,7 +2181,7 @@ const EVENT_PAGES = {
   'UDBHAV SYNAPSE': {
     dept: 'Bio-Tech, Chemistry & Electronics',
     quick: [
-      ['Team size', '2 to 4 participants'],
+      ['Team size', '3 participants'],
       ['Eligible', 'Degree & PG students'],
     
     ],
@@ -2298,7 +2368,7 @@ const EVENT_PAGES = {
       {
         title: 'Solo & Group Dance',
         meta: 'Group of 4 or 6 ',
-        rules: ['Performance time is 3 or 5 minutes.', 'College identity is compulsory.', 'The judge’s decision is final.'],
+        rules: ['Performance time is 4 to 6 minutes.', 'College identity is compulsory.', 'The judge’s decision is final.'],
       },
       {
         title: 'Ramp Walk',
@@ -2325,7 +2395,7 @@ const EVENT_PAGES = {
         meta: 'Imagine • Design • Create • Innovate',
         rules: [
           'Team Size 3 Participants (Group Event)',
-          'Winner First, Second & Third Prize',
+          
           'Number of Rounds 2',
           'Eligibility UG & PG Students',
         ],
@@ -2335,7 +2405,7 @@ const EVENT_PAGES = {
         meta: 'Hack • Solve • Win',
         rules: [
           'Team Size 1 Participant (Individual event)',
-          'Winner First, Second & Third Prize',
+          
           'Number of Rounds 1',
           'Eligibility UG & PG Students',
         ],
@@ -2344,8 +2414,8 @@ const EVENT_PAGES = {
         title: 'Tech Quiz',
         meta: 'Think • Answer • Excel',
         rules: [
-          'Team Size 2 Participants (Group Event)',
-          'Winner First, Second & Third Prize',
+          'Team Size 3 Participants (Group Event)',
+          
           'Number of Rounds 4',
           'Eligibility UG & PG Students',
         ],
@@ -3069,6 +3139,62 @@ function EventSlider() {
   );
 }
 
+/* Common rules that apply to every event. Shown between "Take the Stage" and the admit ticket. */
+const COMMON_GUIDELINES = [
+  'Online / spot registration will be allowed.',
+  'College ID card is compulsory.',
+  'Participants should strictly follow the rules and regulations.',
+  'Accommodation will be provided to outstation participants on prior information, on or before 4/01/2027.',
+  'Participants taking part in multiple events should ensure that event timings do not clash.',
+  'Lunch will be provided.',
+  'Judge’s decision is final.',
+];
+
+const REGISTRATION_FEES = [
+  { label: 'Individual event', fee: '₹100' },
+  { label: 'Group event', fee: '₹150' },
+  { label: 'Hackathon (CodeSpark)', fee: '₹600' },
+];
+
+function CommonGuidelines() {
+  const accents = ['#ff2d7a', '#9d6bff', '#ffc83d', '#3ddbd9', '#7cff6b', '#ff8a3d', '#ff5fa2', '#b794ff'];
+  return (
+    <Reveal className="cg-section">
+      <div className="cg-head">
+        <p className="cg-eyebrow">Before you register</p>
+        <h2 className="cg-title">
+        <span>Guidelines</span>
+        </h2>
+      </div>
+
+      <div className="cg-box">
+        <div className="cg-fee">
+          <h3>Registration fee</h3>
+          <ul className="cg-fees">
+            {REGISTRATION_FEES.map((f) => (
+              <li key={f.label}>
+                <span>{f.label}</span>
+                <strong>{f.fee}</strong>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <ol className="cg-list">
+          {COMMON_GUIDELINES.map((text, i) => (
+            <li className="cg-item" key={text}>
+              <span className="cg-num" style={{ '--ac': accents[i % accents.length] }}>
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </Reveal>
+  );
+}
+
 /* Ticket face. Rendered once for the ticket and once per cut piece (pieces are decorative copies). */
 function TicketFace({ inert = false }) {
   return (
@@ -3533,6 +3659,8 @@ export default function Home() {
       </Reveal>
 
       <EventSlider />
+
+      <CommonGuidelines />
 
       <Ticket />
 
