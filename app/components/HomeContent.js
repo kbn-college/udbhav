@@ -1937,8 +1937,8 @@ const EVENT_PAGES = {
   'UDBHAV PRABANDH': {
     dept: 'Department of Commerce & Management',
     quick: [
-      ['Team size', '3 per team (Young Managers: individual)'],
-      ['Entry', '1 team per college for each event'],
+      ['Team size', '3 per team '],
+      
     
     ],
     sections: [
@@ -2111,7 +2111,7 @@ const EVENT_PAGES = {
   'UDBHAV SYNAPSE': {
     dept: 'Bio-Tech, Chemistry & Electronics',
     quick: [
-      ['Team size', '2 to 4 participants'],
+      ['Team size', '3 participants'],
       ['Eligible', 'Degree & PG students'],
     
     ],
@@ -2298,7 +2298,7 @@ const EVENT_PAGES = {
       {
         title: 'Solo & Group Dance',
         meta: 'Group of 4 or 6 ',
-        rules: ['Performance time is 3 or 5 minutes.', 'College identity is compulsory.', 'The judge’s decision is final.'],
+        rules: ['Performance time is 4 to 6 minutes.', 'College identity is compulsory.', 'The judge’s decision is final.'],
       },
       {
         title: 'Ramp Walk',
@@ -2325,7 +2325,7 @@ const EVENT_PAGES = {
         meta: 'Imagine • Design • Create • Innovate',
         rules: [
           'Team Size 3 Participants (Group Event)',
-          'Winner First, Second & Third Prize',
+          
           'Number of Rounds 2',
           'Eligibility UG & PG Students',
         ],
@@ -2335,7 +2335,7 @@ const EVENT_PAGES = {
         meta: 'Hack • Solve • Win',
         rules: [
           'Team Size 1 Participant (Individual event)',
-          'Winner First, Second & Third Prize',
+          
           'Number of Rounds 1',
           'Eligibility UG & PG Students',
         ],
@@ -2344,8 +2344,8 @@ const EVENT_PAGES = {
         title: 'Tech Quiz',
         meta: 'Think • Answer • Excel',
         rules: [
-          'Team Size 2 Participants (Group Event)',
-          'Winner First, Second & Third Prize',
+          'Team Size 3 Participants (Group Event)',
+          
           'Number of Rounds 4',
           'Eligibility UG & PG Students',
         ],
