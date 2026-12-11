@@ -20,6 +20,10 @@ const STATS_COLLECTION = 'stats';
 const STATS_DOC = 'visitors';
 const VISITORS_COLLECTION = 'visitors';
 
+// Starting number shown on the site. Real visits are added on top of this
+// (Firestore stores only the real count). Override with NEXT_PUBLIC_LIVECOUNT_BASE.
+const BASE_COUNT = Number(process.env.NEXT_PUBLIC_LIVECOUNT_BASE) || 150;
+
 const HINTS = {
   'permission-denied': '→ Publish firestore.rules in Firebase Console > Firestore Database > Rules.',
   'not-found': '→ Create the Firestore database: Firebase Console > Firestore Database > Create database.',
@@ -129,7 +133,7 @@ export default function LiveCount() {
       <span className="live-count__dot" aria-hidden="true" />
       <span>Visitors</span>
       <span className="live-count__num" aria-live="polite" title={error ? `LiveCount error: ${error}` : undefined}>
-        {count !== null ? count.toLocaleString('en-IN') : error ? '—' : '…'}
+        {count !== null ? (BASE_COUNT + count).toLocaleString('en-IN') : error ? '—' : '…'}
       </span>
     </span>
   );
