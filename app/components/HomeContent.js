@@ -4,6 +4,7 @@ import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { SpeedInsights } from "@vercel/speed-insights/next"
+import LiveCount from './LiveCount';
 
 const css = `
   :root{
@@ -1815,7 +1816,7 @@ const EVENTS = [
   {
     name: 'UDBHAV HACKATHON',
     tag: 'Computer Science & Applications',
-    regUrl: 'https://hackathon.futureskillsindia.com/udbhav/register.php',
+    regUrl: 'https://hackathon.futureskillsindia.com/',
     c1: '#2a2a2e',
     c2: '#7a1418',
     img: 'https://images.unsplash.com/photo-1758873268745-dd2cf0d677b5?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
@@ -3666,6 +3667,7 @@ export default function Home() {
         <span>UDBHAV · 2027</span>
         <span>#KBNCOLLEGE</span>
         <span>7 &amp; 8 January 2027</span>
+        <LiveCount />
       </footer>
     </>
   );
