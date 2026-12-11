@@ -1,0 +1,42 @@
+rules_version = '2';
+
+// Rules for the LiveCount visitor counter.
+// Paste into Firebase Console > Firestore Database > Rules (or deploy with the Firebase CLI).
+// The counter can only go up by exactly 1, and only in the same write that
+// creates a brand-new visitors/{deviceId} doc.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function visitorPath(id) {
+      return /databases/$(database)/documents/visitors/$(id);
+    }
+
+    match /stats/visitors {
+      allow read: if true;
+
+      allow create: if request.resource.data.keys().hasOnly(['count', 'lastDevice'])
+        && request.resource.data.count == 1
+        && !exists(visitorPath(request.resource.data.lastDevice))
+        && existsAfter(visitorPath(request.resource.data.lastDevice));
+
+      allow update: if request.resource.data.keys().hasOnly(['count', 'lastDevice'])
+        && request.resource.data.count == resource.data.count + 1
+        && !exists(visitorPath(request.resource.data.lastDevice))
+        && existsAfter(visitorPath(request.resource.data.lastDevice));
+
+      allow delete: if false;
+    }
+
+    match /visitors/{deviceId} {
+      allow get: if true;      // needed to check "already counted?"
+      allow list: if false;    // nobody can list all visitors
+
+      allow create: if deviceId.size() >= 8 && deviceId.size() <= 64
+        && request.resource.data.keys().hasOnly(['firstSeen'])
+        && request.resource.data.firstSeen == request.time
+        && getAfter(/databases/$(database)/documents/stats/visitors).data.lastDevice == deviceId;
+
+      allow update, delete: if false;
+    }
+  }
+}
