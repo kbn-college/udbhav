@@ -1817,6 +1817,7 @@ const EVENTS = [
     name: 'UDBHAV HACKATHON',
     tag: 'Computer Science & Applications',
     regUrl: 'https://hackathon.futureskillsindia.com/',
+    cardUrl: 'https://hackathon.futureskillsindia.com/',
     c1: '#2a2a2e',
     c2: '#7a1418',
     img: 'https://images.unsplash.com/photo-1758873268745-dd2cf0d677b5?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
@@ -3072,7 +3073,11 @@ function EventSlider() {
       className="card"
       style={{ '--c1': ev.c1, '--c2': ev.c2, '--i': i }}
       aria-label={`${ev.name} — open details`}
-      onClick={() => openEvent(i)}
+      onClick={() =>
+        ev.cardUrl
+          ? window.open(ev.cardUrl, '_blank', 'noopener,noreferrer')
+          : openEvent(i)
+      }
     >
       <div className="card__art">
         {ev.img && (
