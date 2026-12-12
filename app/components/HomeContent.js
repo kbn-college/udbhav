@@ -994,17 +994,8 @@ const css = `
     border-left: 2px dashed #cfc3b4;
     transform: translateX(-1px);
   }
-  .tk-notch {
-    position: absolute;
-    left: 76.5%;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: #22041c;
-    transform: translateX(-50%);
-  }
-  .tk-notch.tk-top { top: -17px; }
-  .tk-notch.tk-bottom { bottom: -17px; }
+
+  .tk-notch { display: none; }
 
   .tk-stub {
     flex: 1;
@@ -1329,7 +1320,7 @@ const css = `
     .tk-value{font-size:15px}
     .tk-actions{margin-top:18px;gap:8px}
     .tk-pill{height:40px;padding:0 12px;font-size:13px}
-    .tk-divider,.tk-notch{display:none}
+    .tk-divider{display:none}
     .tk-stub{
       flex:0 0 auto;flex-direction:row;justify-content:space-between;
       padding:14px 22px;gap:14px;
@@ -1557,7 +1548,6 @@ const css = `
   .stage .stage-grid .card{box-shadow:0 14px 34px rgba(20,0,40,.18);}
   .tk-section{background:#ffffff;}
   .tk-face{box-shadow:0 14px 40px rgba(20,0,40,.12);border:1px solid #ece6dc;}
-  .tk-notch{background:#ffffff;}
   .tk-hint{color:var(--text-color,#15121a);}
   footer{background:#ffffff;color:#15121a;border-top:1px solid #e3e3ec;}
   footer a{color:#15121a;}
@@ -1802,8 +1792,6 @@ const BRANDS = [
   { src: '/attachments/udbhav_img/sa.png', label: 'sa', url: '' },
   { src: '/attachments/udbhav_img/rs.png', label: 'rs', url: '' },
   { src: '/attachments/udbhav_img/ex.png', label: 'ex', url: '' },
-  { src: '/attachments/udbhav_img/den.png', label: 'ex', url: '' },
-  { src: '/attachments/udbhav_img/vawe.png', label: 'ex', url: '' },
 ];
 // These three are shown above the UDBHAV title, so they are left out of the scrolling strip.
 const TOP_LOGO_SRCS = [
@@ -3244,8 +3232,6 @@ function TicketFace({ inert = false }) {
       </div>
 
       <div className="tk-divider" />
-      <span className="tk-notch tk-top" />
-      <span className="tk-notch tk-bottom" />
 
       <div className="tk-stub">
         <div className="tk-qr">
