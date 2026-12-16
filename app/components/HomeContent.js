@@ -1704,8 +1704,13 @@ const css = `
     padding:12px 14px;border-radius:12px;background:rgba(127,127,127,.1);font-size:15px;
   }
   .cg-fees strong{
-    font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;
-    font-size:18px;color:var(--pink);white-space:nowrap;
+    font-family:var(--font-inter),system-ui,sans-serif;
+    font-stretch:normal;
+    font-weight:300;
+    font-size:16px;
+    letter-spacing:.02em;
+    color:var(--pink);
+    white-space:nowrap;
   }
   .cg-list{list-style:none;display:grid;gap:12px;counter-reset:cg;}
   .cg-item{
@@ -1729,6 +1734,34 @@ const css = `
     .cg-num{width:30px;height:30px;font-size:12px;}
     .cg-item p{padding-top:5px;}
   }
+
+  /* ---------- General rules button (under the date pill) ---------- */
+  .btn.btn-outline.btn-rules{
+    margin-top:14px;background:#ffc83d;border-color:#ffc83d;color:#000;
+    font-weight:700;box-shadow:0 8px 30px rgba(255,200,61,.35);
+  }
+  .cg-section{scroll-margin-top:48px;}
+
+  /* ---------- Accommodation date + tap-to-call button ---------- */
+  .cg-date{font-weight:800;color:var(--pink);}
+  .cg-call{
+    display:inline-flex;align-items:center;gap:6px;margin-left:6px;margin-top:6px;
+    padding:7px 14px;border-radius:30px;background:#000;color:#fff;
+    font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.08em;
+    text-transform:uppercase;text-decoration:none;white-space:nowrap;
+    transition:background .2s ease;
+  }
+  .cg-call:hover{background:var(--pink);}
+
+  /* ---------- Hero: grow to fit the rules button on every screen size ---------- */
+  .hero{height:auto;min-height:680px;padding-bottom:56px;}
+  @media (min-width:769px) and (min-height:600px){
+    .hero{height:auto;min-height:calc(100vh - 250px);padding-top:84px;padding-bottom:56px;}
+  }
+  @media (max-width:560px){
+    .hero{height:auto;min-height:auto;padding:68px 0 56px;}
+  }
+  .btn.btn-outline.btn-rules{position:relative;z-index:3;display:inline-block;}
 `;
 
 /* ============================================================
@@ -2415,7 +2448,7 @@ const EVENT_PAGES = {
 const getEventContent = (ev) => EVENT_PAGES[ev.name] || { dept: ev.tag, quick: [], sections: [] };
 
 /* Fades its section in once it scrolls into view. */
-function Reveal({ className = '', children }) {
+function Reveal({ className = '', id, children }) {
   const ref = useRef(null);
   const [inView, setInView] = useState(false);
 
@@ -2437,7 +2470,7 @@ function Reveal({ className = '', children }) {
   }, []);
 
   return (
-    <section ref={ref} className={`reveal${inView ? ' in' : ''} ${className}`}>
+    <section id={id} ref={ref} className={`reveal${inView ? ' in' : ''} ${className}`}>
       {children}
     </section>
   );
@@ -3131,12 +3164,17 @@ function EventSlider() {
   );
 }
 
-/* Common rules that apply to every event. Shown between "Take the Stage" and the admit ticket. */
+/* Common rules that apply to every event. Shown between "Take the Stage" and the admit ticket.
+   A plain string is a rule; an object adds a highlighted date and a tap-to-call contact. */
 const COMMON_GUIDELINES = [
   'Online / spot registration will be allowed.',
   'College ID card is compulsory.',
   'Participants should strictly follow the rules and regulations.',
-  'Accommodation will be provided to outstation participants on prior information, on or before 4/01/2027.',
+  {
+    text: 'Accommodation will be provided to outstation participants on prior information, on or before',
+    date: '4/01/2027.',
+    contact: { name: 'Sri. D. Pavan Kumar', phone: '8885140866' },
+  },
   'Participants taking part in multiple events should ensure that event timings do not clash.',
   'Lunch will be provided.',
   'Judge’s decision is final.',
@@ -3151,7 +3189,7 @@ const REGISTRATION_FEES = [
 function CommonGuidelines() {
   const accents = ['#ff2d7a', '#9d6bff', '#ffc83d', '#3ddbd9', '#7cff6b', '#ff8a3d', '#ff5fa2', '#b794ff'];
   return (
-    <Reveal className="cg-section">
+    <Reveal id="guidelines" className="cg-section">
       <div className="cg-head">
         <p className="cg-eyebrow">Before you register</p>
         <h2 className="cg-title">
@@ -3173,14 +3211,28 @@ function CommonGuidelines() {
         </div>
 
         <ol className="cg-list">
-          {COMMON_GUIDELINES.map((text, i) => (
-            <li className="cg-item" key={text}>
-              <span className="cg-num" style={{ '--ac': accents[i % accents.length] }}>
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <p>{text}</p>
-            </li>
-          ))}
+          {COMMON_GUIDELINES.map((g, i) => {
+            const item = typeof g === 'string' ? { text: g } : g;
+            return (
+              <li className="cg-item" key={item.text}>
+                <span className="cg-num" style={{ '--ac': accents[i % accents.length] }}>
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <p>
+                  {item.text}
+                  {item.date && <strong className="cg-date"> {item.date}</strong>}
+                  {item.contact && (
+                    <>
+                      {' '}
+                      <a className="cg-call" href={`tel:${item.contact.phone}`}>
+                        ☎ {item.contact.name} · {item.contact.phone}
+                      </a>
+                    </>
+                  )}
+                </p>
+              </li>
+            );
+          })}
         </ol>
       </div>
     </Reveal>
@@ -3605,6 +3657,7 @@ export default function Home() {
             <span className="btn btn-outline btn-date">7 &amp; 8 January 2027</span>
             <a className="btn btn-outline btn-date1" href={REGISTER_URL} target="_blank" rel="noopener">REGISTER</a>
           </div>
+          <a className="btn btn-outline btn-rules" href="#guidelines">General rules and guidelines</a>
         </div>
       </section>
 
