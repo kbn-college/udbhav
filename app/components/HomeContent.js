@@ -1937,13 +1937,13 @@ const EVENTS = [
   },
   {
     name: 'UDBHAV YUKTHI',
-    tag: 'PG Computer Science',
+    tag: ' Computer Science',
     regUrl: 'https://hackathon.futureskillsindia.com/udbhav/register.php',
     c1: '#f4f1ea',
     c2: '#7b2fb0',
     img: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&q=60',
     info: {
-      dept: 'PG Computer Science',
+      dept: ' Computer Science',
       subsKicker: 'Events',
       subs: ['UI/UX Design Challenge', 'Code Clash', 'Tech Quiz'],
       pdfs: [
@@ -2372,7 +2372,7 @@ const EVENT_PAGES = {
   },
 
   'UDBHAV YUKTHI': {
-    dept: 'PG Department of Computer Science',
+    dept: 'Department of Computer Science',
     quick: [
       ['Eligibility', 'UG & PG students'],
     
