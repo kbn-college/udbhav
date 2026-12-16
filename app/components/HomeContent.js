@@ -1526,6 +1526,30 @@ const css = `
   .btn.btn-outline.btn-date{background:#9d6bff;border-color:#9d6bff;color:#fff;box-shadow:0 8px 30px rgba(157,107,255,.45);}
   .btn.btn-outline.btn-date1{background:#008080;border-color:#9d6bff;color:#fff;box-shadow:0 8px 30px rgba(157,107,255,.45);}
 
+  /* ---------- REGISTER pill: hover state (lift, brighter teal, glowing violet ring) ---------- */
+  .btn.btn-outline.btn-date1{
+    transition:transform .25s ease,background-color .25s ease,border-color .25s ease,box-shadow .25s ease;
+  }
+  .btn.btn-outline.btn-date1:hover{
+    background:#0fa3a3;
+    border-color:#c9b3ff;
+    transform:translateY(-3px) scale(1.04);
+    box-shadow:0 14px 40px rgba(157,107,255,.7),0 0 0 3px rgba(157,107,255,.35);
+  }
+  .btn.btn-outline.btn-date1:focus-visible{outline:2px solid #fff;outline-offset:4px;}
+
+  /* ---------- Date pill hover (same feel as REGISTER, shows "Schedule Dates") ---------- */
+  .btn.btn-outline.btn-date{
+    transition:transform .25s ease,background-color .25s ease,border-color .25s ease,box-shadow .25s ease;
+  }
+  .btn.btn-outline.btn-date:hover{
+    background:#b48cff;
+    border-color:#e0d2ff;
+    transform:translateY(-3px) scale(1.04);
+    box-shadow:0 14px 40px rgba(157,107,255,.7),0 0 0 3px rgba(157,107,255,.35);
+  }
+  .btn.btn-outline.btn-date:focus-visible{outline:2px solid #fff;outline-offset:4px;}
+
   /* ---------- White background: countdown and "Udbhav means" sections ---------- */
   .countdown{background:#ffffff;}
   .countdown .cc-label{color:#7a3cff;}
@@ -1534,6 +1558,8 @@ const css = `
   .countdown .cc-tile:nth-child(4)::before{background:#15121a;}
   .countdown .cc-tile:nth-child(4) .cc-num{color:#15121a;}
   .countdown .cc-cap{color:#555;}
+  /* seconds counter: orange */
+  .countdown .cc-tile:nth-child(4) .cc-num{color:#ff8a3d;}
   .about{background:#ffffff;}
   .about-eyebrow{color:#c2335e;}
   .about-title{color:#15121a;}
@@ -1762,6 +1788,65 @@ const css = `
     .hero{height:auto;min-height:auto;padding:68px 0 56px;}
   }
   .btn.btn-outline.btn-rules{position:relative;z-index:3;display:inline-block;}
+
+  /* ---------- Schedule tables (opened from the hero date pill) ---------- */
+  .sch-section{
+    scroll-margin-top:48px;
+    background:var(--page-bg,#ffffff);
+    color:var(--text-color,#15121a);
+    padding:64px 6vw 72px;
+  }
+  .sch-head{text-align:center;margin-bottom:36px;}
+  .sch-eyebrow{
+    font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.34em;
+    text-transform:uppercase;color:var(--pink);margin-bottom:12px;
+  }
+  .sch-title{
+    font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;
+    font-size:clamp(30px,5vw,56px);line-height:.95;letter-spacing:-.02em;
+    text-transform:uppercase;color:inherit;
+  }
+  .sch-title span{color:var(--pink);}
+  .sch-days{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:28px;max-width:1100px;margin:0 auto;
+  }
+  .sch-day{
+    position:relative;overflow:hidden;
+    background:rgba(127,127,127,.07);
+    border:1px solid rgba(127,127,127,.25);
+    border-radius:18px;padding:24px 22px 18px;
+    box-shadow:0 18px 44px rgba(0,0,0,.14);
+  }
+  .sch-day::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:4px;
+    background:linear-gradient(90deg,var(--pink),var(--purple),var(--yellow),#3ddbd9);
+  }
+  .sch-day h3{
+    font-family:var(--font-archivo-black),sans-serif;font-stretch:75%;
+    font-size:clamp(18px,2.2vw,24px);line-height:1.1;text-transform:uppercase;
+    color:inherit;margin-bottom:16px;
+  }
+  .sch-table{width:100%;border-collapse:collapse;font-size:15px;}
+  .sch-table th,.sch-table td{
+    padding:11px 12px;text-align:left;vertical-align:middle;
+    border-bottom:1px solid rgba(127,127,127,.25);
+  }
+  .sch-table th{
+    font-family:var(--font-space-mono),monospace;font-size:10.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--pink);
+  }
+  .sch-table tbody tr:nth-child(odd){background:rgba(127,127,127,.06);}
+  .sch-table td.sch-no{width:52px;font-weight:800;}
+  .sch-table td.sch-time{white-space:nowrap;font-weight:800;color:var(--pink);text-align:right;}
+  .sch-table th:last-child{text-align:right;}
+  @media (max-width:560px){
+    .sch-section{padding:44px 5vw 50px;}
+    .sch-table{font-size:13px;}
+    .sch-table th,.sch-table td{padding:9px 6px;}
+    .sch-table td.sch-no{width:36px;}
+    .sch-day{padding:20px 14px 14px;}
+  }
 `;
 
 /* ============================================================
@@ -3239,6 +3324,85 @@ function CommonGuidelines() {
   );
 }
 
+/* Event schedule for both days. Opened from the "7 & 8 January 2027" pill in the hero. */
+const SCHEDULE_DAYS = [
+  {
+    date: '7th January 2027',
+    rows: [
+      ['Young Managers', '11.00 AM'],
+      ['Molecular Master', '11.00 AM'],
+      ['Code Spark - 2027', '11.00 AM'],
+      ['AI Humanoid Robotics Challenges', '11.00 AM'],
+      ['Science Expo', '11.00 AM'],
+      ['Idea Generation', '12.00 PM'],
+      ['Spot Photography', '12.00 PM'],
+      ['Market Markers', '01.30 PM'],
+      ['Machine Periodic Table', '02.00 PM'],
+      ['Business Quiz', '03.00 PM'],
+      ['Mind Masters', '04.00 PM'],
+      ['Solo Singing', '06.00 PM'],
+      ['Group Singing', '06.00 PM'],
+      ['Solo & Group Dance', '06.00 PM'],
+    ],
+  },
+  {
+    date: '8th January 2027',
+    rows: [
+      ['Stock Game', '10.00 AM'],
+      ['UI/UX Design Challenge', '10.00 AM'],
+      ['Cell Creation Challenge', '11.00 AM'],
+      ['Code Clash', '11.30 AM'],
+      ['Circuit Making', '12.00 PM'],
+      ['Creative Expressions', '12.00 PM'],
+      ['Tech Quiz', '01.30 PM'],
+      ['Microworld Explorer', '02.00 PM'],
+      ['Story Sparks', '03.00 PM'],
+      ['Movie and Sports Quiz', '04.00 PM'],
+      ['Treasure Hunt', '05.00 PM'],
+      ['Group Dance', '06.00 PM'],
+    ],
+  },
+];
+
+function Schedule() {
+  return (
+    <Reveal id="schedule" className="sch-section">
+      <div className="sch-head">
+        <p className="sch-eyebrow">Plan your days</p>
+        <h2 className="sch-title">
+          Event <span>Schedule</span>
+        </h2>
+      </div>
+
+      <div className="sch-days">
+        {SCHEDULE_DAYS.map((day) => (
+          <div className="sch-day" key={day.date}>
+            <h3>UDBHAV 2027 · {day.date}</h3>
+            <table className="sch-table">
+              <thead>
+                <tr>
+                  <th>S.No</th>
+                  <th>Event Name</th>
+                  <th>Starting Time</th>
+                </tr>
+              </thead>
+              <tbody>
+                {day.rows.map(([name, time], i) => (
+                  <tr key={name}>
+                    <td className="sch-no">{i + 1}</td>
+                    <td>{name}</td>
+                    <td className="sch-time">{time}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
+      </div>
+    </Reveal>
+  );
+}
+
 /* Ticket face. Rendered once for the ticket and once per cut piece (pieces are decorative copies). */
 function TicketFace({ inert = false }) {
   return (
@@ -3654,8 +3818,14 @@ export default function Home() {
           />
           <div className="btns">
             <a className="btn btn-primary" href="#stage">EVENTS</a>
-            <span className="btn btn-outline btn-date">7 &amp; 8 January 2027</span>
-            <a className="btn btn-outline btn-date1" href={REGISTER_URL} target="_blank" rel="noopener">REGISTER</a>
+            <a className="btn btn-outline btn-date reg-wrap" href="#schedule">
+              7 &amp; 8 January 2027 Schedule 
+              <span className="reg-tip" role="tooltip">Schedule Dates</span>
+            </a>
+            <a className="btn btn-outline btn-date1 reg-wrap" href={REGISTER_URL} target="_blank" rel="noopener">
+              REGISTER
+              <span className="reg-tip" role="tooltip">Register now</span>
+            </a>
           </div>
           <a className="btn btn-outline btn-rules" href="#guidelines">General rules and guidelines</a>
         </div>
@@ -3704,6 +3874,8 @@ export default function Home() {
       <EventSlider />
 
       <CommonGuidelines />
+
+      <Schedule />
 
       <Ticket />
 
