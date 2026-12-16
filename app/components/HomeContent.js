@@ -1970,7 +1970,7 @@ const EVENTS = [
   },
   {
     name: 'UDBHAV YUKTHI',
-    tag: ' Computer Science',
+    tag: ' Computer Science & Applications',
     regUrl: 'https://hackathon.futureskillsindia.com/udbhav/register.php',
     c1: '#f4f1ea',
     c2: '#7b2fb0',
