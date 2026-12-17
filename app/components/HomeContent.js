@@ -1489,6 +1489,13 @@ const css = `
   .gx-meta{color:#5b2a86;}
   .gx-rules li{background:#f4f0ff;color:#15121a;}
   .gx-contact{background:rgba(255,255,255,.95);}
+  .gx-table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;margin-top:4px;font-size:15px;color:#15121a;}
+  .gx-table th,.gx-table td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid #e4dcf5;}
+  .gx-table th{background:#f4f0ff;font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5b2a86;}
+  .gx-table tr:last-child td{border-bottom:0;}
+  .gx-sub-h{margin:16px 0 8px;font-family:var(--font-space-mono),monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5b2a86;}
+  .gx-sub-list{background:#f4f0ff;color:#15121a;border-radius:10px;padding:12px 14px 12px 32px;font-size:15px;line-height:1.5;display:grid;gap:6px;}
+  @media (max-width:560px){.gx-table{font-size:13px}.gx-table th,.gx-table td{padding:9px 10px}}
 
   /* ---------- Event header: centred, white text (no black) ---------- */
   .gx-hero{text-align:center;}
@@ -2258,30 +2265,52 @@ const EVENT_PAGES = {
         ],
       },
       {
-        title: 'AI HUMANOID ROBOTICS CHALLENGES: ROBOWARZ',
-        meta: 'Physical Robot Challenges: Race • Score • Navigate',
-        rules: [
-          'Maximum Dimensions 30 cm (L) × 25 cm (W) × 25 cm (H)',
-          'Maximum Weight 3 kg',
-          'Battery Capacity Maximum 12V, 5000 mAh',
-          'Power Source Rechargeable Battery',
-          'Control Remote or Onboard Controller',
-          'Drive System 2-Wheel / 4-Wheel Drive',
-          'Safety No sharp edges / exposed wires',
+        title: 'ROBOX CHALLENGES',
+        meta: 'ROBOWARZ (Physical Robot Challenges) · Physical AI Humanoid Hackathon (BonicBot AI)',
+        tables: [
+          {
+            head: ['ROBOWARZ · Physical Robot Challenges'],
+            rows: [['Robo Race'], ['Robo Football'], ['Line Following Robot (LFR) Challenge']],
+          },
+          {
+            head: ['Physical AI Humanoid Hackathon (BonicBot AI)'],
+            rows: [
+              ['Programming Platforms: A. Visual Programming – Blockly · B. Python Programming'],
+              ['Problem Statements A. Industrial Warehouse: Smart Inventory & QR/ArUco Shelf Auditor; Gesture-Controlled Material Assistant'],
+              ['Problem Statements B. Healthcare: Autonomous Patient Sorting & Reception Bot; Fall Detection & Emergency Alert Companion; Visual Medication Reminder Assistant'],
+              ['Problem Statements C. Domestic: Smart Home Guest Verification; Interactive Fitness & Posture Coach; Assistive Gesture-to-Speech Companion'],
+              ['Camera Vision Focus Areas: Detection, Recognition, and Autonomous Response (Face, Gesture, Pose, Color, and QR/ArUco Tracking)'],
+            ],
+          },
         ],
       },
       {
-        title: 'AI Humanoid Robotics: programming & Rules an regulations ',
-        meta: 'Visual (Blockly) and Python',
-        rules: [
-          'Challenges : Participants can compete in the following challenges:1. Robo Race 2. Robo Football 3. Line Following Robot (LFR) Challenge',
-          'Rules and Regulations :1. Follow arena boundaries and event rules. 2. Use approved robot and battery limits. 3. No harmful or dangerous components. 4. Team size: 1–3 members. 5. Fair play – no remote interference.',
-          'Evaluation Criteria • Speed and Performance  • Control and Accuracy • Obstacle Handling • Teamwork and Strategy • Rule Compliance',
-          'Visual Programming – Blockly Blocks: • Blockly Blocks • Loops & Conditions • Robot Actions',
-          'Python Programming:  • Variables & Functions • Loops & Conditions • Robot Control',
-          'AI Capabilities: The humanoid robot should demonstrate the following AI capabilities: Camera Vision, Object Recognition, Gesture Control',
-          'Challenge Activities: The competition focuses on programming and intelligent robot performance using visual programming and Python programming.',
+        title: 'GUIDELINES FOR ROBOWARZ (DIY Robot Specifications)',
+        meta: 'Robot Specifications · Rules & Regulations',
+        tables: [
+          {
+            head: ['Specification', 'Details'],
+            rows: [
+              ['Max Dimensions', '30 cm (L) × 25 cm (W) × 25 cm (H)'],
+              ['Max Weight', '3 kg'],
+              ['Battery Capacity', 'Max 12V, 5000 mAh'],
+              ['Power Source', 'Rechargeable Battery'],
+              ['Control', 'Remote or Onboard Controller'],
+              ['Drive System', '2-Wheel / 4-Wheel Drive'],
+              ['Safety', 'No sharp edges / exposed wires'],
+            ],
+          },
         ],
+        subList: {
+          title: 'Rules & Regulations',
+          items: [
+            'Follow arena boundaries and event rules.',
+            'Use an approved robot within battery and dimension limits.',
+            'No harmful or dangerous components.',
+            'Team size: 1–3 members.',
+            'Fair play – no remote interference.',
+          ],
+        },
       },
     ],
   },
@@ -2324,6 +2353,8 @@ const EVENT_PAGES = {
       ['Type', 'Individual events'],
       ['Language', 'English only (speaking & writing)'],
     ],
+    /* num: a number shows in the badge of the first section of each pair;
+       num: 0 leaves the badge of the second section of each pair empty. */
     sections: [
       {
         title: 'Creative Expressions:JAM (Just A Minute)  (Round-1)',
@@ -2341,8 +2372,8 @@ const EVENT_PAGES = {
         ],
       },
       {
-        title: 'Creative Expressions: News Decode(Round-2 )',
-        num: 1,
+        title: 'News Decode(Round-2 )',
+        num: 0,
         meta: 'Individual · English only',
         rules: [
           'Each participant will be provided with a newspaper article or a selected newspaper clipping.',
@@ -2374,8 +2405,8 @@ const EVENT_PAGES = {
         ],
       },
       {
-        title: 'Mind Masters: Maths Puzzles (Round-2)',
-        num: 2,
+        title: 'Maths Puzzles (Round-2)',
+        num: 0,
         meta: 'Individual',
         rules: [
           'This is an individual event. Teams or groups are not allowed.',
@@ -2408,8 +2439,8 @@ const EVENT_PAGES = {
         ],
       },
       {
-        title: 'Story Sparks: Headline Challenge (Round -2)',
-        num: 3,
+        title: 'Headline Challenge (Round -2)',
+        num: 0,
         meta: 'Individual · 3-5 minutes',
         rules: [
           'Participants will be provided with a news report, photograph or brief description of an incident.',
@@ -3079,22 +3110,55 @@ function GuidelinePage({ ev, onClose }) {
         </header>
 
         <main className="gx-body">
-          {page.sections.map((sec, i) => (
-            <section className="gx-sec" key={sec.title} style={{ '--ac': ACCENTS[(i + 1) % ACCENTS.length] }}>
-              <div className="gx-sec-head">
-                <span className="gx-num">{String(sec.num ?? i + 1).padStart(2, '0')}</span>
-                <div>
-                  <h2>{sec.title}</h2>
-                  {sec.meta && <p className="gx-meta">{sec.meta}</p>}
+          {page.sections.map((sec, i) => {
+            // sec.num undefined → show the section's position; num 0 → leave the badge empty.
+            const numLabel =
+              sec.num === undefined
+                ? String(i + 1).padStart(2, '0')
+                : sec.num
+                  ? String(sec.num).padStart(2, '0')
+                  : '';
+            return (
+              <section className="gx-sec" key={sec.title} style={{ '--ac': ACCENTS[(i + 1) % ACCENTS.length] }}>
+                <div className="gx-sec-head">
+                  <span className="gx-num">{numLabel}</span>
+                  <div>
+                    <h2>{sec.title}</h2>
+                    {sec.meta && <p className="gx-meta">{sec.meta}</p>}
+                  </div>
                 </div>
-              </div>
-              <ol className="gx-rules">
-                {sec.rules.map((r, k) => (
-                  <li key={k}>{r}</li>
+                {(sec.tables || []).map((t, ti) => (
+                  <table className="gx-table" key={ti}>
+                    <thead>
+                      <tr>{t.head.map((h, j) => <th key={j}>{h}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                      {t.rows.map((row, k) => (
+                        <tr key={k}>{row.map((c, j) => <td key={j}>{c}</td>)}</tr>
+                      ))}
+                    </tbody>
+                  </table>
                 ))}
-              </ol>
-            </section>
-          ))}
+                {sec.rules && sec.rules.length > 0 && (
+                  <ol className="gx-rules">
+                    {sec.rules.map((r, k) => (
+                      <li key={k}>{r}</li>
+                    ))}
+                  </ol>
+                )}
+                {sec.subList && (
+                  <>
+                    <p className="gx-sub-h">{sec.subList.title}</p>
+                    <ul className="gx-sub-list">
+                      {sec.subList.items.map((r, k) => (
+                        <li key={k}>{r}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </section>
+            );
+          })}
 
           {coords.length > 0 && (
             <section className="gx-sec gx-contact" style={{ '--ac': '#ffc83d' }}>
