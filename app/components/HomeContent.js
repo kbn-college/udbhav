@@ -3399,7 +3399,7 @@ const SCHEDULE_DAYS = [
       ['AI Humanoid Robotics Challenges', '11.00 AM'],
       ['Science Expo', '11.00 AM'],
       ['Idea Generation', '12.00 PM'],
-      ['Spot Photography', '12.00 PM'],
+      ['Reel It', '12.00 PM'],
       ['Market Markers', '01.30 PM'],
       ['Machine Periodic Table', '02.00 PM'],
       ['Business Quiz', '03.00 PM'],
