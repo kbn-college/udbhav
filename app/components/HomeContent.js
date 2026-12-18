@@ -3393,7 +3393,7 @@ const SCHEDULE_DAYS = [
   {
     date: '7th January 2027',
     rows: [
-       ['Reel It', '10.30 PM'],
+       ['Reel It', '10.30 AM'],
       ['Young Managers', '11.00 AM'],
       ['Molecular Master', '11.00 AM'],
       ['Code Spark - 2027', '11.00 AM'],
@@ -3414,7 +3414,7 @@ const SCHEDULE_DAYS = [
     rows: [
       ['Stock Game', '10.00 AM'],
       ['UI/UX Design Challenge', '10.00 AM'],
-      ['Reel It', '10.30 PM'],
+      ['Reel It', '10.30 AM'],
       ['Cell Creation Challenge', '11.00 AM'],
       ['Code Clash', '11.30 AM'],
       ['Circuit Making', '12.00 PM'],
