@@ -1917,7 +1917,7 @@ const BRANDS = [
   { src: '/attachments/udbhav_img/sa.png', label: 'sa', url: '' },
   { src: '/attachments/udbhav_img/rs.png', label: 'rs', url: '' },
   { src: '/attachments/udbhav_img/ex.png', label: 'ex', url: '' },
-  { src: '/attachments/udbhav_img/vave.png', label: 'ex', url: '' },
+  { src: '/attachments/udbhav_img/vawe.png', label: 'ex', url: '' },
   { src: '/attachments/udbhav_img/vgs.png', label: 'ex', url: '' },
 ];
 // These three are shown above the UDBHAV title, so they are left out of the scrolling strip.
