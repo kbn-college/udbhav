@@ -2496,7 +2496,7 @@ const EVENT_PAGES = {
           'Team Size: Each team must consist of 3 members.',
           'Theme: College Event Vibe.',
           'Duration: The final reel must be between 30 and 60 seconds.',
-          'Time Limit: Participants will be given approximately 2 hours to shoot and edit their reels.',
+          'Time Limit: Participants will be given approximately 24 hours to shoot and edit their reels.',
           'Competition Rounds: The competition will have only one round.',
           'Original Content: Participants must create original content during the event.',
           'Shooting Equipment: Participants are free to use smartphones or cameras.',
